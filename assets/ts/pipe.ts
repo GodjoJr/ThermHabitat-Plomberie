@@ -34,8 +34,8 @@ export async function startPipe(): Promise<void> {
             gsap.timeline({ delay: 0.75, defaults: { ease: 'none' } })
                 .to('.feed-full', { clipPath: 'inset(0 0% 0 0)', duration: 0.5 })
                 .to('.water-main', { strokeDashoffset: 0, duration: 0.8 })
-                .to(['.water-sink', '.water-heater'], { strokeDashoffset: 0, duration: 0.5 }, '-=0.5')
-                .to('.water-hot', { strokeDashoffset: 0, duration: 0.7 });
+                .to(gsap.utils.toArray('.water:not(.water-main, .water-hot)'), { strokeDashoffset: 0, duration: 0.5 }, '-=0.5')
+                .to(gsap.utils.toArray('.water-hot'), { strokeDashoffset: 0, duration: 0.7 });
         }
         setTimeout(() => ScrollTrigger.create({ trigger: net, start: 'top bottom', end: 'bottom top', onUpdate: () => paint(), onRefresh: () => paint() }), 950);
     } catch {

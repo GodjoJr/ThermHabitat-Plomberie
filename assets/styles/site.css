@@ -1,5 +1,6 @@
 @import "themes.css";
 @import "focus.css";
+@import "buttons.css";
 @font-face{font-family:"Familjen Grotesk";font-weight:400;font-display:swap;src:url("../fonts/familjen-grotesk-400.woff2") format("woff2")}
 @font-face{font-family:"Familjen Grotesk";font-weight:600;font-display:swap;src:url("../fonts/familjen-grotesk-600.woff2") format("woff2")}
 :root{--w:10px;--pad:104px;--logo:140px;--stem:20px;--h:min(540px,calc(100vh - 170px),40vw);--hw:calc(var(--h)*1.0843);--gap:clamp(60px,7vw,100px)}
@@ -106,7 +107,7 @@ ul,ol{padding-left:22px}
 @media(max-width:980px){
  :root{--w:6px;--pad:46px;--logo:84px;--stem:12px;--h:min(560px,calc((100vw - 86px)*.922))}
  .wrap{padding:0 20px}.head .num{display:none}.head{gap:10px;padding-top:22px}.brand{gap:14px}.name{padding-top:2px}.head .btn,.menu-button{padding:8px 13px;min-height:46px}
- .hero{grid-template-columns:minmax(0,1fr);gap:0}.hero-text{padding:36px 0 28px}.picker{margin-left:-8px}.picker a,.picker button{padding:10px 8px}.hero-text .btn{width:100%}.track,.water{stroke-width:15}
+ .hero{grid-template-columns:minmax(0,1fr);gap:0}.hero-text{padding:36px 0 28px}.picker{margin-left:-8px}.picker a,.picker button{padding:10px 8px}.track,.water{stroke-width:15}
  .feed{height:34px;border-bottom-left-radius:18px}
  .split,.intro,.page-top{grid-template-columns:minmax(0,1fr)}.page-top>picture{padding-left:var(--pad)}.page-top{gap:0;margin-bottom:28px}
  .branch::before{width:26px;height:44px;border-bottom-left-radius:16px}.foot-in{grid-template-columns:1fr}.foot-legal .to-top{width:100%;margin:12px 0 0}
@@ -129,3 +130,40 @@ ul,ol{padding-left:22px}
  .card img{transition:scale .4s ease-out}.card picture{overflow:hidden;border-radius:8px;margin-bottom:12px}.card picture img{margin:0}.card a:hover img{scale:1.03}
  .faq details{interpolate-size:allow-keywords}.faq details::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}.faq details[open]::details-content{height:auto}
 }
+
+/* Vie de la pièce choisie : goutte, douche, chaleur, eau chaude */
+.live{fill:none;stroke-width:4;stroke-linecap:round;opacity:0;transition:opacity .5s}.room.on .live{opacity:1}
+.spray{stroke:var(--pipe);stroke-dasharray:9 13}.heat{stroke:var(--hot)}.room .level{fill:var(--hot);transform-box:fill-box;transform-origin:bottom}.room.on .level{opacity:.35}.drop{transform-box:fill-box;transform-origin:top}
+.picker button{transition:background .4s}.picker button span{animation:arrive .4s ease-out}
+.picker-pause{width:46px;height:46px;margin-left:12px;vertical-align:middle;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.picker-pause:hover{background:#fff}
+.picker-pause::before{content:"";display:block;width:14px;height:16px;margin:auto;border:solid currentColor;border-width:0 4px}.picker-pause.paused::before{width:0;height:0;border-width:9px 0 9px 15px;border-color:transparent transparent transparent currentColor;translate:2px 0}
+@media(prefers-reduced-motion:no-preference){
+ .room.on .spray{animation:spray .7s linear infinite}@keyframes spray{to{stroke-dashoffset:-22}}
+ .room.on .heat{animation:heat 1.8s ease-in-out infinite}@keyframes heat{0%{translate:0 6px;opacity:0}50%{opacity:1}100%{translate:0 -6px;opacity:0}}
+ .room.on .level{animation:level 3.6s ease-out both}@keyframes level{from{transform:scaleY(.1)}to{transform:scaleY(.85)}}
+ .room.on .drop{animation:drop 1.5s ease-in infinite}@keyframes drop{0%{transform:scale(.2);opacity:1}55%{transform:scale(1);opacity:1}90%,100%{transform:translateY(16px);opacity:0}}
+}
+@media(max-width:980px){.hero-text .btn{width:calc(100% - 58px)}}
+
+/* Dessin de la pièce, en haut des pages métiers */
+.floor{fill:#fff}.scene .obj,.scene .ln{stroke-width:5}.scene .ln.thick{stroke-width:14}.scene .live{stroke-width:5}.pipes .obj{pointer-events:none}
+.tube,.tube-in{fill:none;stroke:var(--ink);stroke-width:26}.tube-in{stroke:#fff;stroke-width:16}.scene .always{opacity:1}
+.room .flame{fill:var(--hot)}.room .half{fill:var(--hot)}.room.on .half{opacity:.4}.needle{transform-box:fill-box;transform-origin:bottom}
+.hero-page{padding-top:12px}.hero-page h1{font-size:clamp(30px,3.2vw,44px)}.hero-page .hero-text{padding:12px 0 56px}.hero-page .prose{margin:14px 0}.hero-page .links{margin-top:6px}
+@media(prefers-reduced-motion:no-preference){.always{animation:spray .7s linear infinite}.room.on .flame{transform-box:fill-box;transform-origin:bottom;animation:flame .9s ease-in-out infinite alternate}@keyframes flame{from{transform:scale(.8,.75)}to{transform:scale(1,1.08)}}.room.on .needle{animation:needle 2.4s ease-in-out infinite alternate}@keyframes needle{from{rotate:-50deg}to{rotate:60deg}}}
+
+/* Dessins plus discrets : estimation, zone, contact */
+.hero-small{--h:min(320px,calc(100vh - 300px),25vw);--hw:calc(var(--h)*1.7143);padding-top:12px}.hero-small h1{font-size:clamp(30px,3.2vw,44px)}.hero-small .hero-text{padding:12px 0 52px}.hero-small .prose{margin:14px 0 20px}
+.hero-small .feed{right:calc(var(--hw)*.965);bottom:calc(var(--h)*.0452 - var(--w)/2)}
+.sketch .obj,.sketch .ln{stroke-width:5}.far{fill:var(--soft)}.lit,.cloud{fill:var(--lit)}.pin{fill:var(--hot)}.bubble{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}.b2{fill:var(--lit)}.steam{opacity:1;stroke:var(--line)}.check{stroke:var(--pipe)}.ring{stroke:var(--pipe)}
+@media(max-width:980px){.hero-small{--h:min(300px,calc((100vw - 86px)*.5833))}.hero-small .hero-text{padding:28px 0 24px}}
+@media(prefers-reduced-motion:no-preference){
+ .cloud{animation:cloud 16s ease-in-out infinite alternate}.cloud.two{animation-duration:21s;animation-direction:alternate-reverse}@keyframes cloud{from{translate:-14px 0}to{translate:26px 0}}
+ .pin{transform-box:fill-box;transform-origin:bottom;animation:pin 6s ease-in-out infinite}.pin:nth-of-type(2n){animation-delay:1.5s}.pin:nth-of-type(3n){animation-delay:3s}@keyframes pin{0%,82%,100%{translate:0 0}88%{translate:0 -12px}94%{translate:0 0}97%{translate:0 -4px}}
+ .check{stroke-dasharray:1 1;animation:check 7s ease-out infinite}.c2{animation-delay:.6s}.c3{animation-delay:1.2s}@keyframes check{0%{stroke-dashoffset:1}10%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+ .bubble{transform-box:fill-box;transform-origin:left bottom}.b2{transform-origin:right bottom}
+ .ring{animation:ring 3s ease-in-out infinite}@keyframes ring{0%,60%,100%{opacity:.25}20%,40%{opacity:1}}
+ .steam{animation:heat 2.6s ease-in-out infinite}
+}
+.cone{stroke:var(--bg);stroke-width:4}.sketch .crater{stroke-width:4}
+@media(max-width:980px){.hero-small .btn{width:100%}}

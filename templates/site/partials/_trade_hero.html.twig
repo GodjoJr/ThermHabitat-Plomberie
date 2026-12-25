@@ -1,0 +1,19 @@
+{% set spots = [] %}
+{% for section in content.sections %}{% if section.spot and section.spot.room == content.room %}{% set spots = spots|merge([{section: section, id: 'partie-' ~ loop.index}]) %}{% endif %}{% endfor %}
+{% if spots|length > 1 %}
+<section class="hero hero-page">
+    <div class="feed" aria-hidden="true"></div><div class="feed feed-full" aria-hidden="true"></div>
+    <div class="hero-text">
+        {{ include('site/partials/_crumbs.html.twig') }}
+        <h1>{{ content.title|names }}</h1>
+        {% if content.intro %}<div class="prose">{{ content.intro|sanitize_html('site') }}</div>{% endif %}
+        <ul class="picker" data-picker>{% for spot in spots %}<li><a href="#{{ spot.id }}" data-trade="{{ spot.section.spot.value }}"><strong>{{ spot.section.title }}</strong><span>{{ spot.section.body|first_sentence }}</span></a></li>{% endfor %}</ul>
+        <a class="btn" href="#estimation" data-picker-button>{{ content.buttonLabel }}</a>
+        <p class="links"><a href="#{{ spots[0].id }}" data-picker-more>En savoir plus</a></p>
+    </div>
+    {{ include('site/partials/_scene.html.twig', {room: content.room}) }}
+</section>
+{% else %}
+<div class="page-top">{{ include('site/partials/_page_head.html.twig') }}{{ media(content.image, '(max-width: 980px) 90vw, 560px', true) }}</div>
+<p class="page-actions"><a class="btn" href="#estimation">{{ content.buttonLabel }}</a>{{ include('site/partials/_phone.html.twig') }}</p>
+{% endif %}

@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\ButtonStyle;
 use App\Enum\Theme;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -15,6 +16,9 @@ class SiteSettings implements \Stringable
 
     #[ORM\Column]
     public Theme $theme = Theme::Eau;
+
+    #[ORM\Column(length: 20, options: ['default' => 'classique'])]
+    public ButtonStyle $buttonStyle = ButtonStyle::Classic;
 
     #[ORM\Column(length: 150, nullable: true)]
     #[Assert\Length(max: 150, maxMessage: 'Utilisez {{ limit }} caractères au maximum.')]

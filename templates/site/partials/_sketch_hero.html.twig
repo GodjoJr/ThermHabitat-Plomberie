@@ -1,0 +1,10 @@
+<section class="hero hero-small">
+    <div class="feed" aria-hidden="true"></div><div class="feed feed-full" aria-hidden="true"></div>
+    <div class="hero-text">
+        {{ include('site/partials/_crumbs.html.twig') }}
+        <h1>{{ content.title|names }}</h1>
+        {% if content.intro %}<div class="prose">{{ content.intro|sanitize_html('site') }}</div>{% endif %}
+        {% if name == 'contact' %}{{ include('site/partials/_phone.html.twig') }}{% elseif name == 'area' %}<a class="btn" href="{{ path('contact') }}">Demander si vous intervenez chez moi</a>{% endif %}
+    </div>
+    {{ include('site/partials/_sketch.html.twig') }}
+</section>

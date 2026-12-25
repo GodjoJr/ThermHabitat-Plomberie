@@ -14,6 +14,7 @@ use App\Entity\TradeFaq;
 use App\Entity\TradeSection;
 use App\Enum\PageKey;
 use App\Enum\Room;
+use App\Enum\SceneSpot;
 use App\Revision\Revisable;
 use App\Revision\RevisionRecorder;
 use Doctrine\ORM\EntityManagerInterface;
@@ -68,7 +69,7 @@ final class InitializeContentCommand extends Command
                 continue;
             }
             foreach ($sections as $j => $section) {
-                $trade->addSection($this->fill(new TradeSection(), $section + ['position' => $j]));
+                $trade->addSection($this->fill(new TradeSection(), ['spot' => isset($section['spot']) ? SceneSpot::from($section['spot']) : null] + $section + ['position' => $j]));
             }
             foreach ($faqs as $j => $faq) {
                 $trade->addFaq($this->fill(new TradeFaq(), $faq + ['position' => $j]));

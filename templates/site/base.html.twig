@@ -1,7 +1,7 @@
 {% set meta = content is defined and content ? page_meta(content) : null %}
 {% set nonce = csp_nonce('script') %}
 <!DOCTYPE html>
-<html lang="fr" data-theme="{{ site.settings.theme.value }}">
+<html lang="fr" data-theme="{{ site.settings.theme.value }}" data-buttons="{{ site.settings.buttonStyle.value }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

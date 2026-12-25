@@ -1,6 +1,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
-{% block content_title 'Couleurs du site' %}
+{% block content_title 'Couleurs et boutons' %}
 {% block main %}
+    <h2>Couleurs</h2>
     <p>Les couleurs s’appliquent à tout le site, logo compris, pour tous les visiteurs.</p>
     <ul class="theme-grid">
         {% for theme in themes %}
@@ -15,6 +16,27 @@
                         <input type="hidden" name="theme" value="{{ theme.value }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('theme') }}">
                         <button class="btn btn-primary">Utiliser ces couleurs</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    <h2>Style des boutons</h2>
+    <p>Passez la souris sur un exemple pour voir le mouvement.</p>
+    <ul class="theme-grid">
+        {% for style in button_styles %}
+            <li class="theme-card style-{{ style.value }}">
+                <div class="button-sample theme-{{ current.value }}"><span class="sample sample-{{ style.value }}">Demander un devis</span></div>
+                <h2>{{ style.label }}</h2>
+                <p>{{ style.help }}</p>
+                <p><a class="btn btn-secondary" href="{{ path('admin_buttons_preview', {style: style.value}) }}" target="_blank">Aperçu</a></p>
+                {% if style == current_buttons %}
+                    <p><strong>Utilisé actuellement</strong></p>
+                {% else %}
+                    <form method="post">
+                        <input type="hidden" name="buttons" value="{{ style.value }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('theme') }}">
+                        <button class="btn btn-primary">Utiliser ces boutons</button>
                     </form>
                 {% endif %}
             </li>

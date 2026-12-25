@@ -1,6 +1,6 @@
 {% extends 'site/base.html.twig' %}
 {% block main %}
-{{ include('site/partials/_page_head.html.twig') }}
+{{ include('site/partials/_sketch_hero.html.twig', {name: 'estimate'}) }}
 <section class="branch" id="estimation"><div><h2 class="sr">Votre estimation</h2>{{ include('site/partials/_estimator.html.twig') }}</div></section>
 {{ include('site/partials/_quote_block.html.twig') }}
 {{ include('site/partials/_rates.html.twig') }}

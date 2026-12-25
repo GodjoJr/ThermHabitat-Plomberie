@@ -1,0 +1,32 @@
+{# Petit dessin en haut d'une page, alimenté par le tuyau. #}
+<svg class="house sketch sketch-{{ name }}" viewBox="0 0 720 420" aria-hidden="true">
+{% if name == 'area' %}
+    {# La chaîne des Puys : petits puys, cratère à droite, puy de Dôme au milieu #}
+    <path class="cloud one" d="M96 92h96a18 18 0 0 0 2-36 30 30 0 0 0-56-8 24 24 0 0 0-42 14 15 15 0 0 0 0 30z"/><path class="cloud two" d="M590 84h78a15 15 0 0 0 2-30 25 25 0 0 0-47-6 20 20 0 0 0-33 11 12 12 0 0 0 0 25z"/>
+    <path class="far" d="M20 372C26 300 34 170 56 156 66 153 74 157 86 150 98 142 108 134 118 138 130 144 130 162 144 166 156 169 162 168 172 178 184 190 190 204 206 205V372z"/>
+    <path class="far cone" d="M400 372C410 300 408 216 428 206 452 194 474 150 495 125 500 122 506 130 514 132 526 134 538 130 546 138 590 172 652 270 700 372z"/><path class="ln crater" d="M493 128c2 18 12 26 30 27 10 1 22 1 24-5 1-6-8-6-34-7"/>
+    <path class="wall" d="M40 372C110 344 160 222 200 205 232 192 250 156 266 131 276 110 286 105 302 107 322 109 328 96 342 95 352 96 360 112 388 149 398 153 404 143 416 141 436 138 456 160 472 180 506 224 540 312 592 372z"/>
+    <path class="ln" d="M342 98V42M335 74h14M337 58h10"/>
+    <g transform="translate(130)"><path class="obj" d="M306 372V256l16-70 16 70v116zM382 372V256l16-70 16 70v116zM338 372v-96l22-22 22 22v96z"/><circle class="obj" cx="360" cy="302" r="11"/><path class="obj" d="M348 372v-24a12 12 0 0 1 24 0v24zM318 270h8v20h-8zM394 270h8v20h-8z"/></g>
+    <path class="obj" d="M98 372v-52l40-32 40 32v52zM210 372v-40l32-26 32 26v40zM330 372v-44l36-28 36 28v44zM578 372v-56l42-34 42 34v56z"/><path class="ln" d="M130 372v-26h16v26M234 372v-20h16v20M358 372v-22h16v22M612 372v-28h16v28"/>
+    {% for x, y in {138: 268, 242: 286, 366: 280, 620: 262} %}<path class="pin" d="M{{ x }} {{ y }}c-14-20-22-28-22-40a22 22 0 0 1 44 0c0 12-8 20-22 40z"/>{% endfor %}
+    <path class="wall" d="M20 372h680v16H20z"/>
+{% elseif name == 'contact' %}
+    <path class="wall" d="M20 372h680v16H20z"/>
+    <rect class="obj" x="226" y="40" width="186" height="332" rx="26"/><path class="ln" d="M298 62h42"/><path class="far" d="M244 84h150v250H244z"/>
+    <path class="bubble b1" d="M256 100h104a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-84l-20 16z"/><path class="bubble b2" d="M382 184H292a10 10 0 0 0-10 10v30a10 10 0 0 0 10 10h72l18 14z"/><path class="bubble b3" d="M256 262h84a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-66l-18 14z"/>
+    <path class="ln" d="M272 120h78M272 136h50M298 209h66M272 287h56"/>
+    <path class="obj" d="M470 232h180v140H470z"/><path class="ln flap" d="M470 232l90 76 90-76"/>
+    <path class="ln ring" d="M196 96q-22 30 0 60M172 78q-38 48 0 96"/>
+    <path class="obj" d="M92 372v-58h66v58zM158 326h16a14 14 0 0 1 0 32h-16z"/><path class="live steam" d="M110 300q-8-9 0-18t0-18M138 300q-8-9 0-18t0-18"/>
+{% else %}
+    <path class="wall" d="M20 372h680v16H20z"/>
+    <path class="obj" d="M210 34h210v338H210z"/><path class="wall" d="M272 22h86v28h-86z"/>
+    {% for y in [92, 152, 212] %}<path class="obj" d="M234 {{ y }}h26v26h-26z"/><path class="ln check c{{ loop.index }}" pathLength="1" d="M239 {{ y + 13 }}l7 8 13-18"/><path class="ln" d="M278 {{ y + 13 }}h112"/>{% endfor %}
+    <path class="lit" d="M234 276h162v66H234z"/><path class="ln" d="M354 294a20 20 0 1 0 0 30M316 304h28M316 314h28"/><path class="ln" d="M252 309h34"/>
+    <path class="obj" d="M476 152h156v220H476z"/><path class="lit" d="M496 172h116v42H496z"/><path class="ln count" d="M566 193h32"/>
+    {% for y in [234, 280, 326] %}{% for x in [496, 540, 584] %}<path class="obj key" d="M{{ x }} {{ y }}h28v28h-28z"/>{% endfor %}{% endfor %}
+    <path class="obj" d="M112 372l-14-190 12-34 12 34-2 190zM100 200h24"/>
+{% endif %}
+    <path class="track" d="M20 401H700"/><path class="water water-main" pathLength="1" d="M20 401H700"/>
+</svg>

@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Content\SiteContent;
 use App\Entity\User;
+use App\Enum\ButtonStyle;
 use App\Enum\Theme;
 use App\Preview\PreviewRenderer;
 use Doctrine\ORM\EntityManagerInterface;
@@ -22,23 +23,31 @@ final class ThemeController extends AbstractController
         $settings = $content->settings();
         if ($request->isMethod('POST')) {
             $theme = Theme::tryFrom($request->request->getString('theme'));
-            if (null === $theme || !$this->isCsrfTokenValid('theme', $request->request->getString('_token'))) {
+            $buttons = ButtonStyle::tryFrom($request->request->getString('buttons'));
+            if ((null === $theme && null === $buttons) || !$this->isCsrfTokenValid('theme', $request->request->getString('_token'))) {
                 throw $this->createAccessDeniedException();
             }
-            $settings->theme = $theme;
+            $settings->theme = $theme ?? $settings->theme;
+            $settings->buttonStyle = $buttons ?? $settings->buttonStyle;
             $em->persist($settings);
             $em->flush();
-            $this->addFlash('success', \sprintf('Le site utilise maintenant les couleurs « %s ».', $theme->label()));
+            $this->addFlash('success', null !== $theme ? \sprintf('Le site utilise maintenant les couleurs « %s ».', $theme->label()) : \sprintf('Le site utilise maintenant les boutons « %s ».', $buttons->label()));
 
             return $this->redirectToRoute('admin_themes');
         }
 
-        return $this->render('admin/themes.html.twig', ['themes' => Theme::cases(), 'current' => $settings->theme]);
+        return $this->render('admin/themes.html.twig', ['themes' => Theme::cases(), 'current' => $settings->theme, 'button_styles' => ButtonStyle::cases(), 'current_buttons' => $settings->buttonStyle]);
     }
 
     #[AdminRoute('/couleurs/apercu/{theme}', name: 'theme_preview', options: ['methods' => ['GET']])]
     public function preview(Theme $theme, SiteContent $content, PreviewRenderer $renderer): Response
     {
         return $renderer->render($content->home(), $theme);
+    }
+
+    #[AdminRoute('/couleurs/boutons/{style}', name: 'buttons_preview', options: ['methods' => ['GET']])]
+    public function previewButtons(ButtonStyle $style, SiteContent $content, PreviewRenderer $renderer): Response
+    {
+        return $renderer->render($content->home(), null, $style);
     }
 }

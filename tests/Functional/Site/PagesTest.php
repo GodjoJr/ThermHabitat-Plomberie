@@ -83,6 +83,26 @@ final class PagesTest extends AdminTestCase
         self::assertStringContainsString('#113a35', (string) $this->client->getResponse()->getContent());
     }
 
+    public function testDrawingFollowsSections(): void
+    {
+        foreach (['depannage-plomberie' => 4, 'salle-de-bain' => 3, 'chauffage' => 4, 'chauffe-eau' => 2] as $slug => $count) {
+            $crawler = $this->client->request('GET', "/$slug");
+            self::assertCount($count, $crawler->filter('.picker a'), $slug);
+            foreach ($crawler->filter('.picker a')->extract(['href', 'data-trade']) as [$href, $spot]) {
+                self::assertCount(1, $crawler->filter("section$href"));
+                self::assertCount(1, $crawler->filter(".scene .room[data-trade=$spot]"), $spot);
+            }
+        }
+        $trade = self::em()->getRepository(Trade::class)->findOneBy(['slug' => 'salle-de-bain']) ?? self::fail();
+        foreach ($trade->sections as $section) {
+            $section->spot = null;
+        }
+        self::em()->flush();
+        $this->client->request('GET', '/salle-de-bain');
+        self::assertSelectorNotExists('.scene');
+        self::assertSelectorCount(1, 'h1');
+    }
+
     public function testUnpublishedContentReturns404(): void
     {
         $trade = self::em()->getRepository(Trade::class)->findOneBy(['slug' => 'chauffage']) ?? self::fail();

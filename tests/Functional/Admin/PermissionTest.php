@@ -79,5 +79,10 @@ final class PermissionTest extends AdminTestCase
         $this->client->submit($crawler->filter('.theme-sapin button')->form());
         self::assertResponseRedirects();
         self::assertSame('sapin', self::em()->getRepository(SiteSettings::class)->findOneBy([])?->theme->value);
+        $this->client->submit($this->client->request('GET', '/gestion/couleurs')->filter('.style-coude button')->form());
+        $crawler = $this->client->request('GET', '/');
+        self::assertSame(['sapin', 'coude'], [$crawler->filter('html')->attr('data-theme'), $crawler->filter('html')->attr('data-buttons')]);
+        $this->client->request('GET', '/gestion/couleurs/boutons/eau');
+        self::assertSelectorExists('html[data-buttons=eau]');
     }
 }

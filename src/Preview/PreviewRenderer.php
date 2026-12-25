@@ -9,6 +9,7 @@ use App\Entity\HomeContent;
 use App\Entity\Page;
 use App\Entity\Project;
 use App\Entity\Trade;
+use App\Enum\ButtonStyle;
 use App\Enum\Theme;
 use App\Form\QuoteType;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -27,11 +28,12 @@ final readonly class PreviewRenderer
         return \in_array($class, [HomeContent::class, Trade::class, City::class, Project::class, Page::class, BusinessInfo::class], true);
     }
 
-    public function render(object $content, ?Theme $theme = null): Response
+    public function render(object $content, ?Theme $theme = null, ?ButtonStyle $buttons = null): Response
     {
-        if (null !== $theme) {
+        if (null !== $theme || null !== $buttons) {
             $settings = clone $this->site->settings();
-            $settings->theme = $theme;
+            $settings->theme = $theme ?? $settings->theme;
+            $settings->buttonStyle = $buttons ?? $settings->buttonStyle;
             $this->site->override($settings);
         }
         if ($content instanceof BusinessInfo || $content instanceof HomeContent) {

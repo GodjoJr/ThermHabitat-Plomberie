@@ -63,7 +63,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(MediaCrudController::class, 'Images', 'fa fa-image');
 
         yield MenuItem::section('Administration')->setPermission(User::ROLE_ADMIN);
-        yield MenuItem::linkToRoute('Couleurs du site', 'fa fa-palette', 'admin_themes')->setPermission(User::ROLE_ADMIN);
+        yield MenuItem::linkToRoute('Couleurs et boutons', 'fa fa-palette', 'admin_themes')->setPermission(User::ROLE_ADMIN);
         yield MenuItem::linkTo(InterventionCrudController::class, 'Interventions', 'fa fa-list')->setPermission(User::ROLE_ADMIN);
         yield MenuItem::linkTo(EmergencyRateCrudController::class, 'Tarifs de dépannage', 'fa fa-list')->setPermission(User::ROLE_ADMIN);
         yield MenuItem::linkTo(SiteSettingsCrudController::class, 'Réglages', 'fa fa-gear')->setPermission(User::ROLE_ADMIN);

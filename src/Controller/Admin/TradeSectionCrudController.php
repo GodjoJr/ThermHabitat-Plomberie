@@ -3,9 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\TradeSection;
+use App\Enum\SceneSpot;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 
 /** @extends AbstractContentCrudController<TradeSection> */
@@ -23,6 +25,7 @@ final class TradeSectionCrudController extends AbstractContentCrudController
         yield $this->text('title', 'Titre');
         yield $this->richText('body', 'Texte');
         yield $this->image('image', 'Image');
+        yield ChoiceField::new('spot', 'Élément du dessin à mettre en avant')->setFormTypeOption('choice_label', static fn (SceneSpot $spot) => $spot->label())->setRequired(false)->setColumns(9)->setHelp('Le visiteur touche cet élément en haut de la page.');
         yield IntegerField::new('position', 'Ordre')->setColumns(3);
     }
 

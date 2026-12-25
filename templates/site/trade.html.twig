@@ -1,9 +1,10 @@
 {% extends 'site/base.html.twig' %}
 {% block main %}
-<div class="page-top">{{ include('site/partials/_page_head.html.twig') }}{{ media(content.image, '(max-width: 980px) 90vw, 560px', true) }}</div>
-<p class="page-actions"><a class="btn" href="#estimation">{{ content.buttonLabel }}</a>{{ include('site/partials/_phone.html.twig') }}</p>
+{{ include('site/partials/_trade_hero.html.twig') }}
+{% set scene = content.sections|filter(s => s.spot and s.spot.room == content.room)|length > 1 %}
 {% for section in content.sections %}
-    <section class="branch{{ section.image ? ' split' }}"><div><h2 class="h3">{{ section.title }}</h2><div class="prose">{{ section.body|sanitize_html('site') }}</div></div>{{ media(section.image, '(max-width: 980px) 90vw, 560px') }}</section>
+    {% set image = section.image ?? (scene and loop.first ? content.image : null) %}
+    <section class="branch{{ image ? ' split' }}" id="partie-{{ loop.index }}"><div><h2 class="h3">{{ section.title }}</h2><div class="prose">{{ section.body|sanitize_html('site') }}</div></div>{{ media(image, '(max-width: 980px) 90vw, 560px') }}</section>
 {% endfor %}
 <section class="branch" id="estimation"><div><h2>Combien ça coûte ?</h2>{{ include('site/partials/_estimator.html.twig', {selected: content.slug}) }}</div></section>
 {% if content.emergency %}{{ include('site/partials/_rates.html.twig') }}{% endif %}

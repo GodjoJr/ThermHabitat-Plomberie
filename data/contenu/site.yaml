@@ -14,15 +14,19 @@ trades:
     sections:
       -
         title: 'Que faire en cas de fuite d’eau ?'
+        spot: valve
         body: '<ol><li><strong>Coupez l’eau.</strong> Le robinet d’arrêt général se trouve le plus souvent près du compteur.</li><li><strong>Coupez l’électricité</strong> dans la zone touchée si l’eau approche d’une prise ou d’un appareil, à condition de pouvoir atteindre le tableau sans marcher dans l’eau.</li><li><strong>Prenez des photos.</strong> Elles nous aident à préparer l’intervention et peuvent servir à votre assurance.</li><li><strong>Appelez-nous.</strong> Dites-nous d’où vient l’eau et si la coupure a arrêté la fuite.</li></ol>'
       -
         title: 'Réparer une fuite'
+        spot: leak
         body: '<p>Un joint usé, un raccord desserré ou un tuyau percé ne se réparent pas de la même façon. Nous cherchons d’abord l’origine de la fuite, puis nous vous expliquons la réparation avant de commencer.</p>'
       -
         title: 'Déboucher une évacuation'
+        spot: drain
         body: '<p>Évier, douche, lavabo ou WC : le bouchon se trouve parfois juste sous l’appareil, parfois plus loin dans la canalisation. Évitez de multiplier les produits déboucheurs : ils sont corrosifs et dangereux à manipuler pour la personne qui démonte ensuite le siphon.</p>'
       -
         title: 'Remplacer un robinet'
+        spot: tap
         body: '<p>Quand un robinet goutte, changer une pièce suffit parfois. S’il est trop usé, nous le remplaçons par un modèle adapté à votre évier, votre lavabo ou votre douche.</p>'
     faqs:
       -
@@ -58,12 +62,15 @@ trades:
     sections:
       -
         title: 'Remplacer une douche'
+        spot: shower
         body: '<p>Une nouvelle douche peut faciliter l’accès, gagner de la place ou simplement remplacer un équipement usé. Avant de choisir, nous vérifions l’évacuation, l’arrivée d’eau et la place disponible. Ce sont elles qui déterminent la hauteur du receveur et les modèles possibles.</p>'
       -
         title: 'Remplacer un WC'
+        spot: toilet
         body: '<p>WC posé au sol ou suspendu, avec une sortie horizontale ou verticale : nous vérifions ce qui convient à votre évacuation avant de commander le matériel.</p>'
       -
         title: 'Rénover toute la pièce'
+        spot: basin
         body: '<p>Une rénovation complète se prépare. Nous regardons avec vous l’emplacement de la douche, du lavabo et des rangements, l’état des canalisations et la ventilation. Déplacer une évacuation est souvent ce qui complique le chantier : mieux vaut le savoir avant de choisir le carrelage.</p>'
     faqs:
       -
@@ -102,17 +109,21 @@ trades:
     sections:
       -
         title: 'Un radiateur reste froid ?'
+        spot: cold_radiator
         body: |-
           <ul><li><strong>Froid en haut et chaud en bas :</strong> il contient sans doute de l’air. Une purge peut suffire.</li><li><strong>Chaud en haut et froid en bas :</strong> des boues se sont peut-être déposées au fond.</li><li><strong>Entièrement froid :</strong> le robinet, l’équilibrage du circuit ou l’alimentation peuvent être en cause.</li></ul>
           <p>Dites-nous ce que vous observez : c’est déjà une bonne partie du diagnostic.</p>
       -
         title: 'Remplacer un radiateur'
+        spot: radiator
         body: '<p>Un radiateur se choisit selon la taille de la pièce, son isolation et la température de l’eau du circuit. Nous vérifions ces points pour éviter un appareil trop faible ou inutilement puissant.</p>'
       -
         title: 'Entretenir une chaudière'
+        spot: boiler_care
         body: '<p>Un entretien régulier limite les pannes et aide la chaudière à consommer moins. Il est obligatoire chaque année pour la plupart des chaudières.</p>'
       -
         title: 'Remplacer une chaudière'
+        spot: boiler
         body: '<p>Le remplacement dépend de l’énergie disponible, du conduit d’évacuation, des radiateurs en place et de vos besoins en eau chaude. Une visite est donc nécessaire avant tout prix.</p>'
     faqs:
       -
@@ -151,9 +162,11 @@ trades:
     sections:
       -
         title: 'Réparer un chauffe-eau'
+        spot: safety
         body: '<p>Une panne ne condamne pas toujours l’appareil. La résistance, le thermostat ou le groupe de sécurité peuvent souvent être remplacés. En revanche, une cuve percée ne se répare pas : il faut changer le ballon.</p>'
       -
         title: 'Remplacer un chauffe-eau'
+        spot: tank
         body: '<p>La bonne capacité dépend du nombre de personnes et de vos habitudes. Un ballon trop petit vous laisse sans eau chaude ; trop grand, il chauffe de l’eau pour rien. Nous vérifions aussi la place, le support et les raccordements.</p>'
     faqs:
       -

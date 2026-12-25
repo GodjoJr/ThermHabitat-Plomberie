@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\SceneSpot;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -25,6 +26,10 @@ class TradeSection implements \Stringable
 
     #[ORM\ManyToOne, ORM\JoinColumn(onDelete: 'SET NULL')]
     public ?Media $image = null;
+
+    /** Élément du dessin mis en avant quand on choisit cette partie. */
+    #[ORM\Column(length: 30, nullable: true)]
+    public ?SceneSpot $spot = null;
 
     #[ORM\Column]
     public int $position = 0;

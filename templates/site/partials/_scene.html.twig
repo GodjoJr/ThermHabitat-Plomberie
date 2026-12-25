@@ -1,0 +1,34 @@
+{# Dessin de la pièce d'un métier. Même cadre et mêmes classes que la maison de l'accueil. #}
+{% set pipes = {
+    bathroom: {main: 'M74 645H96a14 14 0 0 0 14-14V430', wc: 'M96 645H438a14 14 0 0 0 14-14V359a14 14 0 0 0-14-14H400', basin: 'M438 645H538a14 14 0 0 0 14-14V564'},
+    kitchen: {main: 'M74 645H576a14 14 0 0 0 14-14V508', tap: 'M552 470H454a14 14 0 0 1-14-14V354'},
+    heating: {main: 'M74 645H446a14 14 0 0 0 14-14V404', hot: 'M540 404V590a14 14 0 0 1-14 14H360a14 14 0 0 1-14-14V294a14 14 0 0 0-14-14H324', 'hot second': 'M346 510H324'},
+    water_heater: {main: 'M74 645H396a14 14 0 0 0 14-14V486', hot: 'M490 486V560a14 14 0 0 0 14 14H606a14 14 0 0 0 14-14V108a14 14 0 0 0-14-14H164a14 14 0 0 0-14 14V168'},
+}[room.value] %}
+<svg class="house scene" viewBox="0 0 720 664" aria-hidden="true">
+    <path class="wall" d="M60 60h600v604H60z"/><path class="floor" d="M74 74h572v552H74z"/>
+{% if room.value == 'bathroom' %}
+    <g class="room" data-trade="shower"><rect x="74" y="74" width="214" height="552"/><path class="ln" d="M110 420V176h70"/><path class="obj" d="M148 176h64v14h-64zM96 400h28v30H96zM84 606h200v20H84z"/><path class="live spray" d="M160 200v396M180 200v396M200 200v396"/><path class="ln" d="M284 190v416"/></g>
+    <g class="room" data-trade="toilet"><rect x="292" y="74" width="154" height="552"/><path class="obj" d="M342 326h56v38h-56zM328 486h88c0 40-20 62-46 62h-18c-14 0-24-24-24-62z"/><rect class="obj" x="322" y="470" width="100" height="16" rx="8"/><path class="live spray" d="M346 508h52"/></g>
+    <g class="room" data-trade="basin"><rect x="458" y="74" width="188" height="552"/><circle class="obj" cx="552" cy="222" r="66"/><path class="ln" d="M520 214l34-34M540 236l44-44"/><path class="obj" d="M474 402h156v24H474zM486 426h132v136H486zM500 366h100c0 22-14 36-30 36h-40c-16 0-30-14-30-36z"/><path class="ln" d="M552 426v136M536 492v16M568 492v16M620 402v-62a18 18 0 0 0-36 0v6"/><path class="live spray" d="M584 352v22"/></g>
+{% elseif room.value == 'kitchen' %}
+    <path class="obj" d="M104 128h120v130H104z"/><path class="ln" d="M164 128v130M104 193h120"/><path class="obj" d="M150 350h372v276H150z"/>
+    <g class="room" data-trade="tap"><rect x="256" y="82" width="262" height="244"/><path class="ln thick" d="M440 326V176a62 62 0 0 0-124 0v16"/><path class="obj" d="M426 238h28v26h-28zM454 244h40v12h-40z"/><path class="wall drop" d="M316 204c8 12 11 16 11 21a11 11 0 0 1-22 0c0-5 3-9 11-21z"/></g>
+    <g class="room" data-trade="drain"><rect x="154" y="426" width="238" height="196"/><path class="tube" d="M316 424V500a26 26 0 0 1-52 0V486a16 16 0 0 0-16-16H74"/><path class="tube-in" d="M316 424V500a26 26 0 0 1-52 0V486a16 16 0 0 0-16-16H74"/><path class="live spray flow" d="M316 430V500a26 26 0 0 1-52 0V486a16 16 0 0 0-16-16H80"/></g>
+    <g class="room" data-trade="leak"><rect x="452" y="430" width="66" height="192"/><path class="wall drop" d="M489 492c8 12 11 16 11 21a11 11 0 0 1-22 0c0-5 3-9 11-21z"/><path class="ln" d="M464 612q12-10 24 0t24 0"/></g>
+    <g class="room" data-trade="valve"><rect x="534" y="380" width="112" height="246"/></g>
+    <path class="obj" d="M140 328h392v22H140zM232 350h168v52a20 20 0 0 1-20 20H252a20 20 0 0 1-20-20z"/>
+{% elseif room.value == 'heating' %}
+    <g class="room" data-trade="radiator"><rect x="74" y="74" width="274" height="300"/><path class="obj" d="M104 212h216v124H104z"/><path class="ln" d="M140 212v124M176 212v124M212 212v124M248 212v124M284 212v124"/><path class="live heat" d="M152 196q-9-9 0-18t0-18M212 196q-9-9 0-18t0-18M272 196q-9-9 0-18t0-18"/></g>
+    <g class="room" data-trade="cold_radiator"><rect x="74" y="378" width="274" height="248"/><path class="obj" d="M104 446h216v124H104z"/><rect class="live half" x="106" y="448" width="212" height="52"/><path class="ln" d="M140 446v124M176 446v124M212 446v124M248 446v124M284 446v124"/><path class="ln" d="M92 560h12M86 548v24"/></g>
+    <g class="room" data-trade="boiler"><rect x="370" y="74" width="276" height="256"/><path class="obj" d="M476 74h48v96h-48zM424 170h156v160H424z"/><circle class="obj" cx="502" cy="250" r="44"/><path class="live flame" d="M502 282c-30-14-20-40 0-66 4 18 32 36 0 66z"/></g>
+    <g class="room" data-trade="boiler_care"><rect x="370" y="334" width="276" height="292"/><path class="obj" d="M424 330h156v72H424z"/><circle class="obj" cx="462" cy="366" r="20"/><path class="ln needle" d="M462 366v-14"/><path class="ln" d="M502 358h54M502 374h34"/></g>
+{% else %}
+    <path class="obj" d="M118 168h64v14h-64zM104 470h152v34a40 40 0 0 1-40 40h-72a40 40 0 0 1-40-40z"/><path class="live spray always" d="M132 194v262M150 194v262M168 194v262"/>
+    <g class="room" data-trade="tank"><rect x="312" y="118" width="284" height="372"/><rect class="obj" x="360" y="138" width="180" height="342" rx="44"/><rect class="live level" x="366" y="144" width="168" height="330" rx="38"/><circle class="obj" cx="450" cy="410" r="20"/><path class="ln needle" d="M450 410v-14"/></g>
+    <g class="room" data-trade="safety"><rect x="312" y="494" width="160" height="132"/><path class="wall drop" d="M446 572c7 10 9 13 9 17a9 9 0 0 1-18 0c0-4 2-7 9-17z"/></g>
+{% endif %}
+    <g class="pipes">{% for d in pipes %}<path class="track" d="{{ d }}"/>{% endfor %}{% for name, d in pipes %}<path class="water water-{{ name|split(' ')|first }}" pathLength="1" d="{{ d }}"/>{% endfor %}
+    {% if room.value == 'kitchen' %}<path class="obj" d="M478 456h24v28h-24zM576 548h28v24h-28zM604 554h28v12h-28z"/><circle class="obj" cx="590" cy="470" r="36"/><path class="ln" d="M572 462h36M578 478h24"/>{% endif %}
+    {% if room.value == 'water_heater' %}<path class="obj" d="M392 528h36v32h-36zM428 538h20v24h-10v-12h-10zM372 538h20v12h-20z"/>{% endif %}</g>
+</svg>
