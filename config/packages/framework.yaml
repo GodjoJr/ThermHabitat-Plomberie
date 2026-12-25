@@ -15,6 +15,10 @@ framework:
             policy: sliding_window
             limit: 5
             interval: '1 hour'
+        audience:
+            policy: sliding_window
+            limit: 60
+            interval: '1 minute'
         two_factor:
             policy: sliding_window
             limit: 5

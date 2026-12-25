@@ -77,6 +77,7 @@ function build(root: HTMLElement): void {
         if (item.quote || item.factors) block.append(text);
         block.append(link);
         result.replaceChildren(block);
+        document.dispatchEvent(new CustomEvent('price:shown', { detail: { id: item.id } }));
     };
 
     const showTrade = (slug: string) => {

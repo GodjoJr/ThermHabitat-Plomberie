@@ -2,6 +2,8 @@
 
 namespace App\Quote;
 
+use App\Audience\VisitCounter;
+use App\Audience\VisitEvent;
 use App\Entity\QuoteRequest;
 use App\Media\InvalidImage;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -12,7 +14,7 @@ use Symfony\Component\Uid\Uuid;
 
 final readonly class QuoteSubmitter
 {
-    public function __construct(private EntityManagerInterface $em, private ManagerRegistry $registry, private QuotePhotoStorage $photos, private QuoteNotifier $notifier)
+    public function __construct(private EntityManagerInterface $em, private ManagerRegistry $registry, private QuotePhotoStorage $photos, private QuoteNotifier $notifier, private VisitCounter $counter)
     {
     }
 
@@ -23,7 +25,7 @@ final readonly class QuoteSubmitter
      *
      * @throws InvalidImage
      */
-    public function submit(QuoteRequest $request, array $files): void
+    public function submit(QuoteRequest $request, array $files, string $page = '/devis'): void
     {
         $existing = $this->em->getRepository(QuoteRequest::class)->findOneBy(['submissionKey' => $request->submissionKey]);
         if (null !== $existing) {
@@ -50,6 +52,7 @@ final readonly class QuoteSubmitter
             throw $e;
         }
 
+        $this->counter->add(VisitEvent::Quote, $page);
         $this->notifier->notify($request);
     }
 }

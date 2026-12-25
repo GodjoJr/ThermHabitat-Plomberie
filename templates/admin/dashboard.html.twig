@@ -6,5 +6,6 @@
         <li><a href="{{ path('admin_projects_new') }}"><strong>Ajouter un chantier</strong><span>Des photos, le métier, la ville : c’est tout.</span></a></li>
         <li><a href="{{ path('admin_prices') }}"><strong>Modifier mes prix</strong><span>Tous vos prix sur un seul écran.</span></a></li>
     </ul>
+    <p class="month">Ces 30 derniers jours : <strong>{{ totals.vue|number_format(0, ',', ' ') }}</strong> page{{ totals.vue > 1 ? 's' }} vue{{ totals.vue > 1 ? 's' }}, <strong>{{ totals.appel }}</strong> touche{{ totals.appel > 1 ? 's' }} sur « Appeler », <strong>{{ totals.demande }}</strong> demande{{ totals.demande > 1 ? 's' }} de devis. <a href="{{ path('admin_results') }}">Voir les résultats</a></p>
     <p><a href="/" target="_blank">Voir le site</a></p>
 {% endblock %}

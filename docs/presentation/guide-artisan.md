@@ -91,3 +91,9 @@ Sur la page concernée, touchez « Versions précédentes ». Regardez l’ape
 Dans le menu, touchez « Avis de clients ». N’ajoutez que de vrais avis, avec l’accord du client et leur origine (Google, par exemple). La loi interdit les faux avis.
 
 ![Ajouter un avis](images/14-avis.png)
+
+## 10. Voir les résultats du site
+
+Dans le menu, touchez « Résultats ». Vous y voyez, pour les 30 derniers jours, les pages vues, les touches sur « Appeler », les prix consultés et les demandes de devis, page par page.
+
+Toucher « Appeler » ne veut pas toujours dire que l’appel a eu lieu. Vos propres visites ne sont pas comptées quand vous êtes connecté.

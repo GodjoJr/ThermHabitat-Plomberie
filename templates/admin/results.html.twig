@@ -1,0 +1,12 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block content_title 'Résultats' %}
+{% block main %}
+    <p>Les 30 derniers jours, comparés aux 30 jours d’avant.</p>
+    <dl class="results">{% for event in events %}<div><dt>{{ event.label }}</dt><dd>{{ totals[event.value]|number_format(0, ',', ' ') }}</dd><dd class="before">{{ before[event.value]|number_format(0, ',', ' ') }} avant</dd></div>{% endfor %}</dl>
+    <h2>Page par page</h2>
+    {% if rows %}
+        <div class="results-table"><table class="table"><thead><tr><th scope="col">Page</th>{% for event in events %}<th scope="col">{{ event.label }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for path, counts in rows %}<tr><th scope="row">{{ names[path] ?? path }}</th>{% for event in events %}<td>{{ counts[event.value] ?? 0 }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    {% else %}<p>Aucune visite comptée pour le moment.</p>{% endif %}
+    <p>Toucher « Appeler » ne veut pas toujours dire que l’appel a eu lieu. Vos propres visites ne sont pas comptées quand vous êtes connecté. Aucun cookie n’est utilisé.</p>
+{% endblock %}

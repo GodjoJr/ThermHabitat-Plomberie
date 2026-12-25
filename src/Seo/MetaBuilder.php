@@ -28,11 +28,12 @@ final readonly class MetaBuilder
             $content instanceof Project => [$content->title, $content->description ?? 'Chantier réalisé par ThermHabitat Plomberie : '.$content->title.'.'],
             default => [$content->title, $content->intro],
         };
+        // L'accueil sans image choisie montre le logo et la maison (images/partage.jpg).
         $image = $content->shareImage ?? match (true) {
             $content instanceof Project => ($content->photos->first() ?: null)?->media,
-            $content instanceof HomeContent => $content->introImage ?? $content->areaImage,
-            default => $content->image,
-        } ?? $this->site->home()->areaImage;
+            $content instanceof HomeContent => null,
+            default => $content->image ?? $this->site->home()->areaImage,
+        };
 
         return new PageMeta(
             $content->seoTitle ?: $this->title((string) $title),

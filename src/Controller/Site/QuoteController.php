@@ -2,6 +2,7 @@
 
 namespace App\Controller\Site;
 
+use App\Audience\VisitCounter;
 use App\Entity\Intervention;
 use App\Entity\QuoteRequest;
 use App\Form\QuoteType;
@@ -23,7 +24,7 @@ final class QuoteController extends AbstractController
     private const SUCCESS = 'Votre demande est bien envoyée. Nous vous rappellerons au numéro indiqué.';
 
     #[Route('/devis', name: 'quote_submit', methods: ['POST'])]
-    public function submit(Request $request, QuoteSubmitter $submitter, FormTiming $timing, #[Autowire(service: 'limiter.quote')] RateLimiterFactoryInterface $limiter): Response
+    public function submit(Request $request, QuoteSubmitter $submitter, FormTiming $timing, VisitCounter $counter, #[Autowire(service: 'limiter.quote')] RateLimiterFactoryInterface $limiter): Response
     {
         $postMax = $this->bytes((string) \ini_get('post_max_size'));
         if ($postMax > 0 && (int) $request->server->get('CONTENT_LENGTH') > $postMax) {
@@ -50,7 +51,7 @@ final class QuoteController extends AbstractController
             /** @var list<UploadedFile> $files */
             $files = array_values($form->get('photos')->getData() ?? []);
             try {
-                $submitter->submit($quote, $files);
+                $submitter->submit($quote, $files, $this->origin($request, $counter));
 
                 return $this->success($request);
             } catch (InvalidImage $e) {
@@ -69,6 +70,14 @@ final class QuoteController extends AbstractController
     public function done(Request $request): Response
     {
         return null === $request->getSession()->remove('quote_sent') ? $this->redirectToRoute('estimate') : $this->render('site/quote_page.html.twig', ['form' => null, 'message' => self::SUCCESS]);
+    }
+
+    /** Page d'où part la demande, pour savoir lesquelles sont utiles. */
+    private function origin(Request $request, VisitCounter $counter): string
+    {
+        $path = (string) parse_url((string) $request->headers->get('Referer'), \PHP_URL_PATH);
+
+        return isset($counter->pages()[$path]) ? $path : '/devis';
     }
 
     private function success(Request $request): Response

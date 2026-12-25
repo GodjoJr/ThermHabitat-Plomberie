@@ -45,6 +45,9 @@ final readonly class StructuredData
         if ($content instanceof Trade) {
             $data[] = ['@type' => 'Service', 'name' => $content->name, 'description' => $content->summary, 'url' => $this->urls->url($content, true), 'provider' => ['@id' => $home.'#entreprise'], 'areaServed' => ['@type' => 'AdministrativeArea', 'name' => 'Puy-de-Dôme']];
         }
+        if ($content instanceof City) {
+            $data[] = ['@type' => 'Service', 'name' => 'Plomberie et chauffage à '.$content->name, 'serviceType' => 'Plomberie', 'url' => $this->urls->url($content, true), 'provider' => ['@id' => $home.'#entreprise'], 'areaServed' => ['@type' => 'City', 'name' => $content->name]];
+        }
         if (!$content instanceof HomeContent) {
             $data[] = ['@type' => 'BreadcrumbList', 'itemListElement' => array_map(
                 static fn (array $crumb, int $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $crumb['name'], 'item' => $crumb['url']],

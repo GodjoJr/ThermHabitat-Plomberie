@@ -165,9 +165,18 @@ trades:
         spot: safety
         body: '<p>Une panne ne condamne pas toujours l’appareil. La résistance, le thermostat ou le groupe de sécurité peuvent souvent être remplacés. En revanche, une cuve percée ne se répare pas : il faut changer le ballon.</p>'
       -
+        title: 'Reconnaître les signes de panne'
+        body: '<ul><li><strong>Plus d’eau chaude :</strong> le disjoncteur a sauté, ou le thermostat ou la résistance ne fonctionne plus.</li><li><strong>Eau tiède :</strong> le tartre, un thermostat fatigué ou un mitigeur défectueux sont souvent en cause.</li><li><strong>Eau brûlante :</strong> le réglage est trop haut ou le thermostat est à changer. Faites vérifier l’appareil sans attendre.</li><li><strong>Bruits pendant la chauffe :</strong> un léger bouillonnement est normal, le tartre l’amplifie. Des claquements répétés peuvent signaler une pression trop forte.</li><li><strong>Grésillement :</strong> coupez le disjoncteur du chauffe-eau et appelez-nous, une connexion électrique peut être en cause.</li></ul>'
+      -
         title: 'Remplacer un chauffe-eau'
         spot: tank
         body: '<p>La bonne capacité dépend du nombre de personnes et de vos habitudes. Un ballon trop petit vous laisse sans eau chaude ; trop grand, il chauffe de l’eau pour rien. Nous vérifions aussi la place, le support et les raccordements.</p>'
+      -
+        title: 'Quelle capacité pour votre foyer ?'
+        body: '<p>Voici des repères de fabricant pour un ballon électrique :</p><ul><li><strong>1 personne :</strong> 50 à 100 litres</li><li><strong>2 personnes :</strong> 100 à 150 litres</li><li><strong>3 personnes :</strong> 100 à 200 litres</li><li><strong>4 personnes :</strong> 150 à 250 litres</li><li><strong>5 personnes :</strong> 200 à 300 litres</li></ul><p>Une baignoire ou des douches longues font pencher vers le haut de la fourchette. Nous choisissons avec vous selon vos habitudes et la place disponible.</p>'
+      -
+        title: 'Faire durer votre ballon'
+        body: '<p>Un ballon électrique dure environ dix ans en moyenne, selon l’eau et l’entretien. Trois gestes l’aident à tenir :</p><ul><li>manœuvrez le groupe de sécurité une fois par mois, pour éviter qu’il se bloque ;</li><li>réglez la température autour de 55 °C : plus bas que 50 °C, des bactéries peuvent se développer ; plus haut que 60 °C, le tartre et la consommation augmentent ;</li><li>faites contrôler et détartrer la cuve tous les deux à trois ans.</li></ul>'
     faqs:
       -
         question: 'De l’eau goutte sous mon chauffe-eau : est-ce une panne ?'

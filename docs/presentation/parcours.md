@@ -37,6 +37,8 @@ Ces points bloquent la mise en ligne ou manquent au site.
 8. **E-mail** : à quelle adresse recevoir les demandes ? Faut-il l’afficher sur le site ?
 9. **Photos** : avez-vous des photos de vrais chantiers, avec l’accord des clients ?
 10. **Avis** : des clients accepteraient-ils que leur avis soit repris ?
+11. **Chauffe-eau thermodynamiques** : en installez-vous ? Les conseils de la page Chauffe-eau (capacités, durée de vie, entretien) vous conviennent-ils ?
+12. **Présentation** : une photo de vous, votre prénom et quelques mots sur votre parcours, pour l’accueil et la page Contact.
 
 ## Validation
 

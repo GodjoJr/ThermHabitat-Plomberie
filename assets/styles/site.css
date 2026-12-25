@@ -167,3 +167,25 @@ ul,ol{padding-left:22px}
 }
 .cone{stroke:var(--bg);stroke-width:4}.sketch .crater{stroke-width:4}
 @media(max-width:980px){.hero-small .btn{width:100%}}
+
+/* Métiers de l'accueil : un tuyau commun, une descente par métier */
+.trades{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px;position:relative;padding-top:44px}
+.trades::before{content:"";position:absolute;top:0;left:0;right:calc((100% - 72px)/8 - var(--w)/2);height:var(--w);border-radius:var(--w) 0 0 var(--w);background:var(--pipe)}
+.trades li{position:relative}.trades li::before{content:"";position:absolute;top:-44px;left:calc(50% - var(--w)/2);width:var(--w);height:44px;background:var(--pipe)}
+.trades li:last-child::before{border-top-right-radius:var(--w)}
+.trades img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}.trades h3{margin:16px 0 6px}.trades .links{flex-direction:column;gap:2px}
+@media(max-width:980px){
+ .trades{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:0;margin-top:12px}.trades::before{display:none}
+ .trades li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}.trades li>div{grid-column:2}.trades img{aspect-ratio:1}.trades h3{margin-top:0}
+ .trades li::before{top:0;left:calc(var(--stem) - var(--pad));width:26px;height:44px;background:none;border:solid var(--pipe);border-width:0 0 var(--w) var(--w);border-bottom-left-radius:16px}
+}
+/* Appel et devis toujours sous le pouce */
+.call-bar{display:none}
+@media(max-width:980px){
+ .call-bar{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--soft);transition:translate .25s ease-out,visibility .25s}
+ .call-bar.away{translate:0 110%;visibility:hidden}
+ .call-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:8px;font-weight:600;text-decoration:none;text-align:center;box-shadow:inset 0 0 0 2px var(--ink)}
+ .call-bar-phone{background:var(--ink);color:#fff}.head .phone{display:none}.head .menu-button{margin-left:auto}
+ .foot{padding-bottom:calc(110px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:90px}
+}
+@media print{.call-bar{display:none}}

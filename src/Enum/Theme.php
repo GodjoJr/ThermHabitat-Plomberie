@@ -22,6 +22,17 @@ enum Theme: string implements TranslatableInterface
         };
     }
 
+    /** Couleur de fond, reprise par la barre du navigateur sur téléphone. */
+    public function background(): string
+    {
+        return match ($this) {
+            self::Eau => '#f3f6fa',
+            self::Cuivre => '#f4f6f9',
+            self::Laiton => '#f5f6f8',
+            self::Sapin => '#f1f7f4',
+        };
+    }
+
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
         return $this->label();

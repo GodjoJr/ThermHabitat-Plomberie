@@ -16,11 +16,14 @@
         <meta property="og:description" content="{{ meta.description }}">
         <meta property="og:url" content="{{ meta.canonical }}">
         {% if meta.image %}<meta property="og:image" content="{{ absolute_url(meta.image.path(meta.image.widths|last, 'jpg')) }}">
-        <meta property="og:image:alt" content="{{ meta.image.alt }}">{% endif %}
+        <meta property="og:image:alt" content="{{ meta.image.alt }}">{% else %}<meta property="og:image" content="{{ absolute_url(asset('images/partage.jpg')) }}">
+        <meta property="og:image:alt" content="ThermHabitat Plomberie, plombier à Clermont-Ferrand et alentours">{% endif %}
         <meta name="twitter:card" content="summary_large_image">
         <script type="application/ld+json" nonce="{{ nonce }}">{{ structured_data(content) }}</script>
     {% endif %}
     {% block robots %}{% endblock %}
+    <meta name="theme-color" content="{{ site.settings.theme.background }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/icone-' ~ site.settings.theme.value ~ '.png') }}">
     <link rel="icon" href="{{ path('favicon') }}" type="image/svg+xml">
     <link rel="preload" href="{{ asset('fonts/familjen-grotesk-400.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/familjen-grotesk-600.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -41,5 +44,6 @@
     </main>
 </div>
 {{ include('site/partials/_footer.html.twig') }}
+{{ include('site/partials/_call_bar.html.twig') }}
 </body>
 </html>

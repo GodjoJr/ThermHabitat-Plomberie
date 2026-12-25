@@ -1,0 +1,3 @@
+{# Téléphone seulement. Le formulaire est sur la page elle-même quand elle en a un, sinon sur la page Contact. #}
+{% set own = content is defined and content and (content.heroTitle is defined or content.buttonLabel is defined or content.source is defined or (content.key.value ?? '') in ['estimate', 'contact']) %}
+<div class="call-bar">{% if site.business.phone %}<a class="call-bar-phone" href="{{ site.business.phoneLink }}">Appeler</a>{% endif %}<a class="call-bar-quote" href="{{ own ? '' : path('contact') }}#devis">Demander un devis</a></div>

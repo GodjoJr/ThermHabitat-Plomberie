@@ -178,9 +178,37 @@ Plus d’eau chaude, une eau tiède ou un ballon qui fuit : quelques vérificat
 
 Une panne ne condamne pas toujours l’appareil. La résistance, le thermostat ou le groupe de sécurité peuvent souvent être remplacés. En revanche, une cuve percée ne se répare pas : il faut changer le ballon.
 
+### Reconnaître les signes de panne
+
+- **Plus d’eau chaude :** le disjoncteur a sauté, ou le thermostat ou la résistance ne fonctionne plus.
+- **Eau tiède :** le tartre, un thermostat fatigué ou un mitigeur défectueux sont souvent en cause.
+- **Eau brûlante :** le réglage est trop haut ou le thermostat est à changer. Faites vérifier l’appareil sans attendre.
+- **Bruits pendant la chauffe :** un léger bouillonnement est normal, le tartre l’amplifie. Des claquements répétés peuvent signaler une pression trop forte.
+- **Grésillement :** coupez le disjoncteur du chauffe-eau et appelez-nous, une connexion électrique peut être en cause.
+
 ### Remplacer un chauffe-eau
 
 La bonne capacité dépend du nombre de personnes et de vos habitudes. Un ballon trop petit vous laisse sans eau chaude ; trop grand, il chauffe de l’eau pour rien. Nous vérifions aussi la place, le support et les raccordements.
+
+### Quelle capacité pour votre foyer ?
+
+Voici des repères de fabricant pour un ballon électrique :
+
+- **1 personne :** 50 à 100 litres
+- **2 personnes :** 100 à 150 litres
+- **3 personnes :** 100 à 200 litres
+- **4 personnes :** 150 à 250 litres
+- **5 personnes :** 200 à 300 litres
+
+Une baignoire ou des douches longues font pencher vers le haut de la fourchette. Nous choisissons avec vous selon vos habitudes et la place disponible.
+
+### Faire durer votre ballon
+
+Un ballon électrique dure environ dix ans en moyenne, selon l’eau et l’entretien. Trois gestes l’aident à tenir :
+
+- manœuvrez le groupe de sécurité une fois par mois, pour éviter qu’il se bloque ;
+- réglez la température autour de 55 °C : plus bas que 50 °C, des bactéries peuvent se développer ; plus haut que 60 °C, le tartre et la consommation augmentent ;
+- faites contrôler et détartrer la cuve tous les deux à trois ans.
 
 ### Questions fréquentes
 
