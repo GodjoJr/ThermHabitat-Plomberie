@@ -36,6 +36,8 @@ def main():
         for v in vals:
             if len(v) > maxi: erreurs.append(f"{nom} trop long ({len(v)}) : {v}")
         if len(vals) != len(set(vals)): erreurs.append(f"{nom} en double")
+        if not vals:
+            continue
         print(f"{nom} : {len(vals)}, de {min(map(len, vals))} à {max(map(len, vals))} caractères")
     for bloc in re.split(r"^## ", texte, flags=re.M):
         if bloc.startswith("Ville"):
