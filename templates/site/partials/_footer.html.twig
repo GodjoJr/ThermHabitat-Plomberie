@@ -1,12 +1,12 @@
 <footer class="foot">
     <div class="wrap foot-in">
-        <div><p class="foot-name">ThermHabitat Plomberie</p><p>Plombier à Clermont-Ferrand et alentours, dans le Puy-de-Dôme.</p>
+        <div><a class="foot-brand" href="{{ path('home') }}" aria-label="ThermHabitat Plomberie, accueil">{{ include('site/partials/_logo.html.twig') }}<span class="name"><strong>ThermHabitat</strong> Plomberie</span></a><p>Plombier à Clermont-Ferrand et alentours, dans le Puy-de-Dôme.</p>
             {% if site.business.phone %}<p><a href="{{ site.business.phoneLink }}">{{ site.business.phone }}</a></p>{% endif %}
             {% if site.settings.publicEmail %}<p><a href="mailto:{{ site.settings.publicEmail }}">{{ site.settings.publicEmail }}</a></p>{% endif %}
             {% if site.business.hours %}<p class="lines">{{ site.business.hours }}</p>{% endif %}
         </div>
-        <nav aria-label="Pied de page"><ul>{{ include('site/partials/_nav.html.twig') }}<li><a href="{{ path('estimate') }}">Estimation en ligne</a></li></ul></nav>
+        <nav aria-label="Pied de page"><ul>{{ include('site/partials/_nav.html.twig') }}</ul></nav>
         {% if site.cities %}<nav aria-label="Villes"><p class="foot-name">Près de chez vous</p><ul>{% for city in site.cities %}<li><a href="{{ content_url(city) }}">Plombier à {{ city.name }}</a></li>{% endfor %}</ul></nav>{% endif %}
     </div>
-    <p class="wrap foot-legal"><a href="{{ path('legal') }}">Mentions légales</a><a href="{{ path('privacy') }}">Confidentialité</a></p>
+    <div class="wrap foot-legal"><a href="{{ path('legal') }}">Mentions légales</a><a href="{{ path('privacy') }}">Confidentialité</a><a class="to-top" href="#top"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M13 30V5M3 14 13 4l10 10"/></svg>Revenir en haut</a></div>
 </footer>

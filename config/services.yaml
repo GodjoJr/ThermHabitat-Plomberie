@@ -28,3 +28,8 @@ when@test: &test
     parameters:
         app.storage_dir: '%kernel.project_dir%/var/test/storage'
         app.medias_dir: '%kernel.project_dir%/var/test/medias'
+
+when@panther:
+    parameters:
+        app.storage_dir: '%kernel.project_dir%/var/panther/storage'
+        app.medias_dir: '%kernel.project_dir%/var/panther/medias'

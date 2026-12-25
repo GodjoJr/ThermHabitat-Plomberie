@@ -25,12 +25,15 @@ ul,ol{padding-left:22px}
 .brand{display:flex;gap:18px;text-decoration:none;flex:none}
 .logo{width:var(--logo);height:auto;display:block;overflow:visible;flex:none;color:var(--pipe)}
 .name{line-height:1.15;padding-top:8px}.name strong{display:block}
-.menu-wide{margin:0 auto;padding-top:12px}.menu-wide ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px}
-.menu-wide a{text-decoration:none;display:block;padding:4px 0}.menu-wide a:hover,.menu-wide [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
-.head .phone{white-space:nowrap}.menu-button{display:none}
-.menu-small{border:0;margin:0;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);padding:24px 20px}
-.menu-small ul{list-style:none;padding:0;margin-top:20px}.menu-small li a{display:block;padding:13px 0;font-size:22px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--soft)}
-.menu-close,.menu-button{font:600 18px/1.3 "Familjen Grotesk",system-ui,sans-serif;min-height:50px;padding:10px 16px;border:2px solid var(--ink);border-radius:8px;background:none;color:inherit;cursor:pointer}
+.head .phone{white-space:nowrap;margin-left:auto}
+.menu-close,.menu-button{display:inline-flex;align-items:center;gap:10px;font:600 18px/1.3 "Familjen Grotesk",system-ui,sans-serif;min-height:50px;padding:10px 18px;border:2px solid var(--ink);border-radius:8px;background:none;color:inherit;cursor:pointer}
+.menu-button svg{stroke:currentColor;stroke-width:2.5;stroke-linecap:round}.menu-button:hover,.menu-close:hover{background:#fff}
+.menu{border:0;margin:0 0 0 auto;inset:0;width:min(440px,100%);height:100%;max-width:none;max-height:none;overflow-y:auto;background:var(--bg);color:var(--ink);padding:28px 32px}
+.menu::backdrop{background:var(--ink);opacity:.55}
+.menu-close{display:flex;margin-left:auto}
+.menu ul{list-style:none;padding:0;margin-top:20px}.menu li a{display:block;padding:12px 0;font-size:22px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--soft)}
+.menu a:hover{text-decoration:underline}.menu [aria-current]{border-color:var(--pipe)}
+@media(prefers-reduced-motion:no-preference){.menu{transition:translate .25s ease-out,display .25s allow-discrete,overlay .25s allow-discrete;translate:100% 0}.menu:popover-open{translate:0 0}@starting-style{.menu:popover-open{translate:100% 0}}}
 
 /* Tuyau : la jambe du T descend dans la page et dessert chaque partie */
 .net{position:relative;display:flow-root}
@@ -96,22 +99,33 @@ ul,ol{padding-left:22px}
 .form-legal{font-size:16px;margin-top:18px}.trap{position:absolute;left:-10000px;height:1px;overflow:hidden}
 
 /* Pied de page */
-.foot{background:var(--ink);color:#fff;padding:56px 0 36px}.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px 48px}.foot ul{list-style:none;padding:0}.foot li a,.foot-legal a{display:inline-block;padding:5px 0}.foot-name{font-weight:600;margin-bottom:8px}.foot p+p{margin-top:8px}.foot-legal{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px!important}.foot :focus-visible{outline-color:#fff}
+.foot{background:var(--ink);color:#fff;padding:56px 0 36px}.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px 48px}.foot ul{list-style:none;padding:0}.foot li a,.foot-legal a{display:inline-block;padding:5px 0}.foot-name{font-weight:600;margin-bottom:8px}.foot p+p{margin-top:8px}.foot-legal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:36px}.foot-brand{display:inline-flex;gap:16px;text-decoration:none;margin-bottom:20px}.foot .logo{width:104px;color:#fff}.foot .name{padding-top:2px}
+.foot-legal .to-top{display:inline-flex;align-items:center;gap:12px;margin-left:auto;font-weight:600;text-decoration:none}.to-top:hover{text-decoration:underline}.to-top svg{transition:translate .25s ease-out}.to-top:hover svg,.to-top:focus-visible svg{translate:0 -5px}
+.foot :focus-visible{outline-color:#fff}
 
-@media(min-width:1261px){.head .call{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(min-width:1261px) and (max-width:1400px){.head{gap:10px}.brand{gap:14px}.menu-wide ul{gap:6px 12px;font-size:15.5px}}
-@media(max-width:1260px){.menu-wide{display:none}.menu-button{display:block}.brand{margin-right:auto}}
 @media(max-width:980px){
  :root{--w:6px;--pad:46px;--logo:84px;--stem:12px;--h:min(560px,calc((100vw - 86px)*.922))}
  .wrap{padding:0 20px}.head .num{display:none}.head{gap:10px;padding-top:22px}.brand{gap:14px}.name{padding-top:2px}.head .btn,.menu-button{padding:8px 13px;min-height:46px}
  .hero{grid-template-columns:minmax(0,1fr);gap:0}.hero-text{padding:36px 0 28px}.picker{margin-left:-8px}.picker a,.picker button{padding:10px 8px}.hero-text .btn{width:100%}.track,.water{stroke-width:15}
  .feed{height:34px;border-bottom-left-radius:18px}
  .split,.intro,.page-top{grid-template-columns:minmax(0,1fr)}.page-top>picture{padding-left:var(--pad)}.page-top{gap:0;margin-bottom:28px}
- .branch::before{width:26px;height:44px;border-bottom-left-radius:16px}.foot-in{grid-template-columns:1fr}
+ .branch::before{width:26px;height:44px;border-bottom-left-radius:16px}.foot-in{grid-template-columns:1fr}.foot-legal .to-top{width:100%;margin:12px 0 0}
 }
 @media(max-width:520px){.two{grid-template-columns:1fr}.opt,.quote-form .btn,.result .btn{width:100%}.opt{text-align:left}.name{font-size:16px}}
-@media(max-width:400px){h1{font-size:30px}.head{gap:8px}.brand{gap:10px}.name{font-size:15px}.head .btn,.menu-button{font-size:16px;padding:8px}}
+@media(max-width:980px){.menu{padding:22px 20px}}
+@media(max-width:400px){h1{font-size:30px}.head{gap:8px}.brand{gap:10px}.name{font-size:15px}.head .btn,.menu-button{font-size:16px;padding:8px}.menu-button svg{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 @media print{.riser,.branch::before,.feed,.house,.menu-button,.phone{display:none}}
 .nb{white-space:nowrap}
 .demo-banner{background:#fdeabf;color:#4a3300;font-size:16px}
+.form-status.ok{margin-top:24px;max-width:46em}
+
+/* Mouvements discrets, coupés si le visiteur demande moins d’animations */
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+ .head{view-transition-name:head}
+ .result{animation:arrive .35s ease-out}@keyframes arrive{from{opacity:0;translate:0 12px}}
+ .card img{transition:scale .4s ease-out}.card picture{overflow:hidden;border-radius:8px;margin-bottom:12px}.card picture img{margin:0}.card a:hover img{scale:1.03}
+ .faq details{interpolate-size:allow-keywords}.faq details::details-content{height:0;overflow:clip;transition:height .3s ease-out,content-visibility .3s allow-discrete}.faq details[open]::details-content{height:auto}
+}

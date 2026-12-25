@@ -1,3 +1,5 @@
+import { startMotion } from './motion.ts';
+
 // L'eau descend du logo, entre dans la maison, puis suit le défilement et dessert chaque partie.
 export async function startPipe(): Promise<void> {
     const root = document.documentElement;
@@ -11,6 +13,7 @@ export async function startPipe(): Promise<void> {
         const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
         gsap.registerPlugin(ScrollTrigger);
         root.classList.add('moving');
+        startMotion(gsap, ScrollTrigger);
 
         const hero = net.querySelector<HTMLElement>('.hero');
         const branches = [...net.querySelectorAll<HTMLElement>('.branch')];

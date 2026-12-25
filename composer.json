@@ -107,6 +107,7 @@
     },
     "require-dev": {
         "dama/doctrine-test-bundle": "^8.8",
+        "dbrekelmans/bdi": "^1.4",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-doctrine": "^2.1",
