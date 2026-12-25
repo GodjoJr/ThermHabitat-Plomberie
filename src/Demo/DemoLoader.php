@@ -112,7 +112,7 @@ final class DemoLoader
         return $count;
     }
 
-    /** @param array<string, array<string, string>> $photos */
+    /** @param array<string, array<string, mixed>> $photos */
     private function placePhotos(array $photos): void
     {
         $home = $this->site->home();
@@ -128,6 +128,16 @@ final class DemoLoader
                 if (null !== $content && null === $content->image) {
                     $content->image = $this->media($name);
                     $this->change($content);
+                }
+            }
+        }
+        foreach ($photos['sections'] ?? [] as $slug => $spots) {
+            $trade = $this->em->getRepository(Trade::class)->findOneBy(['slug' => $slug]);
+            foreach ($trade->sections ?? [] as $section) {
+                $name = null === $section->spot ? null : ($spots[$section->spot->value] ?? null);
+                if (null !== $trade && null !== $name && null === $section->image) {
+                    $section->image = $this->media($name);
+                    $this->change($trade);
                 }
             }
         }

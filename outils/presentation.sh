@@ -16,6 +16,7 @@ grep -q '^APP_SECRET=' .env.local || echo "APP_SECRET=$(php -r 'echo bin2hex(ran
 rm -rf public/assets
 export APP_ENV=presentation APP_DEBUG=0
 c="php -d memory_limit=512M bin/console --no-interaction --quiet"
+composer dump-autoload --optimize --quiet
 $c cache:clear
 $c doctrine:migrations:migrate --allow-no-migration
 $c importmap:install

@@ -3,7 +3,7 @@
 <div class="page-top">{{ include('site/partials/_page_head.html.twig') }}{{ media(content.image, '(max-width: 980px) 90vw, 560px', true) }}</div>
 <p class="page-actions"><a class="btn" href="#estimation">Estimer mon intervention</a>{{ include('site/partials/_phone.html.twig') }}</p>
 <section class="branch"><div class="prose">{{ content.body|sanitize_html('site') }}{% if content.source %}<p class="source">{{ content.source }}</p>{% endif %}</div></section>
-<section class="branch"><div><h2>Nos métiers à {{ content.name }}</h2><ul class="towns">{% for trade in site.trades %}<li><a href="{{ content_url(trade) }}">{{ trade.name }}</a></li>{% endfor %}</ul></div></section>
+<section class="branch"><div><h2>Nos métiers à {{ content.name }}</h2><ul class="cards">{% for trade in site.trades %}<li class="card"><a href="{{ content_url(trade) }}">{{ media(trade.image, '(max-width: 640px) 90vw, 280px') }}<strong>{{ trade.name }}</strong><span>{{ trade.summary }}</span></a></li>{% endfor %}</ul></div></section>
 {% set projects = site.projects({city: content}, 3) %}
 {% if projects %}<section class="branch"><div><h2>Nos chantiers à {{ content.name }}</h2><ul class="cards">{% for project in projects %}{{ include('site/partials/_project_card.html.twig') }}{% endfor %}</ul></div></section>{% endif %}
 <section class="branch" id="estimation"><div><h2>Combien ça coûte ?</h2>{{ include('site/partials/_estimator.html.twig') }}</div></section>

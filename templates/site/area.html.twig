@@ -2,5 +2,5 @@
 {% block main %}
 {{ include('site/partials/_sketch_hero.html.twig', {name: 'area'}) }}
 <section class="branch split"><div class="prose">{{ content.body|sanitize_html('site') }}</div>{{ media(content.image ?? site.home.areaImage, '(max-width: 980px) 90vw, 560px') }}</section>
-<section class="branch last"><div><h2>Nos pages par ville</h2><ul class="towns">{% for city in site.cities %}<li><a href="{{ content_url(city) }}">Plombier à {{ city.name }}</a></li>{% endfor %}</ul><p class="page-actions flat"><a class="btn" href="{{ path('contact') }}">Demander si vous intervenez chez moi</a></p></div></section>
+<section class="branch last"><div><h2>Nos pages par ville</h2><ul class="cards">{% for city in site.cities %}<li class="card"><a href="{{ content_url(city) }}">{{ media(city.image, '(max-width: 640px) 90vw, 280px') }}<strong>Plombier à {{ city.name }}</strong></a></li>{% endfor %}</ul><p class="page-actions flat"><a class="btn" href="{{ path('contact') }}">Demander si vous intervenez chez moi</a></p></div></section>
 {% endblock %}

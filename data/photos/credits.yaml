@@ -87,3 +87,99 @@ puys:
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Champs_-_Aire_des_Volcans_d%27Auvergne_-_Vue_sur_la_cha%C3%AEne_des_Puys_depuis_la_table_d%27orientation.jpeg'
     focalX: 40
     focalY: 45
+wc-suspendu:
+    alt: 'Salle de bain sombre avec WC suspendu'
+    author: 'thierrytutin'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:2016_Grevillia_(28143141143).jpg'
+    focalX: 60
+    focalY: 60
+douche-plain-pied:
+    alt: 'Salle de bain en pierre grise avec douche de plain-pied'
+    author: 'thierrytutin'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:2016_Grevillia_(28681424721).jpg'
+    focalX: 60
+    focalY: 50
+robinet-radiateur:
+    alt: 'Mètre ruban posé près du robinet d’un radiateur'
+    author: 'Shixart1985'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_person_is_using_a_tape_measure_to_check_the_dimensions_of_a_radiator_valve_in_a_home_setting.jpg'
+    focalX: 35
+    focalY: 55
+beaumont:
+    alt: 'Beaumont sur sa butte, au sud de Clermont-Ferrand'
+    author: 'Romary'
+    license: 'CC BY 2.5'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.5/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Beaumont63_6.JPG'
+    focalX: 50
+    focalY: 50
+ballon:
+    alt: 'Personne ouvrant une vanne sous un ballon d’eau chaude'
+    author: 'Shixart1985'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Businesswoman_operates_valve_in_a_utility_room_to_manage_plumbing_system_for_heat_pump_in_a_residential_building.jpg'
+    focalX: 60
+    focalY: 45
+chamalieres:
+    alt: 'Façade Belle Époque dans une rue de Chamalières'
+    author: 'David Lofink'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chamali%C3%A8res,_France_(49280306306).jpg'
+    focalX: 65
+    focalY: 60
+arret-eau:
+    alt: 'Vanne d’arrêt sur des tuyaux en cuivre'
+    author: 'Tony Webster'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Copper_Water_Pipes_and_Water_Line_Shutoff.jpg'
+    focalX: 55
+    focalY: 60
+cournon:
+    alt: 'Vue du centre de Cournon-d’Auvergne'
+    author: 'Auteur non renseigné'
+    license: 'Domaine public'
+    licenseUrl: 'https://commons.wikimedia.org/wiki/File:Cournon_d%27auvergne.jpg'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cournon_d%27auvergne.jpg'
+    focalX: 50
+    focalY: 55
+salle-de-bain-claire:
+    alt: 'Salle de bain claire avec douche vitrée, WC suspendu et vasque'
+    author: 'Tony Webster'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hotel_Room_Bathroom_-_Sheraton_Amsterdam_Airport_Hotel_and_Conference_Center_(53929000470).jpg'
+    focalX: 50
+    focalY: 50
+issoire:
+    alt: 'Toits d’Issoire et clochers de l’abbatiale'
+    author: 'Auteur non renseigné'
+    license: 'Domaine public'
+    licenseUrl: 'https://commons.wikimedia.org/wiki/File:Issoire_depuis_la_Tour_de_l%27Horloge.jpg'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Issoire_depuis_la_Tour_de_l%27Horloge.jpg'
+    focalX: 50
+    focalY: 55
+evier-inox:
+    alt: 'Évier en inox et son mitigeur'
+    author: 'Fructibus'
+    license: 'CC0 (domaine public)'
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Small_sink_2017_-_A.jpg'
+    focalX: 50
+    focalY: 55
+robinet:
+    alt: 'Gouttes d’eau sous un robinet chromé'
+    author: 'Shixart1985'
+    license: 'CC BY 2.0'
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.fr'
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Water_at_the_kitchen_tap_closeup.jpg'
+    focalX: 55
+    focalY: 50

@@ -37,7 +37,7 @@ final class DemoTest extends AdminTestCase
         $this->loader()->load(); // Deux fois : aucun doublon
         self::assertSame(2, self::em()->getRepository(Project::class)->count());
         self::assertSame(2, self::em()->getRepository(QuoteRequest::class)->count());
-        self::assertSame(11, self::em()->getRepository(Media::class)->count());
+        self::assertSame(22, self::em()->getRepository(Media::class)->count());
 
         $dir = self::getContainer()->getParameter('app.medias_dir');
         foreach ([...PagesTest::pages(), ['/realisations'], ['/realisations/exemple-salle-de-bain-a-beaumont']] as [$url]) {

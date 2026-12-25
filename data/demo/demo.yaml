@@ -2,7 +2,12 @@
 photos:
     home: { introImage: vanne, areaImage: clermont }
     trades: { depannage-plomberie: depannage, salle-de-bain: salle-de-bain, chauffage: radiateur, chauffe-eau: chauffe-eau }
-    cities: { chamalieres: vasque, beaumont: vanne, cournon-d-auvergne: thermostat, issoire: evier }
+    cities: { chamalieres: chamalieres, beaumont: beaumont, cournon-d-auvergne: cournon, issoire: issoire }
+    sections:
+        depannage-plomberie: { valve: arret-eau, leak: depannage, drain: evier-inox, tap: robinet }
+        salle-de-bain: { shower: douche-plain-pied, toilet: wc-suspendu, basin: salle-de-bain-claire }
+        chauffage: { cold_radiator: thermostat, radiator: robinet-radiateur, boiler_care: vanne }
+        chauffe-eau: { safety: chauffe-eau, tank: ballon }
     pages: { area: puys }
 
 # Numéro réservé à la fiction par l'Arcep

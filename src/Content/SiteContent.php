@@ -17,10 +17,14 @@ use App\Enum\MediaOrigin;
 use App\Enum\PageKey;
 use App\Media\MediaUsage;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Contracts\Service\ResetInterface;
 
 /** Contenus publiés, dans l'ordre choisi au back-office. */
-final class SiteContent
+final class SiteContent implements ResetInterface
 {
+    /** @var array<string, mixed> lectures déjà faites pour cette page */
+    private array $memo = [];
+
     /** @var array<class-string, object> contenus remplacés le temps d'un aperçu */
     private array $overrides = [];
 
@@ -31,6 +35,44 @@ final class SiteContent
     public function override(object $content): void
     {
         $this->overrides[$content::class] = $content;
+    }
+
+    public function reset(): void
+    {
+        $this->memo = $this->overrides = [];
+    }
+
+    /**
+     * @template T
+     *
+     * @param \Closure(): T $read
+     *
+     * @return T
+     */
+    private function once(string $key, \Closure $read): mixed
+    {
+        if (!\array_key_exists($key, $this->memo)) {
+            $this->memo[$key] = $read();
+        }
+
+        return $this->memo[$key];
+    }
+
+    /**
+     * Contenus publiés avec leur image, en une seule requête.
+     *
+     * @template T of object
+     *
+     * @param class-string<T> $class
+     *
+     * @return list<T>
+     */
+    private function publishedWithImage(string $class): array
+    {
+        /** @var list<T> $rows */
+        $rows = $this->em->createQuery("SELECT c, m FROM $class c LEFT JOIN c.image m WHERE c.published = true ORDER BY c.position ASC, c.id ASC")->getResult();
+
+        return $rows;
     }
 
     public function business(): BusinessInfo
@@ -63,7 +105,7 @@ final class SiteContent
     /** @return list<Trade> */
     public function trades(): array
     {
-        return $this->em->getRepository(Trade::class)->findBy(['published' => true], ['position' => 'ASC', 'id' => 'ASC']);
+        return $this->once('trades', fn () => $this->publishedWithImage(Trade::class));
     }
 
     public function trade(string $slug): ?Trade
@@ -74,7 +116,7 @@ final class SiteContent
     /** @return list<City> */
     public function cities(): array
     {
-        return $this->em->getRepository(City::class)->findBy(['published' => true], ['position' => 'ASC', 'id' => 'ASC']);
+        return $this->once('cities', fn () => $this->publishedWithImage(City::class));
     }
 
     public function city(string $slug): ?City
@@ -89,7 +131,9 @@ final class SiteContent
      */
     public function projects(array $criteria = [], ?int $limit = null): array
     {
-        return $this->em->getRepository(Project::class)->findBy($criteria + ['published' => true], ['completedOn' => 'DESC', 'id' => 'DESC'], $limit);
+        $key = \sprintf('projects-%d-%d-%d', $criteria['trade']->id ?? 0, $criteria['city']->id ?? 0, $limit ?? 0);
+
+        return $this->once($key, fn () => $this->em->getRepository(Project::class)->findBy($criteria + ['published' => true], ['completedOn' => 'DESC', 'id' => 'DESC'], $limit));
     }
 
     public function project(string $slug): ?Project
@@ -115,13 +159,15 @@ final class SiteContent
     /** Vrai tant qu'un prix, un chantier ou un téléphone d'exemple est affiché. */
     public function hasDemo(): bool
     {
-        foreach ([BusinessInfo::class, Intervention::class, EmergencyRate::class, Project::class] as $class) {
-            if ($this->em->getRepository($class)->count(['isDemo' => true]) > 0) {
-                return true;
+        return $this->business()->isDemo || $this->once('demo', function (): bool {
+            foreach ([Intervention::class, EmergencyRate::class, Project::class] as $class) {
+                if ($this->em->getRepository($class)->count(['isDemo' => true]) > 0) {
+                    return true;
+                }
             }
-        }
 
-        return false;
+            return false;
+        });
     }
 
     /** @return list<Media> images libres de droits utilisées sur le site, à créditer */
@@ -145,6 +191,6 @@ final class SiteContent
         /** @var T|null $override */
         $override = $this->overrides[$class] ?? null;
 
-        return $override ?? $this->em->getRepository($class)->findOneBy([]) ?? new $class();
+        return $override ?? $this->once($class, fn () => $this->em->getRepository($class)->findOneBy([]) ?? new $class());
     }
 }
