@@ -5,7 +5,11 @@
 <title>Maquette v2 : ThermHabitat Plomberie</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#22282b;--bg:#f1f4f4;--cu:#b9683a;--cu-d:#86421f;--lit:#f5d9c4;--soft:#d5dddd;
+:root{--ink:#14284b;--bg:#f3f6fa;--cu:#2372d9;--hot:#e2553f;--lit:#d5e6fc;--soft:#d3dce8}
+[data-theme=cuivre]{--bg:#f4f6f9;--cu:#c96f3b;--hot:#9a4a22;--lit:#fbe1d1;--soft:#d6dde7}
+[data-theme=laiton]{--bg:#f5f6f8;--cu:#dc9a14;--hot:#c4502c;--lit:#fdeabf;--soft:#d8dde5}
+[data-theme=sapin]{--ink:#113a35;--bg:#f1f7f4;--cu:#138a6b;--hot:#dd5a3c;--lit:#c9ecdf;--soft:#d0dfd9}
+:root{
  --w:10px;--pad:104px;--logo:140px;--stem:20px;
  --h:min(540px,calc(100vh - 150px),40vw);--hw:calc(var(--h)*1.0843)}
 *{box-sizing:border-box;margin:0}
@@ -13,7 +17,7 @@ body{background:var(--bg);color:var(--ink);font:400 18px/1.55 'Familjen Grotesk'
 .wrap{max-width:1300px;margin:auto;padding:0 32px}
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
 h1{font-size:clamp(34px,3.7vw,50px)}h2{font-size:clamp(30px,3.8vw,48px)}h3{font-size:clamp(25px,2.5vw,32px)}
-.btn{display:inline-block;background:var(--cu-d);color:#fff;font-weight:600;padding:14px 22px;border-radius:8px;text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:600;padding:14px 22px;border-radius:8px;text-decoration:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 header{display:flex;align-items:flex-start;gap:18px;padding-top:28px;position:relative;z-index:2}
 header svg{width:var(--logo);height:auto;display:block;overflow:visible;flex:none}
@@ -35,13 +39,15 @@ header svg{width:var(--logo);height:auto;display:block;overflow:visible;flex:non
 .feed.f{border-color:var(--cu);clip-path:inset(0 100% 0 0);transition:clip-path .6s linear .75s}
 .wet .feed.f{clip-path:inset(0)}
 .house{position:relative;width:var(--hw);height:var(--h);display:block;justify-self:end}
-.room{cursor:pointer}.room>rect{fill:#fff;transition:fill .35s}.room:hover>rect{fill:#fbf1ea}.room.on>rect{fill:var(--lit)}
+.room{cursor:pointer}.room>rect{fill:#fff;transition:fill .35s}.room:hover>rect{fill:var(--bg)}.room.on>rect{fill:var(--lit)}
 .obj{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.ln{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .t,.c{fill:none;stroke-width:12;stroke-linejoin:round}.t{stroke:var(--soft)}
-.c{stroke:var(--cu);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s linear 1.3s}.c.l{transition:stroke-dashoffset .6s linear 1.6s}.c.h{stroke:var(--cu-d);transition:stroke-dashoffset .8s linear 2.2s}
+.c{stroke:var(--cu);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s linear 1.3s}.c.l{transition:stroke-dashoffset .6s linear 1.6s}.c.h{stroke:var(--hot);transition:stroke-dashoffset .8s linear 2.2s}
 .wet .c{stroke-dashoffset:0}
 .jobs{padding-top:clamp(72px,9vw,120px)}
-.job{position:relative;padding:0 0 clamp(52px,6vw,84px) var(--pad);display:grid;grid-template-columns:1fr 1.3fr;gap:8px 48px}
+.job{position:relative;padding:0 0 clamp(52px,6vw,84px) var(--pad);display:grid;grid-template-columns:1fr 1.1fr;gap:20px 48px;align-items:start}
+.job img,.end img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}.job h3{margin-bottom:12px}
+.end img{aspect-ratio:21/9;margin-top:32px}.credits{font-size:15px;margin-top:14px}
 .job::before,.end::before{content:"";position:absolute;left:var(--stem);top:-26px;width:calc(var(--pad) - var(--stem) - 18px);height:50px;border:solid var(--soft);border-width:0 0 var(--w) var(--w);border-bottom-left-radius:30px;transition:border-color .5s}
 .job.on::before,.end::before{border-color:var(--cu)}
 .job p{max-width:34em}.job a{color:inherit;font-weight:600;text-underline-offset:4px;display:inline-block;margin-top:10px}
@@ -58,10 +64,14 @@ header svg{width:var(--logo);height:auto;display:block;overflow:visible;flex:non
  .hero{grid-template-columns:1fr;gap:0}.txt{padding:36px 0 28px}.list{margin-left:-8px}.list button{padding:10px 8px}.go{display:block;text-align:center}.house{justify-self:end}.t,.c{stroke-width:15}
  .feed{height:34px;border-bottom-left-radius:18px}
  .job{grid-template-columns:1fr}.job::before{width:26px;height:44px;border-bottom-left-radius:16px}.end::before{width:26px;height:26px;border-bottom-left-radius:16px}}
+#pal{position:fixed;z-index:9;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:#fff;border:1px solid #9aa5b5;border-radius:10px;box-shadow:0 4px 18px #0003;max-width:calc(100vw - 16px)}
+#pal button{font:600 14px/1.2 'Familjen Grotesk';display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 11px;border:0;border-radius:6px;background:none;color:#222;cursor:pointer}#pal button[aria-pressed=true]{background:#e6eaf0}
+#pal i{width:20px;height:20px;border-radius:50%;flex:none;background:linear-gradient(90deg,var(--ink) 50%,var(--cu) 50%)}#pal [data-t=eau] i{background:linear-gradient(90deg,#14284b 50%,#2372d9 50%)}#pal [data-t=cuivre] i,#pal [data-t=laiton] i{background:linear-gradient(90deg,#14284b 50%,var(--cu) 50%)}
+@media(max-width:700px){#pal button{flex-direction:column;gap:4px;font-size:12px;padding:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 </style></head><body><div class="wrap first" id="page">
 <header>
- <svg viewBox="0 0 252 170" role="img" aria-label="THP" fill="none" stroke="#b9683a" stroke-width="18">
+ <svg viewBox="0 0 252 170" role="img" aria-label="THP" fill="none" stroke="var(--cu)" stroke-width="18">
   <path d="M0 14H90a20 20 0 0 1 20 20V160M45 14V170M110 92H204a39 39 0 0 0 0-78H194a20 20 0 0 0-20 20V160"/></svg>
  <p class="name">ThermHabitat<span>Plomberie</span></p>
  <a class="btn" href="#prix">Appeler<span class="num"> le 04 73 XX XX XX</span></a>
@@ -70,30 +80,40 @@ header svg{width:var(--logo);height:auto;display:block;overflow:visible;flex:non
  <section class="hero"><div class="feed"></div><div class="feed f"></div>
   <div class="txt"><h1>Plombier à Clermont‑Ferrand et dans le Puy‑de‑Dôme</h1>
    <p>Montrez-nous où se trouve le problème dans la maison.</p>
-   <ul class="list" id="list"></ul><a class="btn go" id="go" href="#prix">Estimer un dépannage</a></div>
+   <ul class="list" id="list"></ul><a class="btn go" id="go" href="#prix">Estimer mon dépannage</a></div>
   <svg class="house" viewBox="0 0 720 664" aria-hidden="true">
-   <path d="M520 60h52v120h-52zM24 226 360 34 696 226zM60 218h600v446H60z" fill="#22282b"/>
+   <path d="M520 60h52v120h-52zM24 226 360 34 696 226zM60 218h600v446H60z" fill="var(--ink)"/>
    <g class="room" data-j="Salle de bain"><rect x="74" y="232" width="318" height="180"/><path class="ln" d="M112 262v66M100 262h28"/><path class="obj" d="M96 340h152v22a30 30 0 0 1-30 30h-92a30 30 0 0 1-30-30zM296 330h22v32h-22zM282 362h64c0 20-14 28-26 30h-24c-8-4-14-14-14-30z"/></g>
    <g class="room" data-j="Chauffage"><rect x="404" y="232" width="242" height="180"/><path class="obj" d="M452 318h140v66H452zM476 254h92v42h-92z"/><path class="ln" d="M475 318v66M498 318v66M522 318v66M546 318v66M569 318v66M522 254v42"/></g>
-   <g class="room" data-j="Dépannage"><rect x="74" y="424" width="318" height="202"/><path class="obj" d="M104 520h200v106H104z"/><path class="ln" d="M204 520v106M170 520v-34a16 16 0 0 1 32 0v6"/><path d="M202 502c7 10 9 13 9 17a9 9 0 0 1-18 0c0-4 2-7 9-17z" fill="#22282b"/></g>
+   <g class="room" data-j="Dépannage"><rect x="74" y="424" width="318" height="202"/><path class="obj" d="M104 520h200v106H104z"/><path class="ln" d="M204 520v106M170 520v-34a16 16 0 0 1 32 0v6"/><path d="M202 502c7 10 9 13 9 17a9 9 0 0 1-18 0c0-4 2-7 9-17z" fill="var(--ink)"/></g>
    <g class="room" data-j="Chauffe-eau"><rect x="404" y="424" width="242" height="202"/><rect class="obj" x="482" y="448" width="82" height="126" rx="22"/><circle class="ln" cx="523" cy="540" r="9"/></g>
    <g pointer-events="none" id="pipes"></g></svg>
  </section>
  <div class="jobs">
- <section class="job"><h3>Dépannage et fuites</h3><div><p>Réparer une fuite, déboucher une évacuation, remplacer un robinet.</p><a href="#prix" data-pick="Dépannage">Estimer un dépannage</a></div></section>
- <section class="job"><h3>Salle de bain</h3><div><p>Remplacer une douche ou un WC, ou rénover la pièce entière.</p><a href="#prix" data-pick="Salle de bain">Estimer une salle de bain</a></div></section>
- <section class="job"><h3>Chauffage</h3><div><p>Installer, entretenir ou remplacer des radiateurs et des chaudières.</p><a href="#prix" data-pick="Chauffage">Estimer un chauffage</a></div></section>
- <section class="job"><h3>Chauffe-eau</h3><div><p>Réparer l’appareil en place ou le remplacer.</p><a href="#prix" data-pick="Chauffe-eau">Estimer un chauffe-eau</a></div></section></div>
+ <section class="job"><div><h3>Dépannage et fuites</h3><p>Réparer une fuite, déboucher une évacuation, remplacer un robinet.</p><a href="#prix" data-pick="Dépannage">Estimer mon dépannage</a></div><img src="photos/depannage.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="ALT1"></section>
+ <section class="job"><div><h3>Salle de bain</h3><p>Remplacer une douche ou un WC, ou rénover la pièce entière.</p><a href="#prix" data-pick="Salle de bain">Estimer ma salle de bain</a></div><img src="photos/salle-de-bain.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="ALT2"></section>
+ <section class="job"><div><h3>Chauffage</h3><p>Installer, entretenir ou remplacer des radiateurs et des chaudières.</p><a href="#prix" data-pick="Chauffage">Estimer mes travaux de chauffage</a></div><img src="photos/chauffage.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="ALT3"></section>
+ <section class="job"><div><h3>Chauffe-eau</h3><p>Réparer l’appareil en place ou le remplacer.</p><a href="#prix" data-pick="Chauffe-eau">Estimer mon chauffe-eau</a></div><img src="photos/chauffe-eau.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="ALT4"></section></div>
  <section class="sec in" id="prix"><h2>Combien ça coûte ?</h2><p>Deux questions, une fourchette de prix. Aucune coordonnée à donner.</p><div id="est"></div></section>
 </main>
-<section class="end"><div class="in"><h2>Autour de Clermont‑Ferrand</h2><p style="max-width:34em;margin-top:12px">Cournon-d’Auvergne, Chamalières, Beaumont, Issoire et le reste du Puy‑de‑Dôme.</p></div></section>
+<section class="end"><div class="in"><h2>Autour de Clermont‑Ferrand</h2><p style="max-width:34em;margin-top:12px">Cournon-d’Auvergne, Chamalières, Beaumont, Issoire et le reste du Puy‑de‑Dôme.</p><img src="photos/clermont.jpg" width="1600" height="686" loading="lazy" decoding="async" alt="ALT5"><p class="credits">CREDITS</p></div></section>
 </div>
+<div id="pal" role="group" aria-label="Couleurs de la maquette"></div>
 <script src="estimation.js"></script>
+<script>
+// Sélecteur de palettes : outil de maquette, absent du site final.
+const T={eau:'Marine et eau',cuivre:'Marine et cuivre',laiton:'Marine et laiton',sapin:'Vert sapin'};
+const pal=document.getElementById('pal');
+function theme(t){if(!(t in T))t='eau';document.documentElement.dataset.theme=t;pal.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));history.replaceState(null,'','?couleurs='+t+location.hash)}
+pal.innerHTML=Object.keys(T).map(t=>`<button type="button" data-t="${t}" data-theme="${t}"><i></i>${T[t]}</button>`).join('');
+pal.onclick=e=>{const b=e.target.closest('button');if(b)theme(b.dataset.t)};
+theme(new URLSearchParams(location.search).get('couleurs'));
+</script>
 <script>
 // Tracés : gris au repos, cuivre une fois l'eau arrivée.
 const P=[['c','M74 645H352a14 14 0 0 0 14-14V282a14 14 0 0 0-14-14H112'],['c l','M366 540H304'],['c l','M352 645H494a14 14 0 0 0 14-14V574'],['c h','M538 574V594a14 14 0 0 0 14 14H606a14 14 0 0 0 14-14V384a14 14 0 0 0-14-14H592']];
 document.getElementById('pipes').innerHTML=P.map(p=>`<path class="t" d="${p[1]}"/>`).join('')+P.map(p=>`<path class="${p[0]}" pathLength="1" d="${p[1]}"/>`).join('');
-const D={'Dépannage':['Dépannage et fuites','Robinet qui goutte, évacuation bouchée, canalisation percée.','Estimer un dépannage'],'Salle de bain':['Salle de bain','Douche, WC ou rénovation complète.','Estimer une salle de bain'],'Chauffage':['Chauffage','Radiateur froid, chaudière à entretenir ou à remplacer.','Estimer un chauffage'],'Chauffe-eau':['Chauffe-eau','Plus d’eau chaude, appareil qui fuit ou trop ancien.','Estimer un chauffe-eau']};
+const D={'Dépannage':['Dépannage et fuites','Robinet qui goutte, évacuation bouchée, canalisation percée.','Estimer mon dépannage'],'Salle de bain':['Salle de bain','Douche, WC ou rénovation complète.','Estimer ma salle de bain'],'Chauffage':['Chauffage','Radiateur froid, chaudière à entretenir ou à remplacer.','Estimer mes travaux de chauffage'],'Chauffe-eau':['Chauffe-eau','Plus d’eau chaude, appareil qui fuit ou trop ancien.','Estimer mon chauffe-eau']};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $('#list').innerHTML=Object.keys(D).map(k=>`<li><button type="button" data-j="${k}">${D[k][0]}<small>${D[k][1]}</small></button></li>`).join('');
 function show(k){$$('.room').forEach(r=>r.classList.toggle('on',r.dataset.j===k));$$('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===k));$('#go').textContent=D[k][2];pickJob(k)}
