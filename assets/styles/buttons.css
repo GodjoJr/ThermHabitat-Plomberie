@@ -1,9 +1,12 @@
 /* Styles de boutons choisis dans le back-office. Le style classique est dans site.css. */
 /* Le niveau d'eau */
 [data-buttons=eau] .btn{position:relative;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 2px var(--ink);transition:color .3s .1s;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10'%3E%3Cpath d='M0 5Q15 -4 30 5T60 5V10H0Z'/%3E%3C/svg%3E")}
-[data-buttons=eau] .btn::before{content:"";position:absolute;z-index:-1;left:0;width:calc(100% + 120px);top:calc(100% - 9px);height:140%;background:var(--lit);-webkit-mask:var(--wave) 0 0/60px 10px repeat-x,linear-gradient(#000 0 0) 0 9px/100% 100% no-repeat;mask:var(--wave) 0 0/60px 10px repeat-x,linear-gradient(#000 0 0) 0 9px/100% 100% no-repeat;transition:top .5s cubic-bezier(.3,.7,.3,1),translate .5s linear}
+[data-buttons=eau] .btn::before{content:"";position:absolute;z-index:-1;left:0;width:calc(100% + 120px);top:calc(100% - 9px);height:140%;background:var(--lit);-webkit-mask:var(--wave) 0 0/60px 10px repeat-x,linear-gradient(#000 0 0) 0 9px/100% 100% no-repeat;mask:var(--wave) 0 0/60px 10px repeat-x,linear-gradient(#000 0 0) 0 9px/100% 100% no-repeat;transition:top .5s cubic-bezier(.3,.7,.3,1)}
 [data-buttons=eau] .btn:is(:hover,:focus-visible,:active){color:var(--ink);text-decoration:none}
-[data-buttons=eau] .btn:is(:hover,:focus-visible,:active)::before{top:-12px;translate:-60px 0}
+[data-buttons=eau] .btn:is(:hover,:focus-visible,:active)::before{top:-12px}
+/* La vague avance sans fin, d'une longueur d'onde : le raccord ne se voit pas. Seul le déplacement est animé, donc sans coût pour le défilement. */
+@media(prefers-reduced-motion:no-preference){[data-buttons=eau] .btn::before{animation:wave 5s linear infinite}[data-buttons=eau] .btn:is(:hover,:focus-visible)::before{animation-duration:2.5s}}
+@keyframes wave{50%{translate:-30px -1.5px}to{translate:-60px 0}}
 /* Le coude */
 [data-buttons=coude] .btn{position:relative;background:none;box-shadow:none;color:var(--ink);justify-content:flex-start;border:solid var(--soft);border-width:0 6px 6px 0;border-radius:0 0 18px 0;padding:8px 26px 8px 2px;margin-right:10px;margin-top:10px;text-align:left}
 [data-buttons=coude] .btn::before{content:"";position:absolute;inset:0 -6px -6px 0;border:solid var(--pipe);border-width:0 6px 6px 0;border-radius:0 0 18px 0;clip-path:inset(0 66% 0 0);transition:clip-path .5s ease-out}
