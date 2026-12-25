@@ -37,7 +37,8 @@ L'artisan travaille aujourd'hui grâce au bouche-à-oreille. Le site doit lui am
 | --- | --- | --- |
 | PHP | 8.4 minimum en production, 8.5 en local | Exigé par scheb/2fa 8 et DoctrineBundle 3 |
 | Symfony | **7.4 LTS** | Support long, moins de migrations. EasyAdmin 5.12 et scheb/2fa 8.11 l'acceptent |
-| Base | MariaDB, Doctrine ORM et migrations | Disponible chez la plupart des hébergeurs |
+| Base | MySQL, Doctrine ORM et migrations | Seule base incluse dans l'hébergement mutualisé OVH. Même version en local, à relever à la commande |
+| Hébergement | OVH, offre web **Pro** ou supérieure, et domaine en `.fr` | Première offre avec accès SSH, nécessaire à Composer. PHP 8.4, tâches planifiées horaires, GD, Imagick et 512 Mo de mémoire |
 | Pages | Twig, rendu côté serveur | Tout le contenu est dans le HTML lu par Google |
 | Scripts | TypeScript avec AssetMapper et `sensiolabs/typescript-bundle` | Pas de Node en production. Si ce bundle encore jeune pose problème : Vite, compilé avant déploiement |
 | Animation | GSAP et ScrollTrigger, chargés après le contenu | Tuyau et maison seulement. Pas de 3D : elle n'apporterait rien ici |
@@ -59,7 +60,7 @@ Structure Symfony standard. Seul `public/` est servi par le web. La maquette act
 | Contact | `/contact` |
 | Légal | `/mentions-legales`, `/confidentialite` |
 
-L'accueil vise Clermont-Ferrand. Riom est la première ville à ajouter ensuite. La liste des villes est une proposition.
+L'accueil vise Clermont-Ferrand. Royat, Ceyrat et Riom pourront suivre.
 
 **Règles d'affichage**
 - Réalisations : ni lien de menu ni bloc d'accueil tant qu'aucune n'est publiée.
@@ -116,7 +117,7 @@ Titre, introduction, sections (titre, texte, image), interventions avec fourchet
 | --- | --- |
 | `User` | e-mail, mot de passe, rôle, secret de double authentification, codes de secours |
 | `BusinessInfo` (unique) | téléphone, horaires, message temporaire (congés, par exemple) |
-| `SiteSettings` (unique) | thème, adresse et choix de l'afficher ou non, SIRET, statut, TVA, assurance, médiateur, e-mail de réception, hébergeur |
+| `SiteSettings` (unique) | thème, adresse légale (mentions légales seulement), SIRET, statut, TVA, assurance, médiateur, e-mail de réception, hébergeur |
 | `HomeContent` (unique) | un champ par texte et par image de l'accueil |
 | `Trade` | nom, slug, introduction, image, pièce de la maison, ordre, publication, SEO |
 | `TradeSection`, `TradeFaq` | blocs ordonnés d'un métier |
@@ -178,10 +179,11 @@ Les 10 dernières versions de chaque contenu éditorial (accueil, métiers, vill
 ## 9. Référencement
 
 - Un seul `h1` par page, titres et descriptions uniques, adresses canoniques, Open Graph.
-- Données structurées JSON-LD : `Plumber` (coordonnées, horaires, zone), `Service` par métier, `BreadcrumbList`. Aucune note globale balisée à partir d'avis saisis par l'entreprise elle-même.
+- Données structurées JSON-LD : `Plumber` (téléphone, horaires, département et zone desservie, **sans adresse postale**), `Service` par métier, `BreadcrumbList`. Aucune note globale balisée à partir d'avis saisis par l'entreprise elle-même.
 - `sitemap.xml` généré à partir des pages publiées, `robots.txt`, page 404 utile.
 - Liens entre métiers, villes et réalisations.
-- Nom, adresse et téléphone identiques partout, et identiques à la fiche Google Business.
+- Nom, téléphone et zone identiques partout, et identiques à la fiche Google Business, déclarée comme entreprise se déplaçant chez ses clients, adresse masquée.
+- Google favorise les entreprises proches de la personne qui cherche : les pages de villes et les réalisations localisées compensent en partie.
 - **Budget mobile** : LCP sous 2,5 s, CLS sous 0,1, INP sous 200 ms. Au plus 100 Ko de JavaScript compressé. Objectif Lighthouse : 95 ou plus en performance, SEO et accessibilité.
 - Environnements de test en `noindex`.
 
@@ -236,10 +238,12 @@ Hors du code mais décisif : créer la fiche Google Business, demander des avis 
 
 ## 13. Contenu à fournir
 
-**En attente de réponse**
-- Hébergement, nom de domaine et service d'envoi d'e-mails. Il faut PHP 8.4, un accès SSH ou un envoi de fichiers préparés, des tâches planifiées et un stockage hors de `public/`. Un prestataire d'e-mails devra figurer dans la page de confidentialité.
-- Affichage public de l'adresse, ou zone d'intervention seule.
-- Rédaction des textes. Proposition : le concepteur rédige métiers, questions fréquentes, déroulement et villes, l'artisan relit et corrige. Le site peut ouvrir **sans** les pages de villes, publiées une à une ensuite.
+**Réponses obtenues** [décidé]
+- **Hébergement et domaine : OVH**, rien n'est encore commandé. Un VPS est écarté [proposé] : il faudrait administrer et sécuriser le serveur soi-même. À vérifier avant la commande : dossier racine réglable sur `public/` et fichiers privés placés hors de ce dossier.
+- **E-mails** : envoi authentifié par le SMTP d'une adresse OVH du domaine, avec SPF et DKIM. Pas d'autre prestataire.
+- **Sauvegardes** : celles d'OVH ne sont pas contractuelles, une copie quotidienne est donc aussi envoyée ailleurs.
+- **Adresse** : affichée uniquement dans les mentions légales. Partout ailleurs, données structurées comprises : « Clermont-Ferrand et alentours », « Puy-de-Dôme ». Elle est saisie dans le back-office et n'est jamais écrite dans ce dépôt public.
+- **Textes** : rédigés par le concepteur dans `docs/contenus/textes-du-site.md`, relus par l'artisan. Contrôle par `outils/verifier_textes.py`. Les pages de villes peuvent être publiées après l'ouverture.
 
 **À fournir**
 
@@ -247,7 +251,7 @@ Hors du code mais décisif : créer la fiche Google Business, demander des avis 
 - Téléphone, e-mail de réception, adresse, horaires.
 - Statut, SIRET, TVA, assurance décennale, médiateur.
 - Avis réels et premières photos de chantiers, dès que possible.
-- Validation des quatre métiers et de leurs interventions.
+- Validation des quatre métiers, de leurs interventions et des passages [À CONFIRMER] des textes.
 
 Le développement avance avec des valeurs clairement marquées « à renseigner ». La mise en ligne est bloquée tant que manquent les informations légales, les tarifs de dépannage, ou, pour une intervention active, le choix explicite entre une fourchette et « Sur devis ».
 
