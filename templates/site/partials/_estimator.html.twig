@@ -5,7 +5,7 @@
             {% set items = trade.estimable %}
             {% if items %}
                 <section data-trade="{{ trade.slug }}" data-name="{{ trade.name }}">
-                    <h3>{{ trade.name }}</h3>
+                    <p class="estimator-trade">{{ trade.name }}</p>
                     <ul>{% for item in items %}<li data-id="{{ item.id }}" data-name="{{ item.name }}" data-price="{{ item.priceLabel }}" data-factors="{{ item.factors }}"{% if not item.hasRange %} data-quote{% endif %}{% if item.isDemo %} data-demo{% endif %}><strong>{{ item.name }}</strong> : {{ item.priceLabel }}{% if item.isDemo %} (prix d’exemple){% endif %}</li>{% endfor %}</ul>
                 </section>
             {% endif %}

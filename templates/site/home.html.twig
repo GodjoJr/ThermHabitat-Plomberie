@@ -12,7 +12,7 @@
     {{ include('site/partials/_house.html.twig') }}
 </section>
 <section class="intro"><div><h2>{{ content.introTitle }}</h2><div class="prose">{{ content.introText|sanitize_html('site') }}</div></div>{{ media(content.introImage, '(max-width: 980px) 90vw, 560px') }}</section>
-<section class="branch trades-block"><div><h2>Nos métiers</h2><ul class="trades">{% for trade in trades %}<li>{{ media(trade.image, '(max-width: 980px) 40vw, 260px') }}<div><h3>{{ trade.name }}</h3><p>{{ trade.summary }}</p><p class="links"><a href="{{ content_url(trade) }}">En savoir plus<span class="sr"> sur : {{ trade.name }}</span></a><a href="#estimation" data-pick="{{ trade.slug }}">{{ trade.buttonLabel }}</a></p></div></li>{% endfor %}</ul></div></section>
+<section class="branch trades-block"><div><h2>Nos métiers</h2><ul class="trades">{% for trade in trades %}<li>{{ media(trade.image, '(max-width: 980px) 40vw, 260px') }}<div><h3><a href="{{ content_url(trade) }}">{{ trade.name }}</a></h3><p>{{ trade.summary }}</p><p class="links"><a href="#estimation" data-pick="{{ trade.slug }}">{{ trade.buttonLabel }}</a></p></div></li>{% endfor %}</ul></div></section>
 <section class="branch" id="estimation"><div><h2>{{ content.estimateTitle }}</h2><p>{{ content.estimateText }}</p>{{ include('site/partials/_estimator.html.twig') }}</div></section>
 {{ include('site/partials/_about.html.twig') }}
 {{ include('site/partials/_quote_block.html.twig') }}

@@ -201,3 +201,4 @@ ul,ol{padding-left:22px}
 .js .to-top:not(.shown){opacity:0;visibility:hidden;translate:0 12px}
 @media(max-width:980px){.to-top{right:14px;bottom:calc(86px + env(safe-area-inset-bottom))}.js .call-bar.away+.to-top{opacity:0;visibility:hidden}}
 @media print{.to-top{display:none}}
+.estimator-trade{font-size:22px;font-weight:600;line-height:1.1}.trades h3 a{text-decoration-thickness:2px}

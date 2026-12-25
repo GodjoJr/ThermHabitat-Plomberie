@@ -56,6 +56,13 @@ final readonly class MetaBuilder
     {
         $text = new UnicodeString(html_entity_decode(strip_tags(str_replace('<', ' <', $html))));
 
-        return $text->collapseWhitespace()->truncate($length, '…', false)->trim()->toString();
+        $text = $text->collapseWhitespace()->trim();
+        if ($text->length() <= $length) {
+            return $text->toString();
+        }
+        // Coupe au dernier mot entier qui tient, points de suspension compris.
+        $cut = $text->slice(0, $length);
+
+        return $cut->beforeLast(' ')->trimEnd(' ,;:')->toString().'…';
     }
 }

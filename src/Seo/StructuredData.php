@@ -45,6 +45,10 @@ final readonly class StructuredData
             ],
         ], static fn (mixed $v) => null !== $v)];
 
+        // Nom que Google affiche au-dessus de l'adresse du site
+        if ($content instanceof HomeContent) {
+            $data[] = ['@type' => 'WebSite', '@id' => $home.'#site', 'name' => 'ThermHabitat Plomberie', 'alternateName' => 'ThermHabitat', 'url' => $home, 'inLanguage' => 'fr', 'publisher' => ['@id' => $home.'#entreprise']];
+        }
         if ($content instanceof Trade) {
             $data[] = ['@type' => 'Service', 'name' => $content->name, 'description' => $content->summary, 'url' => $this->urls->url($content, true), 'provider' => ['@id' => $home.'#entreprise'], 'areaServed' => ['@type' => 'AdministrativeArea', 'name' => 'Puy-de-Dôme']];
         }

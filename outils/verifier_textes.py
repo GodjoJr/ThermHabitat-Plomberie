@@ -6,7 +6,7 @@ Usage : python3 outils/verifier_textes.py docs/contenus/textes-du-site.md [--cor
 import re, subprocess, sys
 
 NB = "\u00a0"
-CONNUS = set("ThermHabitat Clermont Ferrand Beaumont Dôme Cournon Auvergne Chamalières Royat Ceyrat Romagnat Aubière Lempdes Gerzat Issoire Riom Puys Insee WC SEO TTC JPEG PNG WebP Mo mail déboucheurs fioul d'Auvergne week end".split())
+CONNUS = set("ThermHabitat Clermont Ferrand Beaumont Dôme Cournon Auvergne Chamalières Royat Ceyrat Romagnat Aubière Lempdes Gerzat Issoire Riom Puys Insee WC SEO TTC JPEG PNG WebP Mo mail déboucheurs fioul Blanzat Cébazat Durtol Pérignat Sarliève plain d'Auvergne week end".split())
 
 def typographie(t):
     lignes = []
@@ -29,7 +29,7 @@ def main():
         erreurs.append("typographie : relancer avec --corriger")
     for n, l in enumerate(texte.split("\n"), 1):
         if re.search(r"\S  +\S", l): erreurs.append(f"l.{n} : double espace")
-        if re.search(r"\b(\w+) \1\b", l, re.I): erreurs.append(f"l.{n} : mot répété : {l[:70]}")
+        if re.search(r"\b(?!nous\b)(\w+) \1\b", l, re.I): erreurs.append(f"l.{n} : mot répété : {l[:70]}")
         if re.search(r"(?:^|[.!?»] |\*\*)(?:Etat|Evier|Evit|Economi|Energie|A [a-z])", l): erreurs.append(f"l.{n} : majuscule sans accent")
     for nom, maxi in (("Titre SEO", 60), ("Description SEO", 155)):
         vals = re.findall(rf"^- {nom}\s: (.+)$", texte, re.M)

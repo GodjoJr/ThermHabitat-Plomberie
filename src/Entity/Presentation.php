@@ -34,7 +34,7 @@ class Presentation implements Revisable
 
     #[ORM\Column(length: 150)]
     #[Assert\NotBlank(message: 'Ce champ est nécessaire.'), Assert\Length(max: 150, maxMessage: 'Utilisez {{ limit }} caractères au maximum.')]
-    public string $title = 'Votre plombier à Clermont-Ferrand et alentours';
+    public string $title = 'Qui est votre plombier à Clermont-Ferrand ?';
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     public ?string $body = null;

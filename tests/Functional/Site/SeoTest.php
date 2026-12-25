@@ -2,6 +2,7 @@
 
 namespace App\Tests\Functional\Site;
 
+use App\Demo\DemoLoader;
 use App\Entity\City;
 use App\Entity\Redirect;
 use App\Entity\Trade;
@@ -47,6 +48,29 @@ final class SeoTest extends AdminTestCase
         self::assertNull(self::em()->getRepository(Redirect::class)->findOneBy(['fromPath' => '/chauffage']));
         $this->client->request('GET', '/chauffage-radiateurs');
         self::assertResponseRedirects('/chauffage', 301);
+    }
+
+    public function testSitemapDatesFollowRealChanges(): void
+    {
+        $this->client->request('GET', '/sitemap.xml');
+        self::assertMatchesRegularExpression('#/chauffage</loc><lastmod>\d{4}-\d\d-\d\d</lastmod>#', (string) $this->client->getResponse()->getContent());
+    }
+
+    public function testFrontControllerAddressRedirects(): void
+    {
+        $this->client->request('GET', 'http://localhost/index.php/contact?a=1', server: ['SCRIPT_NAME' => '/index.php', 'SCRIPT_FILENAME' => 'index.php']);
+        self::assertResponseRedirects('/contact?a=1', 301);
+    }
+
+    public function testExamplesStayOutOfGoogle(): void
+    {
+        self::getContainer()->get(DemoLoader::class)->load();
+        $this->client->request('GET', '/sitemap.xml');
+        self::assertStringNotContainsString('exemple-', (string) $this->client->getResponse()->getContent());
+        self::assertSame('noindex', $this->client->request('GET', '/realisations/exemple-salle-de-bain-a-beaumont')->filter('meta[name=robots]')->attr('content'));
+        foreach (['/a-propos', '/realisations/exemple-salle-de-bain-a-beaumont'] as $url) {
+            self::assertLessThanOrEqual(155, mb_strlen((string) $this->client->request('GET', $url)->filter('meta[name=description]')->attr('content')), $url);
+        }
     }
 
     public function testSiteIsHiddenUntilLaunch(): void

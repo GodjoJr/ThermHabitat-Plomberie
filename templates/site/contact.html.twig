@@ -3,5 +3,6 @@
 {{ include('site/partials/_sketch_hero.html.twig', {name: 'contact'}) }}
 {% if site.business.hours or site.settings.publicEmail %}<section class="branch"><div><h2>Nous joindre</h2>{% if site.business.hours %}<p class="lines">{{ site.business.hours }}</p>{% endif %}{% if site.settings.publicEmail %}<p><a href="mailto:{{ site.settings.publicEmail }}">{{ site.settings.publicEmail }}</a></p>{% endif %}</div></section>{% endif %}
 <div class="last-wrap">{{ include('site/partials/_quote_block.html.twig') }}</div>
+{% if content.body %}<section class="branch{{ site.about ? '' : ' last' }}"><div class="prose">{{ content.body|sanitize_html('site') }}</div></section>{% endif %}
 {% if site.about %}<div class="last-wrap">{{ include('site/partials/_about.html.twig') }}</div>{% endif %}
 {% endblock %}

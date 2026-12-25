@@ -1,4 +1,5 @@
 {% extends 'site/base.html.twig' %}
+{% block robots %}{% if content.isDemo %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
 {% block main %}
 <div class="page-head">{{ include('site/partials/_crumbs.html.twig') }}<h1>{{ content.title|names }}</h1>
     {% if content.isDemo %}<p class="demo">Chantier d’exemple, avec des photos libres de droits.</p>{% endif %}

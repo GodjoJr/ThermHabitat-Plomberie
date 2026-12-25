@@ -69,6 +69,16 @@ Un joint usé, un raccord desserré ou un tuyau percé ne se réparent pas de la
 
 Quand un robinet goutte, changer une pièce suffit parfois. S’il est trop usé, nous le remplaçons par un modèle adapté à votre évier, votre lavabo ou votre douche.
 
+### Repérer une fuite cachée
+
+Une facture d’eau qui grimpe, une tache d’humidité ou un bruit d’eau la nuit peuvent trahir une fuite que l’on ne voit pas. Un test simple aide à le vérifier :
+
+1. fermez tous les robinets et arrêtez les appareils qui utilisent de l’eau ;
+2. notez les chiffres du compteur ;
+3. attendez une à deux heures sans utiliser d’eau, puis comparez.
+
+Si les chiffres ont changé, de l’eau s’échappe quelque part. Vérifiez d’abord la chasse d’eau, souvent en cause, puis contactez-nous. En cas de dégâts, prenez des photos et prévenez votre assureur dans les cinq jours ouvrés.
+
 ### Questions fréquentes
 
 **Comment savoir si j’ai une fuite cachée ?**
@@ -105,6 +115,16 @@ WC posé au sol ou suspendu, avec une sortie horizontale ou verticale : nous v�
 Une rénovation complète se prépare. Nous regardons avec vous l’emplacement de la douche, du lavabo et des rangements, l’état des canalisations et la ventilation. Déplacer une évacuation est souvent ce qui complique le chantier : mieux vaut le savoir avant de choisir le carrelage.
 
 [À CONFIRMER] Travaux réalisés par l’entreprise et travaux confiés à d’autres artisans (carrelage, électricité, peinture).
+
+### Une douche de plain-pied est-elle possible chez vous ?
+
+Entrer dans la douche sans marche demande de la place sous le receveur. Avant de vous répondre, nous regardons :
+
+- **le sol :** il faut assez d’épaisseur pour loger l’évacuation ;
+- **la pente :** l’eau doit s’écouler seule vers la canalisation ;
+- **l’étanchéité :** elle protège le sol, les murs et vos voisins du dessous.
+
+Quand le sol ne le permet pas, un receveur extra-plat réduit la marche à quelques centimètres.
 
 ### Questions fréquentes
 
@@ -150,6 +170,15 @@ Un entretien régulier limite les pannes et aide la chaudière à consommer moin
 ### Remplacer une chaudière
 
 Le remplacement dépend de l’énergie disponible, du conduit d’évacuation, des radiateurs en place et de vos besoins en eau chaude. Une visite est donc nécessaire avant tout prix.
+
+### Purger un radiateur en quatre étapes
+
+1. Arrêtez le chauffage et laissez les radiateurs refroidir.
+2. Placez un récipient sous la vis de purge et ouvrez-la doucement avec une clé adaptée.
+3. Laissez l’air sortir, puis refermez dès que l’eau coule de façon régulière.
+4. Contrôlez la pression de la chaudière. À froid, elle se situe en général entre 1 et 1,5 bar.
+
+Si l’air revient souvent ou si la pression baisse, le circuit peut fuir. Une vérification s’impose.
 
 ### Questions fréquentes
 
@@ -229,7 +258,7 @@ Bouton : Estimer mon chauffe-eau
 - Titre SEO : Prix d’un plombier à Clermont-Ferrand : estimation en ligne
 - Description SEO : Obtenez une fourchette de prix pour votre dépannage, salle de bain, chauffage ou chauffe-eau en deux questions, sans laisser vos coordonnées.
 
-### H1 : Estimez le prix de votre intervention
+### H1 : Estimez le prix de votre intervention de plomberie à Clermont-Ferrand
 
 Deux questions, une fourchette de prix. Vous n’avez aucune coordonnée à donner.
 
@@ -253,6 +282,17 @@ Deux questions, une fourchette de prix. Vous n’avez aucune coordonnée à donn
 
 Deux logements ne se ressemblent jamais tout à fait. L’accès, l’état de l’installation et le matériel choisi font varier le prix. La fourchette vous donne un ordre de grandeur ; seul le devis engage les deux parties.
 
+### Comment se compose le prix d’un plombier ?
+
+- **La main-d’œuvre :** le temps passé chez vous, selon la difficulté et l’accès.
+- **Le déplacement :** il dépend de votre commune.
+- **Le matériel :** pièces, robinetterie ou appareil, selon la gamme choisie.
+- **La TVA :** elle est en général de 10 % pour des travaux dans un logement terminé depuis plus de deux ans.
+
+### Comparer deux devis de plomberie
+
+Regardez d’abord si les devis décrivent les mêmes travaux et le même matériel. Vérifiez ensuite ce qui est compris : déplacement, dépose de l’ancien appareil, évacuation, remise en service. Un prix plus bas cache parfois une ligne manquante. Pensez aussi à demander l’attestation d’assurance décennale.
+
 ## Réalisations
 
 - Adresse : `/realisations`
@@ -275,7 +315,12 @@ Nous intervenons à Clermont-Ferrand et alentours, dans les communes de l’aggl
 
 ### Autour de Clermont-Ferrand
 
-Chamalières, Royat, Ceyrat, Beaumont, Romagnat, Aubière, Cournon-d’Auvergne, Lempdes, Gerzat et Pont-du-Château.
+Nous nous déplaçons dans tous les quartiers de Clermont-Ferrand et dans les communes voisines :
+
+- **à l’ouest :** Chamalières, Royat, Durtol et Ceyrat ;
+- **au sud :** Beaumont, Aubière, Romagnat et Pérignat-lès-Sarliève ;
+- **à l’est :** Cournon-d’Auvergne, Le Cendre, Lempdes et Pont-du-Château ;
+- **au nord :** Cébazat, Gerzat et Blanzat.
 
 ### Plus loin dans le département
 
@@ -285,17 +330,30 @@ Issoire, Riom, la chaîne des Puys et les communes voisines. Pour un petit dépa
 
 Indiquez-la dans votre demande. Nous vous dirons si nous pouvons nous déplacer.
 
+### Combien coûte le déplacement ?
+
+Il dépend de la distance et du type d’intervention. Pour un gros chantier, comme une salle de bain ou un chauffe-eau, il est précisé dans le devis. Pour un petit dépannage, demandez-le avant de nous faire venir : vous saurez si l’intervention en vaut la peine.
+
 ## Contact
 
 - Adresse : `/contact`
 - Titre SEO : Contacter un plombier à Clermont-Ferrand | ThermHabitat
 - Description SEO : Une fuite, un projet de salle de bain ou une question sur votre chauffage ? Appelez ThermHabitat Plomberie ou envoyez votre demande en ligne.
 
-### H1 : Contactez ThermHabitat Plomberie
+### H1 : Contactez votre plombier à Clermont-Ferrand
 
 Pour une fuite en cours, appelez-nous : c’est le plus rapide. Pour un projet, utilisez le formulaire et ajoutez quelques photos si vous le pouvez.
 
 Zone d’intervention : Clermont-Ferrand et alentours, Puy-de-Dôme.
+
+### Ce qui nous aide à vous répondre
+
+- **Pour une fuite :** d’où vient l’eau, et si la coupure générale l’arrête.
+- **Pour un chauffe-eau :** sa capacité, son âge et l’endroit où il se trouve. Une photo de l’étiquette suffit souvent.
+- **Pour une salle de bain :** les dimensions de la pièce, quelques photos et ce que vous voulez changer.
+- **Pour le chauffage :** l’énergie utilisée et les radiateurs concernés.
+
+Précisez aussi votre commune, l’étage et les contraintes de stationnement.
 
 ## Ville : Chamalières
 
