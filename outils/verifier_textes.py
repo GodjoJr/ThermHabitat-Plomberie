@@ -3,10 +3,13 @@
 
 Usage : python3 outils/verifier_textes.py docs/contenus/textes-du-site.md [--corriger]
 """
-import re, subprocess, sys
+import pathlib, re, subprocess, sys
 
 NB = "\u00a0"
 CONNUS = set("ThermHabitat Clermont Ferrand Beaumont Dôme Cournon Auvergne Chamalières Royat Ceyrat Romagnat Aubière Lempdes Gerzat Issoire Riom Puys Insee WC SEO TTC JPEG PNG WebP Mo mail déboucheurs fioul Blanzat Cébazat Durtol Pérignat Sarliève plain d'Auvergne week end".split())
+# Mots de l'adresse privée, un par ligne, dans un fichier local jamais versionné
+_f = pathlib.Path(__file__).resolve().parent.parent / ".adresse-privee"
+PRIVE = "|".join(re.escape(m) for m in _f.read_text(encoding="utf-8").split()) if _f.exists() else ""
 
 def typographie(t):
     lignes = []
@@ -31,6 +34,7 @@ def main():
         if re.search(r"\S  +\S", l): erreurs.append(f"l.{n} : double espace")
         if re.search(r"\b(?!nous\b)(\w+) \1\b", l, re.I): erreurs.append(f"l.{n} : mot répété : {l[:70]}")
         if re.search(r"(?:^|[.!?»] |\*\*)(?:Etat|Evier|Evit|Economi|Energie|A [a-z])", l): erreurs.append(f"l.{n} : majuscule sans accent")
+        if PRIVE and re.search(PRIVE, l, re.I): erreurs.append(f"l.{n} : adresse privée dans un fichier public")
     for nom, maxi in (("Titre SEO", 60), ("Description SEO", 155)):
         vals = re.findall(rf"^- {nom}\s: (.+)$", texte, re.M)
         for v in vals:

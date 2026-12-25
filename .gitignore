@@ -52,3 +52,6 @@ phpstan.neon
 
 # Accès aux comptes locaux
 /ACCES-LOCAL.md
+
+# Mots de l'adresse privée, pour les contrôles locaux
+/.adresse-privee
