@@ -112,3 +112,4 @@ ul,ol{padding-left:22px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 @media print{.riser,.branch::before,.feed,.house,.menu-button,.phone{display:none}}
 .nb{white-space:nowrap}
+.demo-banner{background:#fdeabf;color:#4a3300;font-size:16px}

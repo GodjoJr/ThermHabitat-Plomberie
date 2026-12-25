@@ -45,9 +45,8 @@ final class InitializeContentCommand extends Command
         $data = Yaml::parseFile($this->file);
         $this->created = [];
 
-        foreach ([BusinessInfo::class, SiteSettings::class] as $class) {
-            $this->once($class, [], []);
-        }
+        $this->once(BusinessInfo::class, [], []);
+        $this->once(SiteSettings::class, [], $data['settings']);
         $this->once(HomeContent::class, [], $data['home']);
         foreach ($data['pages'] as $row) {
             $key = PageKey::from($row['key']);

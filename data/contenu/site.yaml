@@ -321,3 +321,8 @@ emergencyRates:
   -
     label: 'Devis'
     details: 'établi avant toute intervention'
+settings:
+  host: |-
+    OVH SAS
+    2 rue Kellermann, 59100 Roubaix, France
+    Téléphone : 1007

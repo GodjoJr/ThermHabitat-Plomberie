@@ -49,3 +49,6 @@ phpstan.neon
 /storage/
 /public/medias/
 /drivers/
+
+# Accès aux comptes locaux
+/ACCES-LOCAL.md

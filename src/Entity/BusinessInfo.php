@@ -24,6 +24,9 @@ class BusinessInfo implements Revisable
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     public ?string $notice = null;
 
+    #[ORM\Column]
+    public bool $isDemo = false;
+
     /** Numéro au format international, pour les liens. */
     public function phoneLink(): ?string
     {

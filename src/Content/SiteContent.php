@@ -6,6 +6,7 @@ use App\Entity\BusinessInfo;
 use App\Entity\City;
 use App\Entity\EmergencyRate;
 use App\Entity\HomeContent;
+use App\Entity\Intervention;
 use App\Entity\Media;
 use App\Entity\Page;
 use App\Entity\Project;
@@ -109,6 +110,18 @@ final class SiteContent
             $this->em->getRepository(EmergencyRate::class)->findBy([], ['position' => 'ASC', 'id' => 'ASC']),
             static fn (EmergencyRate $rate) => null !== $rate->amount,
         ));
+    }
+
+    /** Vrai tant qu'un prix, un chantier ou un téléphone d'exemple est affiché. */
+    public function hasDemo(): bool
+    {
+        foreach ([BusinessInfo::class, Intervention::class, EmergencyRate::class, Project::class] as $class) {
+            if ($this->em->getRepository($class)->count(['isDemo' => true]) > 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** @return list<Media> images libres de droits utilisées sur le site, à créditer */

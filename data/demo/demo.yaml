@@ -1,0 +1,44 @@
+# Données de présentation. Tout est signalé comme exemple à l'écran et refusé en production.
+photos:
+    home: { introImage: vanne, areaImage: clermont }
+    trades: { depannage-plomberie: depannage, salle-de-bain: salle-de-bain, chauffage: radiateur, chauffe-eau: chauffe-eau }
+    cities: { chamalieres: vasque, beaumont: vanne, cournon-d-auvergne: thermostat, issoire: evier }
+    pages: { area: puys }
+
+# Numéro réservé à la fiction par l'Arcep
+phone: '04 65 71 00 00'
+hours: "Du lundi au vendredi, de 8 h à 18 h"
+
+prices:
+    'Réparer une fuite': [90, 300]
+    'Déboucher une évacuation': [100, 350]
+    'Remplacer un robinet': [90, 300]
+    'Remplacer une douche': [900, 3500]
+    'Remplacer un WC': [250, 900]
+    'Remplacer un radiateur': [300, 1000]
+    'Entretenir une chaudière': [100, 250]
+    'Réparer un chauffe-eau': [100, 350]
+    'Remplacer un chauffe-eau': [700, 2000]
+rates: ['55', '35', '0']
+
+projects:
+    -
+        trade: salle-de-bain
+        city: beaumont
+        completedOn: '2026-11-12'
+        description: "Exemple de description. La baignoire était devenue difficile à utiliser. Nous l’avons remplacée par une douche fermée, avec une vasque posée et une nouvelle robinetterie."
+        photos:
+            - { media: douche, caption: 'La nouvelle douche', stage: after }
+            - { media: vasque, caption: 'La vasque et son robinet', stage: after }
+    -
+        trade: chauffage
+        city: cournon-d-auvergne
+        completedOn: '2026-10-05'
+        description: "Exemple de description. Deux radiateurs restaient froids en bas. Nous les avons remplacés et équipés de robinets thermostatiques."
+        photos:
+            - { media: radiateur, caption: 'Un des nouveaux radiateurs', stage: after }
+            - { media: thermostat, caption: 'Réglage du robinet thermostatique', stage: during }
+
+quotes:
+    - { name: 'Camille Exemple', phone: '+33639980011', town: 'Chamalières', intervention: 'Remplacer un chauffe-eau', message: "Le ballon a une quinzaine d’années et l’eau devient tiède dès la deuxième douche. Il est dans un placard, au troisième étage avec ascenseur.", hours: 3, photo: chauffe-eau }
+    - { name: 'Dominique Exemple', phone: '+33639980022', email: 'dominique@exemple.test', town: 'Royat', intervention: 'Réparer une fuite', message: "Une goutte tombe sous l’évier depuis hier. J’ai mis une bassine et fermé le robinet d’arrêt.", hours: 26, photo: depannage }
