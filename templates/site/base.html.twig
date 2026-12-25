@@ -30,7 +30,8 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-{% block banner %}{% endblock %}
+{% if preview|default(false) %}<p class="notice preview" role="status"><strong>Aperçu, non publié.</strong> Fermez cet onglet pour revenir à votre modification.</p>{% endif %}
+{{ include('site/partials/_demo_banner.html.twig') }}
 {% if site.business.notice %}<p class="notice" role="status">{{ site.business.notice }}</p>{% endif %}
 <div class="wrap">
     {{ include('site/partials/_header.html.twig') }}

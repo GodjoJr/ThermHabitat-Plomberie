@@ -4,6 +4,8 @@ namespace App\Controller\Admin;
 
 use App\Entity\User;
 use App\Media\MediaField;
+use App\Preview\PreviewRenderer;
+use App\Preview\PreviewRequested;
 use App\Revision\Revisable;
 use App\Revision\RevisionRecorder;
 use Doctrine\ORM\EntityManagerInterface;
@@ -67,6 +69,14 @@ abstract class AbstractContentCrudController extends AbstractCrudController
         if (is_subclass_of(static::getEntityFqcn(), Revisable::class)) {
             $actions = $actions->add(Crud::PAGE_EDIT, $history);
         }
+        if (PreviewRenderer::supports(static::getEntityFqcn())) {
+            $name = (new \ReflectionClass(static::getEntityFqcn()))->getShortName();
+            foreach (static::SINGLE ? [Crud::PAGE_EDIT] : [Crud::PAGE_EDIT, Crud::PAGE_NEW] as $page) {
+                $actions = $actions->add($page, Action::new('preview', 'Aperçu', 'fa fa-eye')->linkToUrl('#')->renderAsButton()->setHtmlAttributes([
+                    'form' => \sprintf('%s-%s-form', $page, $name), 'name' => 'preview', 'value' => '1', 'formtarget' => '_blank',
+                ]));
+            }
+        }
         if (static::ADMIN_CREATES) {
             $actions = $actions->setPermission(Action::NEW, User::ROLE_ADMIN);
         }
@@ -101,6 +111,7 @@ abstract class AbstractContentCrudController extends AbstractCrudController
 
     public function persistEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
+        $this->interceptPreview($entityInstance);
         $this->beforeSave($entityInstance);
         parent::persistEntity($entityManager, $entityInstance);
         $this->record($entityInstance);
@@ -108,9 +119,18 @@ abstract class AbstractContentCrudController extends AbstractCrudController
 
     public function updateEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
+        $this->interceptPreview($entityInstance);
         $this->beforeSave($entityInstance);
         parent::updateEntity($entityManager, $entityInstance);
         $this->record($entityInstance);
+    }
+
+    /** Le formulaire est valide mais la personne veut seulement voir le résultat. */
+    private function interceptPreview(object $entity): void
+    {
+        if ($this->container->get('request_stack')->getMainRequest()?->request->has('preview')) {
+            throw new PreviewRequested($entity);
+        }
     }
 
     protected function beforeSave(object $entity): void

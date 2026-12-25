@@ -1,0 +1,8 @@
+{# Page autonome : elle doit s'afficher même si la base ne répond plus. #}
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Problème temporaire | ThermHabitat Plomberie</title><link rel="stylesheet" href="{{ asset('styles/auth.css') }}"></head>
+<body><main><p class="brand">ThermHabitat Plomberie</p>
+{% if status_code == 403 %}<h1>Accès réservé</h1><p>Votre compte ne donne pas accès à cette page.</p>
+{% elseif status_code == 429 %}<h1>Trop d’essais</h1><p>Attendez 15 minutes avant de recommencer.</p>
+{% else %}<h1>Le site rencontre un problème</h1><p>Réessayez dans quelques minutes. En cas d’urgence, appelez-nous.</p>{% endif %}
+<p><a class="button" href="/">Revenir à l’accueil</a></p></main></body></html>

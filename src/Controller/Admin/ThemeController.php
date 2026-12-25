@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Content\SiteContent;
 use App\Entity\User;
 use App\Enum\Theme;
+use App\Preview\PreviewRenderer;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -33,5 +34,11 @@ final class ThemeController extends AbstractController
         }
 
         return $this->render('admin/themes.html.twig', ['themes' => Theme::cases(), 'current' => $settings->theme]);
+    }
+
+    #[AdminRoute('/couleurs/apercu/{theme}', name: 'theme_preview', options: ['methods' => ['GET']])]
+    public function preview(Theme $theme, SiteContent $content, PreviewRenderer $renderer): Response
+    {
+        return $renderer->render($content->home(), $theme);
     }
 }

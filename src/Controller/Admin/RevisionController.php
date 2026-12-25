@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\ContentRevision;
 use App\Entity\Page;
 use App\Entity\User;
+use App\Preview\PreviewRenderer;
 use App\Revision\Revisable;
 use App\Revision\RevisionRecorder;
 use App\Security\PageVoter;
@@ -28,7 +29,7 @@ final class RevisionController extends AbstractController
         }
         $this->checkAccess($content);
 
-        return $this->render('admin/revisions.html.twig', ['content' => $content, 'revisions' => $recorder->history($content)]);
+        return $this->render('admin/revisions.html.twig', ['content' => $content, 'revisions' => $recorder->history($content), 'can_preview' => PreviewRenderer::supports($class)]);
     }
 
     #[AdminRoute('/versions/{id}/restaurer', name: 'revision_restore', options: ['requirements' => ['id' => '\d+'], 'methods' => ['POST']])]
@@ -45,6 +46,16 @@ final class RevisionController extends AbstractController
         $this->addFlash('success', 'Cette version est de nouveau en place.');
 
         return $this->redirectToRoute('admin_revisions', ['type' => $revision->contentClass, 'id' => $revision->contentId]);
+    }
+
+    #[AdminRoute('/versions/{id}/apercu', name: 'revision_preview', options: ['requirements' => ['id' => '\d+'], 'methods' => ['GET']])]
+    public function preview(ContentRevision $revision, RevisionRecorder $recorder, PreviewRenderer $renderer): Response
+    {
+        $content = $recorder->content($revision) ?? throw $this->createNotFoundException();
+        $this->checkAccess($content);
+        $recorder->apply($content, $revision);
+
+        return $renderer->render($content);
     }
 
     private function checkAccess(Revisable $content): void

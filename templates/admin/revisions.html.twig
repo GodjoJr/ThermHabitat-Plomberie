@@ -6,6 +6,7 @@
         {% for revision in revisions %}
             <li>
                 <span><strong>{{ revision.createdAt|format_datetime('long', 'short', locale: 'fr', timezone: 'Europe/Paris') }}</strong>{% if revision.author %} par {{ revision.author }}{% else %} (texte de départ){% endif %}</span>
+                {% if can_preview %}<a class="btn btn-secondary" href="{{ path('admin_revision_preview', {id: revision.id}) }}" target="_blank">Aperçu</a>{% endif %}
                 {% if loop.first %}
                     <em>Version actuelle</em>
                 {% else %}

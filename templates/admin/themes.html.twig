@@ -7,7 +7,7 @@
             <li class="theme-card theme-{{ theme.value }}">
                 <div class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                 <h2>{{ theme.label }}</h2>
-                {% block theme_preview %}{% endblock %}
+                <p><a class="btn btn-secondary" href="{{ path('admin_theme_preview', {theme: theme.value}) }}" target="_blank">Aperçu</a></p>
                 {% if theme == current %}
                     <p><strong>Utilisé actuellement</strong></p>
                 {% else %}

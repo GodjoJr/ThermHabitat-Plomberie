@@ -35,3 +35,11 @@ nelmio_security:
             base-uri: ['self']
             form-action: ['self']
             frame-ancestors: ['none']
+
+when@prod:
+    nelmio_security:
+        forced_ssl:
+            enabled: true
+            hsts_max_age: 31536000
+            hsts_subdomains: false
+            redirect_status_code: 301

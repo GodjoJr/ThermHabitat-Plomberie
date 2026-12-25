@@ -18,10 +18,18 @@ use App\Media\MediaUsage;
 use Doctrine\ORM\EntityManagerInterface;
 
 /** Contenus publiés, dans l'ordre choisi au back-office. */
-final readonly class SiteContent
+final class SiteContent
 {
-    public function __construct(private EntityManagerInterface $em, private MediaUsage $usage)
+    /** @var array<class-string, object> contenus remplacés le temps d'un aperçu */
+    private array $overrides = [];
+
+    public function __construct(private readonly EntityManagerInterface $em, private readonly MediaUsage $usage)
     {
+    }
+
+    public function override(object $content): void
+    {
+        $this->overrides[$content::class] = $content;
     }
 
     public function business(): BusinessInfo
@@ -121,6 +129,9 @@ final readonly class SiteContent
      */
     private function single(string $class): object
     {
-        return $this->em->getRepository($class)->findOneBy([]) ?? new $class();
+        /** @var T|null $override */
+        $override = $this->overrides[$class] ?? null;
+
+        return $override ?? $this->em->getRepository($class)->findOneBy([]) ?? new $class();
     }
 }
