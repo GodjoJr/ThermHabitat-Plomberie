@@ -1,0 +1,5 @@
+{% set here = app.request.pathInfo %}
+{% for trade in site.trades %}<li><a href="{{ content_url(trade) }}"{% if here == content_url(trade) %} aria-current="page"{% endif %}>{{ trade.name }}</a></li>{% endfor %}
+{% if site.projects({}, 1) %}<li><a href="{{ path('projects') }}"{% if here starts with '/realisations' %} aria-current="page"{% endif %}>Réalisations</a></li>{% endif %}
+<li><a href="{{ path('area') }}"{% if here == path('area') %} aria-current="page"{% endif %}>Zone d’intervention</a></li>
+<li><a href="{{ path('contact') }}"{% if here == path('contact') %} aria-current="page"{% endif %}>Contact</a></li>

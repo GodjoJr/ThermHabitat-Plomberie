@@ -1,0 +1,5 @@
+/* Les quatre thèmes. Toute couleur du site passe par ces variables. */
+:root,[data-theme=eau]{--ink:#14284b;--bg:#f3f6fa;--pipe:#2372d9;--hot:#e2553f;--lit:#d5e6fc;--soft:#d3dce8;--line:#7b8aa3}
+[data-theme=cuivre]{--ink:#14284b;--bg:#f4f6f9;--pipe:#c96f3b;--hot:#9a4a22;--lit:#fbe1d1;--soft:#d6dde7;--line:#7b8aa3}
+[data-theme=laiton]{--ink:#14284b;--bg:#f5f6f8;--pipe:#b8800f;--hot:#c4502c;--lit:#fdeabf;--soft:#d8dde5;--line:#7b8aa3}
+[data-theme=sapin]{--ink:#113a35;--bg:#f1f7f4;--pipe:#138a6b;--hot:#dd5a3c;--lit:#c9ecdf;--soft:#d0dfd9;--line:#6f8c85}

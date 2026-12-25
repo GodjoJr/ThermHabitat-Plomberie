@@ -1,0 +1,25 @@
+{% extends '@!EasyAdmin/crud/detail.html.twig' %}
+{% block main %}
+    {% set quote = entity.instance %}
+    {% if quote.isDemo %}<p class="demo-note">Demande d’exemple.</p>{% endif %}
+    {% if quote.emailState.value == 'failed' %}<p class="demo-note" role="status">L’e-mail de cette demande n’est pas parti. Elle est bien enregistrée ici.</p>{% endif %}
+    <div class="quote">
+        <p class="quote-call"><a class="btn btn-primary" href="tel:{{ quote.phone }}">Appeler le {{ quote.phoneDisplay }}</a>{% if quote.email %} <a class="btn btn-secondary" href="mailto:{{ quote.email }}">Écrire à {{ quote.email }}</a>{% endif %}</p>
+        <dl>
+            <dt>Client</dt><dd>{{ quote.name }}, {{ quote.town }}</dd>
+            <dt>Reçue le</dt><dd>{{ quote.createdAt|format_datetime('long', 'short', locale: 'fr', timezone: 'Europe/Paris') }}</dd>
+            <dt>Intervention</dt><dd>{{ quote.interventionLabel ?? 'Autre demande' }}</dd>
+            {% if quote.seenPrice %}<dt>Prix affiché au client</dt><dd>{{ quote.seenPrice }}</dd>{% endif %}
+            <dt>Besoin</dt><dd class="quote-message">{{ quote.message }}</dd>
+        </dl>
+        {% if quote.photos|length %}
+            <ul class="quote-photos">{% for photo in quote.photos %}<li><a href="{{ path('admin_quote_photo', {token: photo.token}) }}" target="_blank"><img src="{{ path('admin_quote_photo', {token: photo.token}) }}" alt="Photo {{ loop.index }} envoyée par le client"></a></li>{% endfor %}</ul>
+        {% endif %}
+        <form method="post" action="{{ path('admin_quotes_status', {entityId: quote.id}) }}">
+            <label for="status">Où en êtes-vous ?</label>
+            <select id="status" name="status" class="form-select">{% for status in enum_cases('App\\Enum\\QuoteStatus') %}<option value="{{ status.value }}" {{ status == quote.status ? 'selected' }}>{{ status.label }}</option>{% endfor %}</select>
+            <input type="hidden" name="_token" value="{{ csrf_token('quote_status') }}">
+            <button class="btn btn-primary">Enregistrer le suivi</button>
+        </form>
+    </div>
+{% endblock %}

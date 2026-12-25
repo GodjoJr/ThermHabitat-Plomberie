@@ -6,18 +6,21 @@ use App\Entity\BusinessInfo;
 use App\Entity\City;
 use App\Entity\EmergencyRate;
 use App\Entity\HomeContent;
+use App\Entity\Media;
 use App\Entity\Page;
 use App\Entity\Project;
 use App\Entity\Review;
 use App\Entity\SiteSettings;
 use App\Entity\Trade;
+use App\Enum\MediaOrigin;
 use App\Enum\PageKey;
+use App\Media\MediaUsage;
 use Doctrine\ORM\EntityManagerInterface;
 
 /** Contenus publiés, dans l'ordre choisi au back-office. */
 final readonly class SiteContent
 {
-    public function __construct(private EntityManagerInterface $em)
+    public function __construct(private EntityManagerInterface $em, private MediaUsage $usage)
     {
     }
 
@@ -97,6 +100,15 @@ final readonly class SiteContent
         return array_values(array_filter(
             $this->em->getRepository(EmergencyRate::class)->findBy([], ['position' => 'ASC', 'id' => 'ASC']),
             static fn (EmergencyRate $rate) => null !== $rate->amount,
+        ));
+    }
+
+    /** @return list<Media> images libres de droits utilisées sur le site, à créditer */
+    public function creditedMedia(): array
+    {
+        return array_values(array_filter(
+            $this->em->getRepository(Media::class)->findBy(['origin' => MediaOrigin::FreeLicense], ['alt' => 'ASC']),
+            fn (Media $media) => [] !== $this->usage->find($media),
         ));
     }
 

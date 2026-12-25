@@ -1,0 +1,17 @@
+{% autoescape false %}
+Bonjour,
+
+Nous avons bien reçu votre demande et nous vous rappellerons au {{ request.phoneDisplay }}.
+{% if request.interventionLabel %}
+
+Intervention : {{ request.interventionLabel }}
+Prix indicatif affiché : {{ request.seenPrice }}. Seul un devis fixe le prix définitif.
+{% endif %}
+{% if business.phone %}
+
+Une urgence ? Appelez-nous au {{ business.phone }}.
+{% endif %}
+
+ThermHabitat Plomberie
+Clermont-Ferrand et alentours
+{% endautoescape %}

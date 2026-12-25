@@ -1,0 +1,9 @@
+{% use 'form_div_layout.html.twig' %}
+{% block form_row %}
+    {% set has_error = not valid and errors|length > 0 %}
+    <div class="field" data-field="{{ name }}">
+        {{ form_label(form) }}
+        {{ form_widget(form, {attr: attr|merge({'aria-describedby': id ~ '_error'})|merge(has_error ? {'aria-invalid': 'true'} : {})}) }}
+        <p class="field-error" id="{{ id }}_error" {{ has_error ? '' : 'hidden' }}>{{ has_error ? (errors|first).message : '' }}</p>
+    </div>
+{% endblock %}

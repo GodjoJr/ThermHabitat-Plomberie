@@ -1,0 +1,1 @@
+<li class="card"><a href="{{ content_url(project) }}">{{ media((project.photos|first).media|default(null), '(max-width: 700px) 100vw, 380px') }}<strong>{{ project.title }}</strong>{% if project.isDemo %}<span class="demo">Exemple</span>{% endif %}</a></li>

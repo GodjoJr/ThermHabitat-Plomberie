@@ -1,0 +1,8 @@
+{% extends 'email/base.html.twig' %}
+{% block body %}
+<p>Bonjour,</p>
+<p>Nous avons bien reçu votre demande et nous vous rappellerons au {{ request.phoneDisplay }}.</p>
+{% if request.interventionLabel %}<p><strong>{{ request.interventionLabel }}</strong><br>Prix indicatif affiché : {{ request.seenPrice }}. Seul un devis fixe le prix définitif.</p>{% endif %}
+{% if business.phone %}<p>Une urgence ? Appelez-nous au <a href="{{ business.phoneLink }}" style="color:#14284b">{{ business.phone }}</a>.</p>{% endif %}
+<p>ThermHabitat Plomberie<br>Clermont-Ferrand et alentours</p>
+{% endblock %}

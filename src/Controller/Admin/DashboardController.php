@@ -2,7 +2,10 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\QuoteRequest;
 use App\Entity\User;
+use App\Enum\QuoteStatus;
+use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
@@ -18,9 +21,13 @@ use Symfony\Component\HttpFoundation\Response;
 ])]
 final class DashboardController extends AbstractDashboardController
 {
+    public function __construct(private readonly EntityManagerInterface $em)
+    {
+    }
+
     public function index(): Response
     {
-        return $this->render('admin/dashboard.html.twig');
+        return $this->render('admin/dashboard.html.twig', ['new_quotes' => $this->newQuotes()]);
     }
 
     public function configureDashboard(): Dashboard
@@ -41,6 +48,8 @@ final class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Accueil', 'fa fa-house');
+        $new = $this->newQuotes();
+        yield MenuItem::linkTo(QuoteRequestCrudController::class, 'Demandes de devis', 'fa fa-envelope')->setBadge($new > 0 ? $new : false, 'danger');
         yield MenuItem::linkTo(ProjectCrudController::class, 'Chantiers', 'fa fa-camera');
         yield MenuItem::linkToRoute('Mes prix', 'fa fa-euro-sign', 'admin_prices');
         yield MenuItem::linkTo(ReviewCrudController::class, 'Avis de clients', 'fa fa-star');
@@ -62,5 +71,10 @@ final class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section();
         yield MenuItem::linkToUrl('Voir le site', 'fa fa-arrow-up-right-from-square', '/')->setLinkTarget('_blank');
+    }
+
+    private function newQuotes(): int
+    {
+        return $this->em->getRepository(QuoteRequest::class)->count(['status' => QuoteStatus::New]);
     }
 }

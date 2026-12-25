@@ -1,0 +1,13 @@
+{% extends 'site/base.html.twig' %}
+{% block main %}
+{% set s = site.settings %}
+{{ include('site/partials/_page_head.html.twig') }}
+<section class="branch"><div class="prose"><h2>Éditeur du site</h2>
+    <dl class="facts">{% for label, value in {'Entreprise': s.companyName, 'Responsable de la publication': s.ownerName, 'Statut': s.legalStatus, 'Adresse': s.legalAddress, 'SIRET': s.siret, 'Immatriculation': s.registration, 'TVA': s.vatNumber, 'Téléphone': site.business.phone, 'E-mail': s.publicEmail} %}{% if value %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endif %}{% endfor %}</dl></div></section>
+{% if s.insurance %}<section class="branch"><div class="prose"><h2>Assurance professionnelle</h2><p class="lines">{{ s.insurance }}</p></div></section>{% endif %}
+{% if s.mediator %}<section class="branch"><div class="prose"><h2>Médiateur de la consommation</h2><p>En cas de litige que nous n’avons pas pu régler ensemble, vous pouvez saisir gratuitement le médiateur :</p><p class="lines">{{ s.mediator }}</p></div></section>{% endif %}
+{% if s.host %}<section class="branch"><div class="prose"><h2>Hébergeur</h2><p class="lines">{{ s.host }}</p></div></section>{% endif %}
+{% if content.body %}<section class="branch"><div class="prose">{{ content.body|sanitize_html('site') }}</div></section>{% endif %}
+<section class="branch last"><div class="prose"><h2>Crédits des photos</h2>
+    <ul>{% for m in site.creditedMedia %}<li>{{ m.alt }} : <a href="{{ m.sourceUrl }}" rel="noopener">{{ m.author }}</a>, {% if m.licenseUrl %}<a href="{{ m.licenseUrl }}" rel="license noopener">{{ m.license }}</a>{% else %}{{ m.license }}{% endif %}, image recadrée.</li>{% else %}<li>Les photos appartiennent à ThermHabitat Plomberie.</li>{% endfor %}</ul></div></section>
+{% endblock %}

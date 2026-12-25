@@ -1,0 +1,7 @@
+{% set rates = site.emergencyRates %}
+{% if rates %}
+    <section class="branch rates"><div>
+        <h2>Tarifs de dépannage</h2>
+        <table><tbody>{% for rate in rates %}<tr><th scope="row">{{ rate.label }}{% if rate.details %}<small>{{ rate.details }}</small>{% endif %}</th><td>{{ rate.amount + 0 == 0 ? 'Gratuit' : rate.amount|format_number({fraction_digit: rate.amount|number_format(2, '.', '') ends with '.00' ? 0 : 2}, locale: 'fr') ~ " € TTC" }}{% if rate.isDemo %}<small>Prix d’exemple</small>{% endif %}</td></tr>{% endfor %}</tbody></table>
+    </div></section>
+{% endif %}

@@ -1,0 +1,8 @@
+{% extends 'site/base.html.twig' %}
+{% block main %}
+{{ include('site/partials/_page_head.html.twig') }}
+<section class="branch" id="estimation"><div><h2 class="sr">Votre estimation</h2>{{ include('site/partials/_estimator.html.twig') }}</div></section>
+{{ include('site/partials/_quote_block.html.twig') }}
+{{ include('site/partials/_rates.html.twig') }}
+<section class="branch last"><div class="prose">{{ content.body|sanitize_html('site') }}</div></section>
+{% endblock %}

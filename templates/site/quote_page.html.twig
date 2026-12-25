@@ -1,0 +1,7 @@
+{% extends 'site/base.html.twig' %}
+{% block title %}Demande de devis | ThermHabitat Plomberie{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<div class="page-head"><h1>{{ form ? 'Demander un devis' : 'Merci' }}</h1>{% if not form %}<p class="lead" role="status">{{ message }}</p><p class="page-actions flat"><a class="btn" href="{{ path('home') }}">Revenir à l’accueil</a></p>{% endif %}</div>
+{% if form %}<section class="branch last"><div>{{ include('site/partials/_quote_form.html.twig') }}</div></section>{% endif %}
+{% endblock %}

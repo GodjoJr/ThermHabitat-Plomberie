@@ -2,7 +2,7 @@
 {% block content_title 'Que voulez-vous faire ?' %}
 {% block main %}
     <ul class="big-actions">
-        {% block quotes_action %}{% endblock %}
+        <li><a href="{{ path('admin_quotes_index') }}">{% if new_quotes %}<span class="badge-new">{{ new_quotes }} {{ new_quotes > 1 ? 'nouvelles' : 'nouvelle' }}</span>{% endif %}<strong>Voir les demandes</strong><span>Les clients qui veulent un devis.</span></a></li>
         <li><a href="{{ path('admin_projects_new') }}"><strong>Ajouter un chantier</strong><span>Des photos, le métier, la ville : c’est tout.</span></a></li>
         <li><a href="{{ path('admin_prices') }}"><strong>Modifier mes prix</strong><span>Tous vos prix sur un seul écran.</span></a></li>
     </ul>

@@ -1,0 +1,114 @@
+@import "themes.css";
+@import "focus.css";
+@font-face{font-family:"Familjen Grotesk";font-weight:400;font-display:swap;src:url("../fonts/familjen-grotesk-400.woff2") format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:600;font-display:swap;src:url("../fonts/familjen-grotesk-600.woff2") format("woff2")}
+:root{--w:10px;--pad:104px;--logo:140px;--stem:20px;--h:min(540px,calc(100vh - 170px),40vw);--hw:calc(var(--h)*1.0843);--gap:clamp(60px,7vw,100px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 "Familjen Grotesk",system-ui,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:0 32px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(34px,3.7vw,50px)}h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:16px}.h3{font-size:clamp(25px,2.5vw,32px)}h3{font-size:22px}
+strong{font-weight:600}a{color:inherit;text-underline-offset:4px}img{max-width:100%}picture{display:block}
+ul,ol{padding-left:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--ink);color:#fff;font:600 18px/1.3 "Familjen Grotesk",system-ui,sans-serif;padding:12px 22px;border:0;border-radius:8px;text-decoration:none;cursor:pointer}
+.btn:hover{text-decoration:underline}.btn[disabled]{opacity:.65;cursor:progress}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:20;background:#fff;padding:12px 18px;border-radius:0 0 8px 8px}.skip:focus{top:0}
+.notice{background:var(--lit);text-align:center;padding:12px 20px;white-space:pre-line}
+.demo{display:inline-block;background:#fdeabf;color:#4a3300;font-size:15px;padding:2px 10px;border-radius:4px}
+.lines{white-space:pre-line}
+
+/* En-tête */
+.head{display:flex;align-items:flex-start;gap:20px;padding-top:28px;position:relative;z-index:2}
+.brand{display:flex;gap:18px;text-decoration:none;flex:none}
+.logo{width:var(--logo);height:auto;display:block;overflow:visible;flex:none;color:var(--pipe)}
+.name{line-height:1.15;padding-top:8px}.name strong{display:block}
+.menu-wide{margin:0 auto;padding-top:12px}.menu-wide ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
+.menu-wide a{text-decoration:none;display:block;padding:4px 0}.menu-wide a:hover,.menu-wide [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.head .phone{white-space:nowrap}.menu-button{display:none}
+.menu-small{border:0;margin:0;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);padding:24px 20px}
+.menu-small ul{list-style:none;padding:0;margin-top:20px}.menu-small li a{display:block;padding:13px 0;font-size:22px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--soft)}
+.menu-close,.menu-button{font:600 18px/1.3 "Familjen Grotesk",system-ui,sans-serif;min-height:50px;padding:10px 16px;border:2px solid var(--ink);border-radius:8px;background:none;color:inherit;cursor:pointer}
+
+/* Tuyau : la jambe du T descend dans la page et dessert chaque partie */
+.net{position:relative;display:flow-root}
+.riser{position:absolute;left:var(--stem);top:-12px;bottom:0;width:var(--w);background:var(--soft)}
+.riser i{position:absolute;inset:0;background:var(--pipe);transform-origin:top}
+.branch,.hero{position:relative;padding-left:var(--pad)}
+.branch{padding-bottom:var(--gap)}
+.branch::before{content:"";position:absolute;left:var(--stem);top:-30px;width:calc(var(--pad) - var(--stem) - 18px);height:52px;border:solid var(--pipe);border-width:0 0 var(--w) var(--w);border-bottom-left-radius:30px;transition:border-color .5s}
+.moving .branch:not(.on)::before{border-color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:start}
+.split>picture img,.page-top>picture img,.intro>picture img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+.split p,.branch>div>p{max-width:38em}
+.links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:12px;font-weight:600}.links a{padding:6px 0}
+
+/* Ouverture : la maison */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) var(--hw);gap:36px;align-items:end;margin-bottom:var(--gap)}
+.hero-text{align-self:center;padding:20px 0 64px}.hero-text>p{margin:16px 0 14px;max-width:30em}
+.picker{list-style:none;padding:0;display:grid;gap:4px;margin:0 0 16px -14px}
+.picker a,.picker button{display:block;width:100%;text-align:left;font:400 18px/1.4 "Familjen Grotesk",system-ui,sans-serif;color:inherit;background:none;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:46px;text-decoration:none}
+.picker strong{display:block;font-size:19px}.picker a:hover,.picker button:hover{background:#fff}
+.picker button[aria-pressed=true]{background:var(--lit)}.picker button[aria-pressed=false] span{display:none}
+.feed{position:absolute;left:var(--stem);right:calc(var(--hw)*.9);bottom:calc(var(--h)*.0286 - var(--w)/2);height:60px;border:solid var(--soft);border-width:0 0 var(--w) var(--w);border-bottom-left-radius:32px}
+.feed-full{border-color:var(--pipe)}
+.house{position:relative;width:var(--hw);height:var(--h);display:block;justify-self:end}
+.wall{fill:var(--ink)}.js .room[data-trade]{cursor:pointer}.room>rect:first-child{fill:#fff;transition:fill .35s}.js .room[data-trade]:hover>rect:first-child{fill:var(--bg)}.room.on>rect:first-child{fill:var(--lit)!important}
+.obj{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.ln{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pipes{pointer-events:none}.track,.water{fill:none;stroke-width:12;stroke-linejoin:round}.track{stroke:var(--soft)}.water{stroke:var(--pipe)}.water-hot{stroke:var(--hot)}
+.moving .water{stroke-dasharray:1 1;stroke-dashoffset:1}
+/* Avant le démarrage du script d'animation, rien ne clignote */
+@media(prefers-reduced-motion:no-preference){.js .riser i{transform:scaleY(0)}.js .feed-full{clip-path:inset(0 100% 0 0)}.js .water{stroke-dasharray:1 1;stroke-dashoffset:1}.still .riser i{transform:none}.still .feed-full{clip-path:none}.still .water{stroke-dashoffset:0}}
+.intro{padding:0 0 var(--gap) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:center}.intro:not(:has(picture)){grid-template-columns:minmax(0,46em)}
+
+/* Pages intérieures */
+.page-head,.page-actions{padding-left:var(--pad)}
+.page-head{padding-top:clamp(28px,4vw,56px);padding-bottom:28px;max-width:calc(46em + var(--pad))}.page-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:8px}
+.page-head h1{margin-bottom:16px}.lead{font-size:20px}
+.page-actions{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:var(--gap)}.page-actions.flat{padding:20px 0 0}.page-actions .phone{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.crumbs{font-size:16px;margin-bottom:18px}.crumbs ol{list-style:none;padding:0;display:flex;flex-wrap:wrap}.crumbs li+li::before{content:"/";margin:0 8px}.crumbs a{padding:4px 0}
+.prose{max-width:40em}.prose>*+*{margin-top:14px}.prose h2{font-size:clamp(24px,2.4vw,30px);margin:34px 0 0}.prose h2:first-child{margin-top:0}.prose li+li{margin-top:8px}.source{font-size:16px}
+.last,.last-wrap{padding-bottom:var(--gap)}.last-wrap .branch{padding-bottom:0}
+.towns{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.towns a{display:block;padding:10px 16px;background:#fff;border-radius:8px}
+.wide{margin-top:32px}.wide img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:8px;display:block}
+.cards{list-style:none;padding:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:20px;max-width:1130px}.card a{display:block;text-decoration:none}.card a:hover strong{text-decoration:underline}.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:12px}.card strong{display:block;font-size:20px;line-height:1.3;margin-bottom:6px}
+.gallery{list-style:none;padding:0;display:grid;gap:32px;max-width:900px}.gallery figure{margin:0}.gallery img{width:100%;height:auto;border-radius:8px;display:block}.gallery figcaption{margin-top:8px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:24px;max-width:1130px}.steps li{counter-increment:s}.steps li::before{content:counter(s);display:block;font-size:42px;font-weight:600;line-height:1;margin-bottom:10px}.steps strong{font-size:20px}
+.reviews{list-style:none;padding:0;display:grid;gap:36px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}.reviews blockquote{margin:0 0 10px;font-size:20px}
+.faq{max-width:46em}.faq details{border-top:2px solid var(--soft)}.faq details:last-child{border-bottom:2px solid var(--soft)}.faq summary{cursor:pointer;font-weight:600;padding:16px 0}.faq p{padding-bottom:18px}
+.rates table{border-collapse:collapse;width:100%;max-width:46em}.rates th,.rates td{text-align:left;padding:14px 0;border-bottom:2px solid var(--soft);vertical-align:top}.rates th{font-weight:400;padding-right:20px}.rates td{font-weight:600;white-space:nowrap}.rates small{display:block;font-size:16px;font-weight:400}
+.facts{display:grid;gap:12px}.facts dt{font-weight:600}.facts dd{margin:0}
+
+/* Estimation et formulaire */
+.estimator{background:#fff;border-radius:14px;padding:clamp(20px,3vw,36px);margin-top:24px;max-width:1130px}
+.estimator-list section+section{margin-top:22px}.estimator-list ul{list-style:none;padding:0;margin-top:8px}.estimator-note{margin-top:22px}
+.q{font-weight:600;margin:0 0 12px}.q:focus{outline:0}.q-next{margin-top:26px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:400 18px/1.3 "Familjen Grotesk",system-ui,sans-serif;padding:11px 18px;min-height:50px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.result{border-top:2px solid var(--soft);margin-top:26px;padding-top:22px}.result strong{display:block;font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;line-height:1.2}.result p{margin:6px 0 16px;max-width:36em}
+.quote-form{max-width:46em;margin-top:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.field{margin-bottom:20px}.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font:400 18px/1.4 "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:11px 14px;min-height:50px}.field input[type=file]{padding:9px 12px}.field textarea{resize:vertical}
+.field [aria-invalid=true]{border-color:#b3261e}.field-error,.form-status{color:#8c1d18}.field-error{margin-top:6px}.form-status{background:#fde4df;padding:14px 18px;border-radius:8px;margin-bottom:20px}.form-status.ok{background:var(--lit);color:var(--ink)}
+.form-legal{font-size:16px;margin-top:18px}.trap{position:absolute;left:-10000px;height:1px;overflow:hidden}
+
+/* Pied de page */
+.foot{background:var(--ink);color:#fff;padding:56px 0 36px}.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px 48px}.foot ul{list-style:none;padding:0}.foot li a,.foot-legal a{display:inline-block;padding:5px 0}.foot-name{font-weight:600;margin-bottom:8px}.foot p+p{margin-top:8px}.foot-legal{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px!important}.foot :focus-visible{outline-color:#fff}
+
+@media(max-width:1180px){.menu-wide{display:none}.menu-button{display:block}.brand{margin-right:auto}}
+@media(max-width:980px){
+ :root{--w:6px;--pad:46px;--logo:84px;--stem:12px;--h:min(560px,calc((100vw - 86px)*.922))}
+ .wrap{padding:0 20px}.num{display:none}.head{gap:10px;padding-top:22px}.brand{gap:14px}.name{padding-top:2px}.head .btn,.menu-button{padding:8px 13px;min-height:46px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:0}.hero-text{padding:36px 0 28px}.picker{margin-left:-8px}.picker a,.picker button{padding:10px 8px}.hero-text .btn{width:100%}.track,.water{stroke-width:15}
+ .feed{height:34px;border-bottom-left-radius:18px}
+ .split,.intro,.page-top{grid-template-columns:minmax(0,1fr)}.page-top>picture{padding-left:var(--pad)}.page-top{gap:0;margin-bottom:28px}
+ .branch::before{width:26px;height:44px;border-bottom-left-radius:16px}.foot-in{grid-template-columns:1fr}
+}
+@media(max-width:520px){.two{grid-template-columns:1fr}.opt,.quote-form .btn,.result .btn{width:100%}.opt{text-align:left}.name{font-size:16px}}
+@media(max-width:400px){.head .btn,.menu-button{font-size:16px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+@media print{.riser,.branch::before,.feed,.house,.menu-button,.phone{display:none}}
+.nb{white-space:nowrap}

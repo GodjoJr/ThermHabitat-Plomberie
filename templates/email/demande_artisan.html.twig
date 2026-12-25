@@ -1,0 +1,10 @@
+{% extends 'email/base.html.twig' %}
+{% block body %}
+<p style="font-size:21px;font-weight:bold;margin:0 0 12px">{{ request.name }}, {{ request.town }}</p>
+<p style="margin:18px 0"><a href="tel:{{ request.phone }}" style="background:#14284b;color:#ffffff;padding:14px 22px;border-radius:8px;text-decoration:none">Appeler le {{ request.phoneDisplay }}</a></p>
+{% if request.email %}<p>E-mail : {{ request.email }}</p>{% endif %}
+<p><strong>{{ request.interventionLabel ?? 'Autre demande' }}</strong>{% if request.seenPrice %}<br>Prix affiché au client : {{ request.seenPrice }}{% endif %}</p>
+<p style="white-space:pre-line">{{ request.message }}</p>
+{% if request.photos|length %}<p>Photos envoyées : {{ request.photos|length }}</p>{% endif %}
+<p><a href="{{ url('admin_quotes_detail', {entityId: request.id}) }}" style="color:#14284b">Voir la demande et les photos</a></p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'site/base.html.twig' %}
+{% block main %}
+<div class="page-top">{{ include('site/partials/_page_head.html.twig') }}{{ media(content.image, '(max-width: 980px) 90vw, 560px', true) }}</div>
+<p class="page-actions"><a class="btn" href="#estimation">{{ content.buttonLabel }}</a>{{ include('site/partials/_phone.html.twig') }}</p>
+{% for section in content.sections %}
+    <section class="branch{{ section.image ? ' split' }}"><div><h2 class="h3">{{ section.title }}</h2><div class="prose">{{ section.body|sanitize_html('site') }}</div></div>{{ media(section.image, '(max-width: 980px) 90vw, 560px') }}</section>
+{% endfor %}
+<section class="branch" id="estimation"><div><h2>Combien ça coûte ?</h2>{{ include('site/partials/_estimator.html.twig', {selected: content.slug}) }}</div></section>
+{% if content.emergency %}{{ include('site/partials/_rates.html.twig') }}{% endif %}
+{{ include('site/partials/_quote_block.html.twig') }}
+{% if content.faqs|length %}<section class="branch"><div><h2>Questions fréquentes</h2><div class="faq">{% for faq in content.faqs %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}</div></div></section>{% endif %}
+{% set projects = site.projects({trade: content}, 3) %}
+{% if projects %}<section class="branch"><div><h2>Nos chantiers</h2><ul class="cards">{% for project in projects %}{{ include('site/partials/_project_card.html.twig') }}{% endfor %}</ul></div></section>{% endif %}
+<section class="branch last"><div><h2>Où intervenons-nous ?</h2><p>À Clermont-Ferrand et dans les communes voisines :</p><ul class="towns">{% for city in site.cities %}<li><a href="{{ content_url(city) }}">{{ city.name }}</a></li>{% endfor %}<li><a href="{{ path('area') }}">Toute la zone d’intervention</a></li></ul></div></section>
+{% endblock %}

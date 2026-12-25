@@ -4,6 +4,8 @@ framework:
         paths:
             - assets/
         missing_import_mode: strict
+        # Aucun script chargé depuis un service tiers
+        importmap_polyfill: false
 
 when@prod:
     framework:

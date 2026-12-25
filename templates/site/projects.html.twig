@@ -1,0 +1,5 @@
+{% extends 'site/base.html.twig' %}
+{% block main %}
+{{ include('site/partials/_page_head.html.twig') }}
+<section class="branch last"><div><h2 class="sr">Chantiers</h2><ul class="cards">{% for project in site.projects %}{{ include('site/partials/_project_card.html.twig') }}{% endfor %}</ul></div></section>
+{% endblock %}

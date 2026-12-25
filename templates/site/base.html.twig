@@ -1,0 +1,44 @@
+{% set meta = content is defined and content ? page_meta(content) : null %}
+{% set nonce = csp_nonce('script') %}
+<!DOCTYPE html>
+<html lang="fr" data-theme="{{ site.settings.theme.value }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ meta ? meta.title : 'ThermHabitat Plomberie' }}{% endblock %}</title>
+    {% if meta %}
+        <meta name="description" content="{{ meta.description }}">
+        <link rel="canonical" href="{{ meta.canonical }}">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="fr_FR">
+        <meta property="og:site_name" content="ThermHabitat Plomberie">
+        <meta property="og:title" content="{{ meta.title }}">
+        <meta property="og:description" content="{{ meta.description }}">
+        <meta property="og:url" content="{{ meta.canonical }}">
+        {% if meta.image %}<meta property="og:image" content="{{ absolute_url(meta.image.path(meta.image.widths|last, 'jpg')) }}">
+        <meta property="og:image:alt" content="{{ meta.image.alt }}">{% endif %}
+        <meta name="twitter:card" content="summary_large_image">
+        <script type="application/ld+json" nonce="{{ nonce }}">{{ structured_data(content) }}</script>
+    {% endif %}
+    {% block robots %}{% endblock %}
+    <link rel="icon" href="{{ path('favicon') }}" type="image/svg+xml">
+    <link rel="preload" href="{{ asset('fonts/familjen-grotesk-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/familjen-grotesk-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('styles/site.css') }}">
+    <script nonce="{{ nonce }}">document.documentElement.classList.add('js')</script>
+    {{ importmap('site', {nonce: nonce}) }}
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+{% block banner %}{% endblock %}
+{% if site.business.notice %}<p class="notice" role="status">{{ site.business.notice }}</p>{% endif %}
+<div class="wrap">
+    {{ include('site/partials/_header.html.twig') }}
+    <main class="net" id="contenu">
+        <div class="riser" aria-hidden="true"><i></i></div>
+        {% block main %}{% endblock %}
+    </main>
+</div>
+{{ include('site/partials/_footer.html.twig') }}
+</body>
+</html>

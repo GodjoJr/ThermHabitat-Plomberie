@@ -25,3 +25,6 @@
 .theme-eau{--a:#14284b;--b:#2372d9;--c:#e2553f;--d:#d5e6fc}.theme-cuivre{--a:#14284b;--b:#c96f3b;--c:#9a4a22;--d:#fbe1d1}.theme-laiton{--a:#14284b;--b:#b07a0c;--c:#c4502c;--d:#fdeabf}.theme-sapin{--a:#113a35;--b:#138a6b;--c:#dd5a3c;--d:#c9ecdf}
 .theme-swatch i:nth-child(1){background:var(--a)}.theme-swatch i:nth-child(2){background:var(--b)}.theme-swatch i:nth-child(3){background:var(--c)}.theme-swatch i:nth-child(4){background:var(--d)}
 .revision-list{list-style:none;padding:0}.revision-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #d3dce8}
+.quote{max-width:760px;font-size:17px}.quote-call{display:flex;flex-wrap:wrap;gap:10px}.quote dt{margin-top:16px}.quote dd{margin:0}.quote-message{white-space:pre-line}
+.quote-photos{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:20px 0}.quote-photos img{width:100%;height:auto;border-radius:8px}
+.quote form{margin-top:28px;display:grid;gap:10px;max-width:340px}

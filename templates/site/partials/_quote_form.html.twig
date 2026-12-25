@@ -1,0 +1,12 @@
+{% form_theme form 'site/partials/form_theme.html.twig' %}
+{{ form_start(form, {action: path('quote_submit'), attr: {'data-quote-form': '', class: 'quote-form'}}) }}
+    <p class="form-status" data-status role="alert" {{ error|default(null) or form.vars.errors|length ? '' : 'hidden' }}>{{ error|default(form.vars.errors|length ? (form.vars.errors|first).message : '') }}</p>
+    {{ form_row(form.intervention) }}
+    <div class="two">{{ form_row(form.name) }}{{ form_row(form.phone) }}</div>
+    <div class="two">{{ form_row(form.town) }}{{ form_row(form.email) }}</div>
+    {{ form_row(form.message) }}
+    {{ form_row(form.photos) }}
+    <div class="trap" aria-hidden="true">{{ form_row(form.site_web) }}</div>
+    <button class="btn">Envoyer ma demande</button>
+    <p class="form-legal">Vos informations servent uniquement à répondre à votre demande. Elles sont conservées 3 ans au maximum après notre dernier échange. <a href="{{ path('privacy') }}">Connaître vos droits</a></p>
+{{ form_end(form) }}

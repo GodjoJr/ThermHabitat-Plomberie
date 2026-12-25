@@ -1,0 +1,17 @@
+{% autoescape false %}
+Nouvelle demande de devis
+
+{{ request.name }}, {{ request.town }}
+Téléphone : {{ request.phoneDisplay }}
+{% if request.email %}E-mail : {{ request.email }}
+{% endif %}
+Intervention : {{ request.interventionLabel ?? 'Autre demande' }}
+{% if request.seenPrice %}Prix affiché au client : {{ request.seenPrice }}
+{% endif %}
+
+{{ request.message }}
+
+{% if request.photos|length %}Photos envoyées : {{ request.photos|length }}
+{% endif %}
+Voir la demande : {{ url('admin_quotes_detail', {entityId: request.id}) }}
+{% endautoescape %}

@@ -1,0 +1,1 @@
+<nav class="crumbs" aria-label="Fil d’Ariane"><ol>{% for crumb in breadcrumbs(content) %}<li>{% if loop.last %}<span aria-current="page">{{ crumb.name }}</span>{% else %}<a href="{{ crumb.url }}">{{ crumb.name }}</a>{% endif %}</li>{% endfor %}</ol></nav>

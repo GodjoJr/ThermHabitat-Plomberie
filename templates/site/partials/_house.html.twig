@@ -1,0 +1,11 @@
+{% set rooms = {} %}
+{% for trade in trades %}{% if trade.room %}{% set rooms = rooms|merge({(trade.room.value): trade.slug}) %}{% endif %}{% endfor %}
+<svg class="house" viewBox="0 0 720 664" aria-hidden="true">
+    <path class="wall" d="M520 60h52v120h-52zM24 226 360 34 696 226zM60 218h600v446H60z"/>
+    <g class="room"{% if rooms.bathroom is defined %} data-trade="{{ rooms.bathroom }}"{% endif %}><rect x="74" y="232" width="318" height="180"/><path class="ln" d="M112 262v66M100 262h28"/><path class="obj" d="M96 340h152v22a30 30 0 0 1-30 30h-92a30 30 0 0 1-30-30zM296 330h22v32h-22zM282 362h64c0 20-14 28-26 30h-24c-8-4-14-14-14-30z"/></g>
+    <g class="room"{% if rooms.heating is defined %} data-trade="{{ rooms.heating }}"{% endif %}><rect x="404" y="232" width="242" height="180"/><path class="obj" d="M452 318h140v66H452zM476 254h92v42h-92z"/><path class="ln" d="M475 318v66M498 318v66M522 318v66M546 318v66M569 318v66M522 254v42"/></g>
+    <g class="room"{% if rooms.kitchen is defined %} data-trade="{{ rooms.kitchen }}"{% endif %}><rect x="74" y="424" width="318" height="202"/><path class="obj" d="M104 520h200v106H104z"/><path class="ln" d="M204 520v106M170 520v-34a16 16 0 0 1 32 0v6"/><path class="wall" d="M202 502c7 10 9 13 9 17a9 9 0 0 1-18 0c0-4 2-7 9-17z"/></g>
+    <g class="room"{% if rooms.water_heater is defined %} data-trade="{{ rooms.water_heater }}"{% endif %}><rect x="404" y="424" width="242" height="202"/><rect class="obj" x="482" y="448" width="82" height="126" rx="22"/><circle class="ln" cx="523" cy="540" r="9"/></g>
+    {% set pipes = {main: 'M74 645H352a14 14 0 0 0 14-14V282a14 14 0 0 0-14-14H112', sink: 'M366 540H304', heater: 'M352 645H494a14 14 0 0 0 14-14V574', hot: 'M538 574V594a14 14 0 0 0 14 14H606a14 14 0 0 0 14-14V384a14 14 0 0 0-14-14H592'} %}
+    <g class="pipes">{% for d in pipes %}<path class="track" d="{{ d }}"/>{% endfor %}{% for name, d in pipes %}<path class="water water-{{ name }}" pathLength="1" d="{{ d }}"/>{% endfor %}</g>
+</svg>

@@ -1,0 +1,9 @@
+{% extends 'site/base.html.twig' %}
+{% block main %}
+<div class="page-head">{{ include('site/partials/_crumbs.html.twig') }}<h1>{{ content.title|names }}</h1>
+    {% if content.isDemo %}<p class="demo">Chantier d’exemple, avec des photos libres de droits.</p>{% endif %}
+    <p class="lead">{% if content.trade %}<a href="{{ content_url(content.trade) }}">{{ content.trade.name }}</a>{% endif %}{% if content.city and content.city.published %}, <a href="{{ content_url(content.city) }}">{{ content.city.name }}</a>{% elseif content.place %}, {{ content.place }}{% endif %}{% if content.completedOn %}, {{ content.completedOn|format_date(pattern: 'MMMM y', locale: 'fr') }}{% endif %}</p>
+    {% if content.description %}<p class="lines">{{ content.description }}</p>{% endif %}</div>
+<section class="branch last"><div><h2 class="sr">Photos</h2><ul class="gallery">{% for photo in content.photos %}{% if photo.media %}<li><figure>{{ media(photo.media, '(max-width: 980px) 90vw, 900px', loop.first) }}{% if photo.stage or photo.caption %}<figcaption>{{ [photo.stage ? photo.stage.label, photo.caption]|filter(v => v)|join(' : ') }}</figcaption>{% endif %}</figure></li>{% endif %}{% endfor %}</ul>
+<p class="page-actions flat"><a class="btn" href="{{ path('estimate') }}">Estimer mon intervention</a></p></div></section>
+{% endblock %}
