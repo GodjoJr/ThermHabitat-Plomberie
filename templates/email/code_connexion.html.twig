@@ -1,0 +1,6 @@
+{% extends 'email/base.html.twig' %}
+{% block body %}
+<p>Voici votre code de connexion :</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:4px;margin:16px 0">{{ code }}</p>
+<p>Il est valable 10 minutes. Si vous n’avez pas essayé de vous connecter, changez votre mot de passe.</p>
+{% endblock %}

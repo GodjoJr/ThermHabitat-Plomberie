@@ -1,0 +1,20 @@
+{% extends 'admin/security/base.html.twig' %}
+{% block title %}Votre code de connexion{% endblock %}
+{% block body %}
+    {% if authenticationError %}<p class="error" role="alert">Ce code n’est pas valide ou a expiré. Vérifiez-le et réessayez.</p>{% endif %}
+    {% if twoFactorProvider == 'email' %}
+        <p>Nous venons d’envoyer un code à 6 chiffres à votre adresse e-mail. Il est valable 10 minutes.</p>
+    {% else %}
+        <p>Ouvrez votre application d’authentification et saisissez le code à 6 chiffres. Vous pouvez aussi utiliser un code de secours.</p>
+    {% endif %}
+    <form method="post" action="{{ checkPathUrl ?: path(checkPathRoute) }}">
+        <label for="code">Code</label>
+        <input id="code" name="{{ authCodeParameterName }}" inputmode="{{ twoFactorProvider == 'email' ? 'numeric' : 'text' }}" autocomplete="one-time-code" required autofocus>
+        {% if displayTrustedOption %}
+            <label class="check"><input type="checkbox" name="{{ trustedParameterName }}" value="1"> Ne plus demander de code sur cet appareil pendant 30 jours</label>
+        {% endif %}
+        {% if isCsrfProtectionEnabled %}<input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">{% endif %}
+        <button>Continuer</button>
+    </form>
+    <p><a href="{{ logoutPath }}">Annuler</a></p>
+{% endblock %}

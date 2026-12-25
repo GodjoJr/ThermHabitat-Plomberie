@@ -1,0 +1,17 @@
+{% extends 'admin/security/base.html.twig' %}
+{% block title %}Protéger votre compte{% endblock %}
+{% block body %}
+    <p>Votre compte donne accès à tout le site. Une application d’authentification est donc nécessaire, par exemple 2FAS ou Google Authenticator.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <ol>
+        <li>Scannez ce code avec l’application.<img class="qr" src="{{ qr }}" width="256" height="256" alt="Code à scanner avec l’application d’authentification"></li>
+        <li>Si vous ne pouvez pas le scanner, saisissez cette clé : <code>{{ secret }}</code></li>
+        <li>Indiquez le code à 6 chiffres affiché par l’application.</li>
+    </ol>
+    <form method="post">
+        <label for="code">Code</label>
+        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required>
+        <input type="hidden" name="_token" value="{{ csrf_token('two_factor_setup') }}">
+        <button>Activer la protection</button>
+    </form>
+{% endblock %}

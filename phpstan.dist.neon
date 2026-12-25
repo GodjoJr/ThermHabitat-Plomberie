@@ -4,5 +4,3 @@ parameters:
         - src/
     symfony:
         containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
-    ignoreErrors:
-        - identifier: missingType.generics

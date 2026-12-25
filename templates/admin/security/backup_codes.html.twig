@@ -1,0 +1,8 @@
+{% extends 'admin/security/base.html.twig' %}
+{% block title %}Vos codes de secours{% endblock %}
+{% block body %}
+    <p class="notice" role="status">La protection est activée.</p>
+    <p>Conservez ces dix codes en lieu sûr. Chacun permet de vous connecter une fois si vous perdez votre téléphone. <strong>Ils ne seront plus affichés.</strong></p>
+    <ul class="codes">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+    <p><a class="button" href="/gestion">J’ai noté mes codes</a></p>
+{% endblock %}

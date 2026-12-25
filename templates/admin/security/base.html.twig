@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{% block title %}{% endblock %} | ThermHabitat Plomberie</title>
+    <link rel="stylesheet" href="{{ asset('styles/auth.css') }}">
+</head>
+<body>
+<main>
+    <p class="brand">ThermHabitat Plomberie</p>
+    <h1>{{ block('title') }}</h1>
+    {% for message in app.flashes('success') %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block body %}{% endblock %}
+</main>
+</body>
+</html>

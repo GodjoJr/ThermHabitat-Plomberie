@@ -1,15 +1,30 @@
-# see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
+    default_locale: fr
+    session:
+        cookie_secure: auto
+        cookie_httponly: true
+        cookie_samesite: lax
+        name: thp
+    rate_limiter:
+        password_reset:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+        two_factor:
+            policy: sliding_window
+            limit: 5
+            interval: '15 minutes'
 
-    # Note that the session will be started ONLY if you read or write from it.
-    session: true
-
-    #esi: true
-    #fragments: true
-
-when@test:
+when@test: &test
     framework:
         test: true
         session:
             storage_factory_id: session.storage.factory.mock_file
+        validation:
+            not_compromised_password: false
+
+when@panther:
+    framework:
+        validation:
+            not_compromised_password: false

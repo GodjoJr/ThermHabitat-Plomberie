@@ -1,0 +1,6 @@
+{% extends 'email/base.html.twig' %}
+{% block body %}
+<p>Vous avez demandé à changer votre mot de passe. Ce lien est valable une heure :</p>
+<p style="margin:22px 0"><a href="{{ url('admin_password_reset', {token: token}) }}" style="background:#14284b;color:#ffffff;padding:14px 22px;border-radius:8px;text-decoration:none">Choisir un nouveau mot de passe</a></p>
+<p>Si vous n’avez rien demandé, ignorez cet e-mail : votre mot de passe ne change pas.</p>
+{% endblock %}
