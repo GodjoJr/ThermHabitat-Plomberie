@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Maquette jetable v2 : tuyau de A + maison de B. Ce n'est pas le code du site final. -->
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette v2 : ThermHabitat Plomberie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#22282b;--bg:#f1f4f4;--cu:#b9683a;--cu-d:#86421f;--lit:#f5d9c4;--soft:#d5dddd;
+ --w:10px;--pad:104px;--logo:140px;--stem:20px;
+ --h:min(540px,calc(100vh - 150px),40vw);--hw:calc(var(--h)*1.0843)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 'Familjen Grotesk',sans-serif}
+.wrap{max-width:1300px;margin:auto;padding:0 32px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(34px,3.7vw,50px)}h2{font-size:clamp(30px,3.8vw,48px)}h3{font-size:clamp(25px,2.5vw,32px)}
+.btn{display:inline-block;background:var(--cu-d);color:#fff;font-weight:600;padding:14px 22px;border-radius:8px;text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{display:flex;align-items:flex-start;gap:18px;padding-top:28px;position:relative;z-index:2}
+header svg{width:var(--logo);height:auto;display:block;overflow:visible;flex:none}
+.name{font-weight:600;line-height:1.15;padding-top:8px;margin-right:auto}.name span{display:block;font-weight:400}
+.net{position:relative}
+.riser{position:absolute;left:var(--stem);top:-12px;bottom:0;width:var(--w);background:var(--soft)}
+.riser i{position:absolute;inset:0;background:var(--cu);transform-origin:top;transform:scaleY(var(--p,0))}
+.first .riser i{transition:transform .9s cubic-bezier(.5,0,.9,.6)}
+.in{padding-left:var(--pad)}
+.hero{position:relative;padding-left:var(--pad);display:grid;grid-template-columns:minmax(0,1fr) var(--hw);gap:36px;align-items:end}
+.txt{align-self:center;padding:20px 0 64px}.txt>p{margin:16px 0 14px;max-width:30em}
+.list{list-style:none;padding:0;display:grid;gap:4px;margin-left:-14px}
+.list button{width:100%;text-align:left;font:600 19px/1.4 'Familjen Grotesk';color:var(--ink);background:none;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:46px}
+.list button:hover{background:#fff9}.list button[aria-pressed=true]{background:var(--lit)}
+.list small{display:none;font-size:17px;font-weight:400}.list button[aria-pressed=true] small{display:block}
+.go{margin-top:16px}
+/* Du tuyau principal vers la maison */
+.feed{position:absolute;left:var(--stem);right:calc(var(--hw)*.9);bottom:calc(var(--h)*.0286 - var(--w)/2);height:60px;border:solid var(--soft);border-width:0 0 var(--w) var(--w);border-bottom-left-radius:32px}
+.feed.f{border-color:var(--cu);clip-path:inset(0 100% 0 0);transition:clip-path .6s linear .75s}
+.wet .feed.f{clip-path:inset(0)}
+.house{position:relative;width:var(--hw);height:var(--h);display:block;justify-self:end}
+.room{cursor:pointer}.room>rect{fill:#fff;transition:fill .35s}.room:hover>rect{fill:#fbf1ea}.room.on>rect{fill:var(--lit)}
+.obj{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.ln{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.t,.c{fill:none;stroke-width:12;stroke-linejoin:round}.t{stroke:var(--soft)}
+.c{stroke:var(--cu);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s linear 1.3s}.c.l{transition:stroke-dashoffset .6s linear 1.6s}.c.h{stroke:var(--cu-d);transition:stroke-dashoffset .8s linear 2.2s}
+.wet .c{stroke-dashoffset:0}
+.jobs{padding-top:clamp(72px,9vw,120px)}
+.job{position:relative;padding:0 0 clamp(52px,6vw,84px) var(--pad);display:grid;grid-template-columns:1fr 1.3fr;gap:8px 48px}
+.job::before,.end::before{content:"";position:absolute;left:var(--stem);top:-26px;width:calc(var(--pad) - var(--stem) - 18px);height:50px;border:solid var(--soft);border-width:0 0 var(--w) var(--w);border-bottom-left-radius:30px;transition:border-color .5s}
+.job.on::before,.end::before{border-color:var(--cu)}
+.job p{max-width:34em}.job a{color:inherit;font-weight:600;text-underline-offset:4px;display:inline-block;margin-top:10px}
+.sec{padding-top:20px;padding-bottom:clamp(64px,8vw,110px)}.sec h2{margin-bottom:12px}
+#est{background:#fff;border-radius:14px;padding:clamp(20px,3vw,36px);margin-top:28px}
+.q{font-weight:600;margin:0 0 12px}#s2,#s3{margin-top:26px}#s2:empty,#s3:empty{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:500 17px 'Familjen Grotesk';padding:12px 18px;min-height:48px;border:2px solid var(--soft);background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}
+.opt:hover{border-color:var(--cu)}.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.res{border-top:2px solid var(--soft);padding-top:22px}.res strong{font-size:34px;letter-spacing:-.02em}.res p{margin:4px 0 18px;max-width:36em}
+.end{position:relative}.end::before{top:-1px;height:34px}.end .in{padding-bottom:110px}
+@media(max-width:980px){:root{--w:6px;--pad:46px;--logo:84px;--stem:12px;--h:min(560px,calc((100vw - 86px)*.922))}
+ .wrap{padding:0 20px}.num{display:none}header{gap:14px}.name{padding-top:2px}
+ .hero{grid-template-columns:1fr;gap:0}.txt{padding:36px 0 28px}.list{margin-left:-8px}.list button{padding:10px 8px}.go{display:block;text-align:center}.house{justify-self:end}.t,.c{stroke-width:15}
+ .feed{height:34px;border-bottom-left-radius:18px}
+ .job{grid-template-columns:1fr}.job::before{width:26px;height:44px;border-bottom-left-radius:16px}.end::before{width:26px;height:26px;border-bottom-left-radius:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+</style></head><body><div class="wrap first" id="page">
+<header>
+ <svg viewBox="0 0 252 170" role="img" aria-label="THP" fill="none" stroke="#b9683a" stroke-width="18">
+  <path d="M0 14H90a20 20 0 0 1 20 20V160M45 14V170M110 92H204a39 39 0 0 0 0-78H194a20 20 0 0 0-20 20V160"/></svg>
+ <p class="name">ThermHabitat<span>Plomberie</span></p>
+ <a class="btn" href="#prix">Appeler<span class="num"> le 04 73 XX XX XX</span></a>
+</header>
+<main class="net"><div class="riser"><i></i></div>
+ <section class="hero"><div class="feed"></div><div class="feed f"></div>
+  <div class="txt"><h1>Plombier à Clermont‑Ferrand et dans le Puy‑de‑Dôme</h1>
+   <p>Montrez-nous où se trouve le problème dans la maison.</p>
+   <ul class="list" id="list"></ul><a class="btn go" id="go" href="#prix">Estimer un dépannage</a></div>
+  <svg class="house" viewBox="0 0 720 664" aria-hidden="true">
+   <path d="M520 60h52v120h-52zM24 226 360 34 696 226zM60 218h600v446H60z" fill="#22282b"/>
+   <g class="room" data-j="Salle de bain"><rect x="74" y="232" width="318" height="180"/><path class="ln" d="M112 262v66M100 262h28"/><path class="obj" d="M96 340h152v22a30 30 0 0 1-30 30h-92a30 30 0 0 1-30-30zM296 330h22v32h-22zM282 362h64c0 20-14 28-26 30h-24c-8-4-14-14-14-30z"/></g>
+   <g class="room" data-j="Chauffage"><rect x="404" y="232" width="242" height="180"/><path class="obj" d="M452 318h140v66H452zM476 254h92v42h-92z"/><path class="ln" d="M475 318v66M498 318v66M522 318v66M546 318v66M569 318v66M522 254v42"/></g>
+   <g class="room" data-j="Dépannage"><rect x="74" y="424" width="318" height="202"/><path class="obj" d="M104 520h200v106H104z"/><path class="ln" d="M204 520v106M170 520v-34a16 16 0 0 1 32 0v6"/><path d="M202 502c7 10 9 13 9 17a9 9 0 0 1-18 0c0-4 2-7 9-17z" fill="#22282b"/></g>
+   <g class="room" data-j="Chauffe-eau"><rect x="404" y="424" width="242" height="202"/><rect class="obj" x="482" y="448" width="82" height="126" rx="22"/><circle class="ln" cx="523" cy="540" r="9"/></g>
+   <g pointer-events="none" id="pipes"></g></svg>
+ </section>
+ <div class="jobs">
+ <section class="job"><h3>Dépannage et fuites</h3><div><p>Réparer une fuite, déboucher une évacuation, remplacer un robinet.</p><a href="#prix" data-pick="Dépannage">Estimer un dépannage</a></div></section>
+ <section class="job"><h3>Salle de bain</h3><div><p>Remplacer une douche ou un WC, ou rénover la pièce entière.</p><a href="#prix" data-pick="Salle de bain">Estimer une salle de bain</a></div></section>
+ <section class="job"><h3>Chauffage</h3><div><p>Installer, entretenir ou remplacer des radiateurs et des chaudières.</p><a href="#prix" data-pick="Chauffage">Estimer un chauffage</a></div></section>
+ <section class="job"><h3>Chauffe-eau</h3><div><p>Réparer l’appareil en place ou le remplacer.</p><a href="#prix" data-pick="Chauffe-eau">Estimer un chauffe-eau</a></div></section></div>
+ <section class="sec in" id="prix"><h2>Combien ça coûte ?</h2><p>Deux questions, une fourchette de prix. Aucune coordonnée à donner.</p><div id="est"></div></section>
+</main>
+<section class="end"><div class="in"><h2>Autour de Clermont‑Ferrand</h2><p style="max-width:34em;margin-top:12px">Cournon-d’Auvergne, Chamalières, Beaumont, Issoire et le reste du Puy‑de‑Dôme.</p></div></section>
+</div>
+<script src="estimation.js"></script>
+<script>
+// Tracés : gris au repos, cuivre une fois l'eau arrivée.
+const P=[['c','M74 645H352a14 14 0 0 0 14-14V282a14 14 0 0 0-14-14H112'],['c l','M366 540H304'],['c l','M352 645H494a14 14 0 0 0 14-14V574'],['c h','M538 574V594a14 14 0 0 0 14 14H606a14 14 0 0 0 14-14V384a14 14 0 0 0-14-14H592']];
+document.getElementById('pipes').innerHTML=P.map(p=>`<path class="t" d="${p[1]}"/>`).join('')+P.map(p=>`<path class="${p[0]}" pathLength="1" d="${p[1]}"/>`).join('');
+const D={'Dépannage':['Dépannage et fuites','Robinet qui goutte, évacuation bouchée, canalisation percée.','Estimer un dépannage'],'Salle de bain':['Salle de bain','Douche, WC ou rénovation complète.','Estimer une salle de bain'],'Chauffage':['Chauffage','Radiateur froid, chaudière à entretenir ou à remplacer.','Estimer un chauffage'],'Chauffe-eau':['Chauffe-eau','Plus d’eau chaude, appareil qui fuit ou trop ancien.','Estimer un chauffe-eau']};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#list').innerHTML=Object.keys(D).map(k=>`<li><button type="button" data-j="${k}">${D[k][0]}<small>${D[k][1]}</small></button></li>`).join('');
+function show(k){$$('.room').forEach(r=>r.classList.toggle('on',r.dataset.j===k));$$('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===k));$('#go').textContent=D[k][2];pickJob(k)}
+$$('.room,#list button').forEach(e=>e.addEventListener('click',()=>show(e.dataset.j)));
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.pick)));
+show('Dépannage');
+// Le tuyau se remplit au défilement ; il alimente toujours au moins la maison.
+const net=$('.net'),hero=$('.hero'),jobs=$$('.job'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function flow(){const r=net.getBoundingClientRect(),y=calm?r.height:Math.min(r.height,Math.max(hero.offsetHeight-20,innerHeight*.75-r.top));
+ net.style.setProperty('--p',y/r.height);jobs.forEach(j=>j.classList.toggle('on',j.offsetTop-10<y))}
+addEventListener('scroll',flow,{passive:true});addEventListener('resize',flow);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{flow();hero.classList.add('wet');setTimeout(()=>$('#page').classList.remove('first'),950)}));
+</script></body></html>

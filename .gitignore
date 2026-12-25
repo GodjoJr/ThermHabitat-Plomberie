@@ -1,0 +1,22 @@
+# Outils de travail locaux
+.claude/
+CLAUDE.md
+.superpowers/
+.tokenade/
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+wp-config.php
+*.sql
+
+# Dépendances et fichiers générés
+node_modules/
+vendor/
+
+# Système
+.DS_Store
+.idea/
+.vscode/
+*.log
