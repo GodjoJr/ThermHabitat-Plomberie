@@ -5,6 +5,7 @@ namespace App\Seo;
 use App\Entity\City;
 use App\Entity\HomeContent;
 use App\Entity\Page;
+use App\Entity\Presentation;
 use App\Entity\Project;
 use App\Entity\Trade;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -22,6 +23,7 @@ final readonly class PageUrls
     {
         [$route, $parameters] = match (true) {
             $content instanceof HomeContent => ['home', []],
+            $content instanceof Presentation => ['about', []],
             $content instanceof Trade => ['trade', ['slug' => $content->slug]],
             $content instanceof City => ['city', ['slug' => $content->slug]],
             $content instanceof Project => ['project', ['slug' => $content->slug]],

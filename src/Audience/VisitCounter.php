@@ -31,6 +31,10 @@ final readonly class VisitCounter
             $pages[$this->urls->url($content)] = $content instanceof \App\Entity\HomeContent ? 'Accueil' : ($content instanceof \App\Entity\Page ? $content->key->label() : (string) $content);
         }
 
+        if (null !== $about = $this->site->about()) {
+            $pages[$this->urls->url($about)] = 'À propos';
+        }
+
         return $pages;
     }
 

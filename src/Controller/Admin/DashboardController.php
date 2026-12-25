@@ -57,6 +57,8 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(ReviewCrudController::class, 'Avis de clients', 'fa fa-star');
         yield MenuItem::linkTo(BusinessInfoCrudController::class, 'Téléphone et horaires', 'fa fa-phone');
 
+        yield MenuItem::linkTo(PresentationCrudController::class, 'Ma présentation', 'fa fa-user');
+
         yield MenuItem::section('Textes et images');
         yield MenuItem::linkTo(HomeContentCrudController::class, 'Page d’accueil', 'fa fa-file-lines');
         yield MenuItem::linkTo(TradeCrudController::class, 'Métiers', 'fa fa-wrench');

@@ -1,0 +1,10 @@
+{% set about = site.about %}
+{% if about %}
+<section class="branch split about" id="presentation"><div>
+    <h2>Qui intervient chez vous ?</h2>
+    {% if about.isDemo %}<p><span class="demo">Exemple</span></p>{% endif %}
+    <p class="about-name">{{ about.firstName }}, artisan plombier</p>
+    <p class="lines">{{ about.summary }}</p>
+    <p class="links"><a href="{{ path('about') }}">Faire connaissance</a></p>
+</div>{% if about.image %}{{ media(about.image, '(max-width: 980px) 90vw, 560px') }}{% else %}{{ include('site/partials/_portrait.html.twig') }}{% endif %}</section>
+{% endif %}

@@ -1,1 +1,1 @@
-{% if site.hasDemo %}<p class="notice demo-banner">Version de présentation : {{ site.business.isDemo ? 'le téléphone et les horaires, ' }}les prix et les chantiers signalés sont des exemples.</p>{% endif %}
+{% if site.hasDemo %}<p class="notice demo-banner">Version de présentation : {{ site.about and site.about.isDemo ? 'la présentation, ' }}{{ site.business.isDemo ? 'le téléphone, ' }}les prix et les chantiers signalés sont des exemples.</p>{% endif %}

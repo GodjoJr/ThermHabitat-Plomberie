@@ -8,6 +8,7 @@ use App\Entity\EmergencyRate;
 use App\Entity\HomeContent;
 use App\Entity\Intervention;
 use App\Entity\Page;
+use App\Entity\Presentation;
 use App\Entity\SiteSettings;
 use App\Entity\Trade;
 use App\Entity\TradeFaq;
@@ -49,6 +50,7 @@ final class InitializeContentCommand extends Command
         $this->once(BusinessInfo::class, [], []);
         $this->once(SiteSettings::class, [], $data['settings']);
         $this->once(HomeContent::class, [], $data['home']);
+        $this->once(Presentation::class, [], []);
         foreach ($data['pages'] as $row) {
             $key = PageKey::from($row['key']);
             $this->once(Page::class, ['key' => $key], ['key' => $key] + $row);

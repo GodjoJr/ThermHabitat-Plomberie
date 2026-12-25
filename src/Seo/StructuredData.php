@@ -6,6 +6,7 @@ use App\Content\SiteContent;
 use App\Entity\City;
 use App\Entity\HomeContent;
 use App\Entity\Page;
+use App\Entity\Presentation;
 use App\Entity\Project;
 use App\Entity\Trade;
 use App\Enum\PageKey;
@@ -20,10 +21,11 @@ final readonly class StructuredData
     }
 
     /** @return list<array<string, mixed>> */
-    public function for(HomeContent|Trade|City|Project|Page $content): array
+    public function for(HomeContent|Trade|City|Project|Page|Presentation $content): array
     {
         $home = $this->router->generate('home', [], UrlGeneratorInterface::ABSOLUTE_URL);
         $business = $this->site->business();
+        $about = $this->site->about();
         $image = $this->site->home()->areaImage;
         $data = [array_filter([
             '@type' => 'Plumber',
@@ -34,6 +36,7 @@ final readonly class StructuredData
             'telephone' => null === $business->phoneLink() ? null : substr($business->phoneLink(), 4),
             'email' => $this->site->settings()->publicEmail,
             'image' => null === $image ? null : rtrim($home, '/').$image->path($image->width > 1600 ? 1600 : $image->width, 'jpg'),
+            'employee' => null === $about || $about->isDemo || null === $about->firstName ? null : ['@type' => 'Person', 'name' => $about->firstName, 'jobTitle' => 'Artisan plombier'],
             'address' => ['@type' => 'PostalAddress', 'addressRegion' => 'Puy-de-Dôme', 'addressCountry' => 'FR'],
             'areaServed' => [
                 ['@type' => 'AdministrativeArea', 'name' => 'Puy-de-Dôme'],
@@ -61,7 +64,7 @@ final readonly class StructuredData
 
     /** @return list<array{name: string, url: string}> */
     #[AsTwigFunction('breadcrumbs')]
-    public function breadcrumbs(Trade|City|Project|Page $content): array
+    public function breadcrumbs(Trade|City|Project|Page|Presentation $content): array
     {
         $crumbs = [['name' => 'Accueil', 'url' => $this->router->generate('home', [], UrlGeneratorInterface::ABSOLUTE_URL)]];
         $parent = match (true) {
@@ -72,13 +75,17 @@ final readonly class StructuredData
         if (null !== $parent) {
             $crumbs[] = ['name' => $parent->label(), 'url' => $this->urls->url($this->site->page($parent), true)];
         }
-        $crumbs[] = ['name' => $content instanceof Page ? $content->key->label() : (string) $content, 'url' => $this->urls->url($content, true)];
+        $crumbs[] = ['name' => match (true) {
+            $content instanceof Page => $content->key->label(),
+            $content instanceof Presentation => 'À propos',
+            default => (string) $content,
+        }, 'url' => $this->urls->url($content, true)];
 
         return $crumbs;
     }
 
     #[AsTwigFunction('structured_data', isSafe: ['html'])]
-    public function json(HomeContent|Trade|City|Project|Page $content): string
+    public function json(HomeContent|Trade|City|Project|Page|Presentation $content): string
     {
         return json_encode(['@context' => 'https://schema.org', '@graph' => $this->for($content)], \JSON_UNESCAPED_UNICODE | \JSON_HEX_TAG | \JSON_HEX_AMP | \JSON_THROW_ON_ERROR);
     }

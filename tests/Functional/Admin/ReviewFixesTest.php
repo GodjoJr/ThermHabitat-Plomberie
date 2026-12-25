@@ -76,7 +76,7 @@ final class ReviewFixesTest extends AdminTestCase
         $this->client->submitForm('Enregistrer', ['BusinessInfo[notice]' => 'Congés']);
         self::assertTrue($this->find(BusinessInfo::class)->isDemo);
         $this->client->request('GET', "/gestion/coordonnees/$id/modifier");
-        $this->client->submitForm('Enregistrer', ['BusinessInfo[phone]' => '04 73 00 00 00', 'BusinessInfo[hours]' => 'Sur rendez-vous']);
+        $this->client->submitForm('Enregistrer', ['BusinessInfo[phone]' => '04 73 00 00 00']);
         self::assertFalse($this->find(BusinessInfo::class)->isDemo);
 
         // La page ne parle pas de vrais chantiers tant qu'il reste des exemples.

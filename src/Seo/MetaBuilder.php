@@ -6,6 +6,7 @@ use App\Content\SiteContent;
 use App\Entity\City;
 use App\Entity\HomeContent;
 use App\Entity\Page;
+use App\Entity\Presentation;
 use App\Entity\Project;
 use App\Entity\Trade;
 use Symfony\Component\String\UnicodeString;
@@ -21,11 +22,12 @@ final readonly class MetaBuilder
     }
 
     #[AsTwigFunction('page_meta')]
-    public function for(HomeContent|Trade|City|Project|Page $content): PageMeta
+    public function for(HomeContent|Trade|City|Project|Page|Presentation $content): PageMeta
     {
         [$title, $text] = match (true) {
             $content instanceof HomeContent => [$content->heroTitle, $content->heroText],
             $content instanceof Project => [$content->title, $content->description ?? 'Chantier réalisé par ThermHabitat Plomberie : '.$content->title.'.'],
+            $content instanceof Presentation => [$content->title, $content->summary],
             default => [$content->title, $content->intro],
         };
         // L'accueil sans image choisie montre le logo et la maison (images/partage.jpg).

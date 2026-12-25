@@ -7,6 +7,7 @@ use App\Entity\BusinessInfo;
 use App\Entity\City;
 use App\Entity\EmergencyRate;
 use App\Entity\Intervention;
+use App\Entity\Presentation;
 use App\Entity\Project;
 use App\Entity\ProjectPhoto;
 use App\Entity\Trade;
@@ -167,7 +168,8 @@ abstract class AbstractContentCrudController extends AbstractCrudController
         $same = static fn (string $field): bool => ($before[$field] ?? null) == $entity->$field;
 
         return match (true) {
-            $entity instanceof BusinessInfo => (null !== $entity->phone && $same('phone')) || (null !== $entity->hours && $same('hours')),
+            $entity instanceof BusinessInfo => $entity->hasExamplePhone(),
+            $entity instanceof Presentation => [] !== $entity->exampleFields(),
             $entity instanceof Intervention => $same('priceMin') && $same('priceMax') && $same('quoteOnly'),
             $entity instanceof EmergencyRate => $same('amount'),
             default => false,

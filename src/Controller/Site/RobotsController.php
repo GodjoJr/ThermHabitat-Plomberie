@@ -35,7 +35,7 @@ final readonly class RobotsController
         $projects = $site->projects();
         $pages = array_map($site->page(...), array_filter(PageKey::cases(), static fn (PageKey $key) => PageKey::Projects !== $key || [] !== $projects));
         $xml = new \SimpleXMLElement('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>');
-        foreach ([$site->home(), ...$site->trades(), ...$site->cities(), ...$projects, ...$pages] as $content) {
+        foreach ([$site->home(), ...array_filter([$site->about()]), ...$site->trades(), ...$site->cities(), ...$projects, ...$pages] as $content) {
             $xml->addChild('url')?->addChild('loc', htmlspecialchars($urls->url($content, true)));
         }
 

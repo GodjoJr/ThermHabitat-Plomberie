@@ -97,3 +97,13 @@ Dans le menu, touchez « Avis de clients ». N’ajoutez que de vrais avis, av
 Dans le menu, touchez « Résultats ». Vous y voyez, pour les 30 derniers jours, les pages vues, les touches sur « Appeler », les prix consultés et les demandes de devis, page par page.
 
 Toucher « Appeler » ne veut pas toujours dire que l’appel a eu lieu. Vos propres visites ne sont pas comptées quand vous êtes connecté.
+
+## 11. Vous présenter
+
+Dans le menu, touchez « Ma présentation ». Elle apparaît sur l’accueil, sur la page Contact et sur la page À propos.
+
+1. Écrivez votre prénom et ajoutez une photo de vous. Sans photo, un dessin la remplace.
+2. Présentez-vous en quelques phrases : depuis quand vous faites ce métier, ce qui compte pour vous sur un chantier.
+3. Racontez la suite dans « Votre histoire », si vous le souhaitez.
+4. Indiquez votre assurance et vos qualifications, une par ligne, seulement si vous pouvez les prouver.
+5. Touchez « Aperçu », cochez « En ligne », puis touchez « Enregistrer ».

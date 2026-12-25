@@ -30,6 +30,12 @@ final class ContentController extends AbstractController
         return $this->render('site/'.$key->value.'.html.twig', ['content' => $this->site->page($key)] + $this->form());
     }
 
+    #[Route('/a-propos', name: 'about', methods: ['GET'])]
+    public function about(): Response
+    {
+        return $this->render('site/about.html.twig', ['content' => $this->site->about() ?? throw $this->createNotFoundException()]);
+    }
+
     #[Route('/realisations/{slug}', name: 'project', requirements: ['slug' => '[a-z0-9-]+'], methods: ['GET'])]
     public function project(string $slug): Response
     {

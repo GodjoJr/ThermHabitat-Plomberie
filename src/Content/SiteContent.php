@@ -9,6 +9,7 @@ use App\Entity\HomeContent;
 use App\Entity\Intervention;
 use App\Entity\Media;
 use App\Entity\Page;
+use App\Entity\Presentation;
 use App\Entity\Project;
 use App\Entity\Review;
 use App\Entity\SiteSettings;
@@ -102,6 +103,14 @@ final class SiteContent implements ResetInterface
         return $page;
     }
 
+    /** Présentation de l'artisan, si elle est en ligne ou en cours d'aperçu. */
+    public function about(): ?Presentation
+    {
+        $about = $this->single(Presentation::class);
+
+        return $about->published || isset($this->overrides[Presentation::class]) ? $about : null;
+    }
+
     /** @return list<Trade> */
     public function trades(): array
     {
@@ -159,7 +168,7 @@ final class SiteContent implements ResetInterface
     /** Vrai tant qu'un prix, un chantier ou un téléphone d'exemple est affiché. */
     public function hasDemo(): bool
     {
-        return $this->business()->isDemo || $this->once('demo', function (): bool {
+        return $this->business()->isDemo || true === $this->about()?->isDemo || $this->once('demo', function (): bool {
             foreach ([Intervention::class, EmergencyRate::class, Project::class] as $class) {
                 if ($this->em->getRepository($class)->count(['isDemo' => true]) > 0) {
                     return true;

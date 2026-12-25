@@ -7,6 +7,7 @@ use App\Entity\City;
 use App\Entity\EmergencyRate;
 use App\Entity\Intervention;
 use App\Entity\Media;
+use App\Entity\Presentation;
 use App\Entity\Project;
 use App\Entity\ProjectPhoto;
 use App\Entity\QuoteRequest;
@@ -52,8 +53,17 @@ final class DemoLoader
 
         $business = $this->site->business();
         if (null === $business->phone) {
-            [$business->phone, $business->hours, $business->isDemo] = [$demo['phone'], $business->hours ?? $demo['hours'], true];
+            [$business->phone, $business->isDemo] = [$demo['phone'], true];
             $this->change($business);
+        }
+        $about = $this->em->getRepository(Presentation::class)->findOneBy([]) ?? new Presentation();
+        if (null === $about->firstName && null === $about->summary) {
+            foreach ($demo['presentation'] as $field => $text) {
+                $about->$field = $text;
+            }
+            $about->published = $about->isDemo = true;
+            $this->em->persist($about);
+            $this->change($about);
         }
         foreach ($demo['prices'] as $name => [$min, $max]) {
             foreach ($this->em->getRepository(Intervention::class)->findBy(['name' => $name]) as $item) {
@@ -95,7 +105,16 @@ final class DemoLoader
         }
         $business = $this->site->business();
         if ($business->isDemo) {
-            [$business->phone, $business->hours, $business->isDemo] = [null, null, false];
+            [$business->phone, $business->isDemo] = [$business->hasExamplePhone() ? null : $business->phone, false];
+            ++$count;
+        }
+        foreach ($this->em->getRepository(Presentation::class)->findBy(['isDemo' => true]) as $about) {
+            // Ce que l'artisan a déjà écrit reste en place.
+            foreach ($about->exampleFields() as $field) {
+                $about->$field = null;
+            }
+            $about->published = $about->published && null !== $about->firstName && null !== $about->summary;
+            $about->isDemo = false;
             ++$count;
         }
         foreach ($this->em->getRepository(Project::class)->findBy(['isDemo' => true]) as $project) {

@@ -1,0 +1,15 @@
+{% extends 'site/base.html.twig' %}
+{% block main %}
+<div class="page-top about">
+    <div class="page-head">{{ include('site/partials/_crumbs.html.twig') }}<h1>{{ content.title|names }}</h1>
+        {% if content.isDemo %}<p><span class="demo">Exemple</span></p>{% endif %}
+        <p class="about-name">{{ content.firstName }}, artisan plombier</p><p class="lead lines">{{ content.summary }}</p></div>
+    {% if content.image %}{{ media(content.image, '(max-width: 980px) 90vw, 560px', true) }}{% else %}{{ include('site/partials/_portrait.html.twig') }}{% endif %}
+</div>
+<p class="page-actions"><a class="btn" href="{{ path('contact') }}#devis">Demander un devis</a>{{ include('site/partials/_phone.html.twig') }}</p>
+{% if content.body %}<section class="branch"><div class="prose">{{ content.body|sanitize_html('site') }}</div></section>{% endif %}
+{% if content.qualificationList %}<section class="branch"><div class="prose"><h2>Assurance et qualifications</h2><ul>{% for line in content.qualificationList %}<li>{{ line }}</li>{% endfor %}</ul></div></section>{% endif %}
+{% set projects = site.projects({}, 3) %}
+{% if projects %}<section class="branch"><div><h2>Derniers chantiers</h2><ul class="cards">{% for project in projects %}{{ include('site/partials/_project_card.html.twig') }}{% endfor %}</ul></div></section>{% endif %}
+<section class="branch last"><div><h2>Que puis-je faire pour vous ?</h2><ul class="towns">{% for trade in site.trades %}<li><a href="{{ content_url(trade) }}">{{ trade.name }}</a></li>{% endfor %}<li><a href="{{ path('area') }}">Zone d’intervention</a></li></ul></div></section>
+{% endblock %}

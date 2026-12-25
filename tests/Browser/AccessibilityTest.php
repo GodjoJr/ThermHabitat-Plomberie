@@ -10,7 +10,7 @@ final class AccessibilityTest extends BrowserTestCase
     /** @return iterable<string, array{string}> */
     public static function pages(): iterable
     {
-        foreach (['/', '/salle-de-bain', '/estimation', '/plombier-beaumont', '/zone-intervention', '/realisations', '/realisations/exemple-salle-de-bain-a-beaumont', '/contact', '/mentions-legales', '/gestion/connexion'] as $url) {
+        foreach (['/', '/salle-de-bain', '/estimation', '/plombier-beaumont', '/zone-intervention', '/realisations', '/realisations/exemple-salle-de-bain-a-beaumont', '/a-propos', '/contact', '/mentions-legales', '/gestion/connexion'] as $url) {
             yield $url => [$url];
         }
     }

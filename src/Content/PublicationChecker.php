@@ -5,6 +5,7 @@ namespace App\Content;
 use App\Entity\City;
 use App\Entity\HomeContent;
 use App\Entity\Page;
+use App\Entity\Presentation;
 use App\Entity\Project;
 use App\Entity\Trade;
 
@@ -15,7 +16,7 @@ final class PublicationChecker
     public const CITY_WORDS = 200;
 
     /** @return list<string> vide si le contenu peut être publié */
-    public function problems(Trade|City|Project|Page|HomeContent $content): array
+    public function problems(Trade|City|Project|Page|HomeContent|Presentation $content): array
     {
         $problems = [];
         $children = match (true) {
@@ -37,6 +38,10 @@ final class PublicationChecker
         }
         if ($content instanceof Project && $content->photos->isEmpty()) {
             $problems[] = 'Ajoutez au moins une photo du chantier.';
+        }
+
+        if ($content instanceof Presentation && ('' === trim((string) $content->firstName) || '' === trim((string) $content->summary))) {
+            $problems[] = 'Indiquez votre prénom et quelques phrases avant de mettre votre présentation en ligne.';
         }
 
         return $problems;

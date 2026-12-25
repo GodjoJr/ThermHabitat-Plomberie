@@ -22,7 +22,7 @@ final class RevisionController extends AbstractController
     private const ADMIN_FIELDS = ['slug', 'seoTitle', 'seoDescription', 'shareImage', 'room', 'position', 'emergency'];
 
     /** Contenus que l'artisan peut modifier, donc restaurer. */
-    private const ARTISAN = ['HomeContent', 'BusinessInfo', 'Page', 'Trade', 'City', 'Project', 'Review', 'Intervention', 'EmergencyRate'];
+    private const ARTISAN = ['HomeContent', 'BusinessInfo', 'Presentation', 'Page', 'Trade', 'City', 'Project', 'Review', 'Intervention', 'EmergencyRate'];
 
     #[AdminRoute('/versions/{type}/{id}', name: 'revisions', options: ['requirements' => ['id' => '\d+'], 'methods' => ['GET']])]
     public function list(string $type, int $id, RevisionRecorder $recorder, EntityManagerInterface $em): Response

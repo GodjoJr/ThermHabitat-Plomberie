@@ -27,6 +27,12 @@ class BusinessInfo implements Revisable
     #[ORM\Column]
     public bool $isDemo = false;
 
+    /** Numéro réservé à la fiction par l'Arcep, utilisé dans les exemples. */
+    public function hasExamplePhone(): bool
+    {
+        return str_starts_with((string) preg_replace('/\D/', '', (string) $this->phone), '046571');
+    }
+
     /** Numéro au format international, pour les liens. */
     public function phoneLink(): ?string
     {

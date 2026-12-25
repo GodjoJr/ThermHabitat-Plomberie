@@ -12,7 +12,12 @@ photos:
 
 # Numéro réservé à la fiction par l'Arcep
 phone: '04 65 71 00 00'
-hours: "Du lundi au vendredi, de 8 h à 18 h"
+
+presentation:
+    firstName: 'Prénom'
+    summary: "Exemple de présentation. Ici, l’artisan dit en quelques phrases qui il est, comment il a appris le métier et ce qui compte pour lui sur un chantier. Vos clients savent ainsi qui va sonner à leur porte."
+    body: "<h2>Mon parcours</h2><p>Exemple de texte : la formation, les premiers chantiers, puis la création de ThermHabitat Plomberie.</p><h2>Ma façon de travailler</h2><p>Exemple de texte : je regarde d’abord, je vous explique ensuite, et rien ne commence avant votre accord sur le devis.</p><h2>Mon secteur</h2><p>Exemple de texte : Clermont-Ferrand et ses alentours, et d’autres communes du Puy-de-Dôme selon les travaux.</p>"
+    qualifications: "Exemple : assurance décennale, avec le nom de l’assureur\nExemple : qualification professionnelle, avec le nom de l’organisme"
 
 prices:
     'Réparer une fuite': [90, 300]

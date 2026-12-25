@@ -53,6 +53,7 @@ Ces points bloquent la mise en ligne ou manquent au site.
 | Réalisations | ☐ | |
 | Zone d’intervention | ☐ | |
 | Chamalières, Beaumont, Cournon-d’Auvergne, Issoire | ☐ | |
+| À propos (sa présentation) | ☐ | |
 | Contact | ☐ | |
 | Mentions légales et confidentialité | ☐ | |
 | Couleurs et style des boutons | ☐ | Thème : …… Boutons : …… |
