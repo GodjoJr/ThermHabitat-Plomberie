@@ -1,4 +1,5 @@
 scheb_two_factor:
+    two_factor_condition: App\Security\TwoFactorSwitch
     security_tokens:
         - Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken
         - Symfony\Component\Security\Http\Authenticator\Token\PostAuthenticationToken

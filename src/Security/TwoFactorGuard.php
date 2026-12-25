@@ -25,6 +25,7 @@ final readonly class TwoFactorGuard
         private UrlGeneratorInterface $urls,
         private EntityManagerInterface $em,
         #[Autowire(service: 'limiter.two_factor')] private RateLimiterFactoryInterface $limiter,
+        private TwoFactorSwitch $switch,
     ) {
     }
 
@@ -62,7 +63,7 @@ final readonly class TwoFactorGuard
             return;
         }
         $user = $this->security->getUser();
-        if ($user instanceof User && !$user->hasTwoFactor()) {
+        if ($this->switch->enabled && $user instanceof User && !$user->hasTwoFactor()) {
             $event->setResponse(new RedirectResponse($this->urls->generate('admin_two_factor_setup')));
         }
     }
