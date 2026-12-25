@@ -7,6 +7,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
+use Symfony\Component\Mime\Exception\RfcComplianceException;
 
 final readonly class SiteMailer
 {
@@ -33,7 +34,11 @@ final readonly class SiteMailer
             ->textTemplate("email/$template.txt.twig")
             ->context($context + ['subject' => $subject]);
         if (null !== $replyTo) {
-            $email->replyTo($replyTo);
+            try {
+                $email->replyTo($replyTo);
+            } catch (RfcComplianceException) {
+                // Adresse inutilisable : le message part quand même.
+            }
         }
         $this->mailer->send($email);
     }

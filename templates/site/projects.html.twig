@@ -1,5 +1,6 @@
 {% extends 'site/base.html.twig' %}
 {% block main %}
-{{ include('site/partials/_page_head.html.twig') }}
+{# Le texte parle de vrais chantiers : il attend qu'il n'y ait plus d'exemple. #}
+{{ include('site/partials/_page_head.html.twig', {hide_intro: site.projects|filter(p => p.isDemo)|length > 0}) }}
 <section class="branch last"><div><h2 class="sr">Chantiers</h2><ul class="cards">{% for project in site.projects %}{{ include('site/partials/_project_card.html.twig') }}{% endfor %}</ul></div></section>
 {% endblock %}

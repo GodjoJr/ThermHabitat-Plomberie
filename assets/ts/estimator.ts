@@ -74,7 +74,8 @@ function build(root: HTMLElement): void {
             demo.textContent = 'Prix d’exemple';
             block.append(demo);
         }
-        block.append(text, link);
+        if (item.quote || item.factors) block.append(text);
+        block.append(link);
         result.replaceChildren(block);
     };
 

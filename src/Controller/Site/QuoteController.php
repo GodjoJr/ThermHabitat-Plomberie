@@ -43,7 +43,7 @@ final class QuoteController extends AbstractController
 
         if ($form->isValid()) {
             if (!$limiter->create($request->getClientIp())->consume()->isAccepted()) {
-                return $this->failure($request, 'Vous avez envoyé plusieurs demandes en peu de temps. Réessayez dans une heure ou appelez-nous.', 429);
+                return $this->failure($request, 'Vous avez envoyé plusieurs demandes en peu de temps. Réessayez dans une heure ou appelez-nous.', 429, $form);
             }
             $intervention = $form->get('intervention')->getData();
             $quote->chooseIntervention($intervention instanceof Intervention ? $intervention : null);
@@ -81,11 +81,12 @@ final class QuoteController extends AbstractController
         return $this->redirectToRoute('quote_done', status: 303);
     }
 
-    private function failure(Request $request, string $message, int $status): Response
+    /** @param FormInterface<mixed>|null $form saisie à garder à l'écran */
+    private function failure(Request $request, string $message, int $status, ?FormInterface $form = null): Response
     {
         return $this->wantsJson($request)
             ? $this->json(['message' => $message], $status)
-            : $this->render('site/quote_page.html.twig', ['form' => $this->createForm(QuoteType::class), 'error' => $message], new Response(status: $status));
+            : $this->render('site/quote_page.html.twig', ['form' => $form ?? $this->createForm(QuoteType::class), 'error' => $message], new Response(status: $status));
     }
 
     private function wantsJson(Request $request): bool

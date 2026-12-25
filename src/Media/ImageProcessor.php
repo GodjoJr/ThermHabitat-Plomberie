@@ -3,6 +3,7 @@
 namespace App\Media;
 
 use Imagine\Filter\Basic\Autorotate;
+use Imagine\Exception\Exception as ImagineException;
 use Imagine\Image\Box;
 use Imagine\Image\ImagineInterface;
 use Imagine\Image\Metadata\ExifMetadataReader;
@@ -54,9 +55,13 @@ final readonly class ImageProcessor
         foreach ($targets as $width) {
             $height = max(1, (int) round($size->getHeight() * $width / $size->getWidth()));
             // Chaque largeur part de la précédente, plus grande : bien plus rapide.
-            $image = $image->resize(new Box($width, $height));
-            $image->save("$targetDir/$width.webp", ['format' => 'webp', 'webp_quality' => 80]);
-            $image->save("$targetDir/$width.jpg", ['format' => 'jpg', 'jpeg_quality' => 82, 'flatten' => true]);
+            try {
+                $image = $image->resize(new Box($width, $height));
+                $image->save("$targetDir/$width.webp", ['format' => 'webp', 'webp_quality' => 80]);
+                $image->save("$targetDir/$width.jpg", ['format' => 'jpg', 'jpeg_quality' => 82, 'flatten' => true]);
+            } catch (ImagineException $e) {
+                throw new InvalidImage('Cette photo n’a pas pu être enregistrée. Réessayez avec une autre image.', previous: $e);
+            }
         }
 
         return new ProcessedImage($size->getWidth(), $size->getHeight(), array_reverse($targets));

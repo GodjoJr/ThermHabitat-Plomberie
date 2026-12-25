@@ -27,9 +27,9 @@ final class PriceTest extends AdminTestCase
     {
         $this->client->request('GET', '/gestion/prix');
         $this->client->submitForm('Enregistrer mes prix', [
-            'form[interventions][0][priceMin]' => '90', 'form[interventions][0][priceMax]' => '250',
-            'form[interventions][1][priceMin]' => '80', 'form[interventions][1][priceMax]' => '300',
-            'form[rates][0][amount]' => '55,50',
+            $this->field('interventions', 0, '[priceMin]') => '90', $this->field('interventions', 0, '[priceMax]') => '250',
+            $this->field('interventions', 1, '[priceMin]') => '80', $this->field('interventions', 1, '[priceMax]') => '300',
+            $this->field('rates', 0, '[amount]') => '55,50',
         ]);
         self::assertResponseRedirects('/gestion/prix');
         self::assertSame([90, 250], [$this->intervention('Réparer une fuite')->priceMin, $this->intervention('Réparer une fuite')->priceMax]);
@@ -40,8 +40,8 @@ final class PriceTest extends AdminTestCase
     {
         $this->client->request('GET', '/gestion/prix');
         $crawler = $this->client->submitForm('Enregistrer mes prix', [
-            'form[interventions][0][priceMin]' => '90', 'form[interventions][0][priceMax]' => '250',
-            'form[interventions][1][priceMin]' => '300', 'form[interventions][1][priceMax]' => '80',
+            $this->field('interventions', 0, '[priceMin]') => '90', $this->field('interventions', 0, '[priceMax]') => '250',
+            $this->field('interventions', 1, '[priceMin]') => '300', $this->field('interventions', 1, '[priceMax]') => '80',
         ]);
         self::assertResponseStatusCodeSame(422);
         self::assertStringContainsString('Le prix haut doit dépasser le prix bas.', $crawler->filter('.price-row')->eq(1)->text());
@@ -57,12 +57,20 @@ final class PriceTest extends AdminTestCase
             self::em()->flush();
         }
         $this->client->request('GET', '/gestion/prix');
-        $this->client->submitForm('Enregistrer mes prix', ['form[interventions][0][priceMin]' => '95']);
+        $this->client->submitForm('Enregistrer mes prix', [$this->field('interventions', 0, '[priceMin]') => '95']);
         self::assertFalse($this->intervention('Réparer une fuite')->isDemo);
         self::assertTrue($this->intervention('Déboucher une évacuation')->isDemo);
 
         $this->client->request('GET', '/gestion/prix');
         $this->client->submitForm('Tout enregistrer et confirmer les prix d’exemple');
         self::assertFalse($this->intervention('Déboucher une évacuation')->isDemo);
+    }
+
+    /** Nom du champ d'une ligne, repérée par son rang à l'écran. */
+    private function field(string $list, int $row, string $field): string
+    {
+        $names = $this->client->request('GET', '/gestion/prix')->filter("input[name^='form[$list]'][name\$='$field']")->extract(['name']);
+
+        return $names[$row];
     }
 }

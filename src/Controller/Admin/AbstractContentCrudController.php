@@ -2,7 +2,16 @@
 
 namespace App\Controller\Admin;
 
+use App\Content\SlugMaker;
+use App\Entity\BusinessInfo;
+use App\Entity\City;
+use App\Entity\EmergencyRate;
+use App\Entity\Intervention;
+use App\Entity\Project;
+use App\Entity\ProjectPhoto;
+use App\Entity\Trade;
 use App\Entity\User;
+use App\Enum\MediaOrigin;
 use App\Media\MediaField;
 use App\Preview\PreviewRenderer;
 use App\Preview\PreviewRequested;
@@ -21,6 +30,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Contracts\Service\Attribute\Required;
 
 /**
@@ -39,10 +49,13 @@ abstract class AbstractContentCrudController extends AbstractCrudController
 
     private RevisionRecorder $revisions;
 
+    private SlugMaker $slugs;
+
     #[Required]
-    public function setRevisions(RevisionRecorder $revisions): void
+    public function setServices(RevisionRecorder $revisions, SlugMaker $slugs): void
     {
         $this->revisions = $revisions;
+        $this->slugs = $slugs;
     }
 
     public function configureCrud(Crud $crud): Crud
@@ -113,6 +126,7 @@ abstract class AbstractContentCrudController extends AbstractCrudController
     {
         $this->interceptPreview($entityInstance);
         $this->beforeSave($entityInstance);
+        $this->fillSlug($entityInstance);
         parent::persistEntity($entityManager, $entityInstance);
         $this->record($entityInstance);
     }
@@ -121,6 +135,7 @@ abstract class AbstractContentCrudController extends AbstractCrudController
     {
         $this->interceptPreview($entityInstance);
         $this->beforeSave($entityInstance);
+        $this->fillSlug($entityInstance);
         parent::updateEntity($entityManager, $entityInstance);
         $this->record($entityInstance);
     }
@@ -135,9 +150,34 @@ abstract class AbstractContentCrudController extends AbstractCrudController
 
     protected function beforeSave(object $entity): void
     {
-        // Un exemple corrigé par l'artisan devient un vrai contenu.
-        if (property_exists($entity, 'isDemo')) {
-            $entity->isDemo = false;
+        if (property_exists($entity, 'isDemo') && $entity->isDemo) {
+            $entity->isDemo = $this->isStillDemo($entity);
+        }
+    }
+
+    /** Un exemple reste signalé tant que ce qui est fictif n'a pas été remplacé. */
+    private function isStillDemo(object $entity): bool
+    {
+        if ($entity instanceof Project) {
+            return $entity->photos->exists(static fn (int $i, ProjectPhoto $photo) => MediaOrigin::FreeLicense === $photo->media?->origin);
+        }
+        /** @var EntityManagerInterface $em */
+        $em = $this->container->get('doctrine')->getManager();
+        $before = $em->getUnitOfWork()->getOriginalEntityData($entity);
+        $same = static fn (string $field): bool => ($before[$field] ?? null) == $entity->$field;
+
+        return match (true) {
+            $entity instanceof BusinessInfo => (null !== $entity->phone && $same('phone')) || (null !== $entity->hours && $same('hours')),
+            $entity instanceof Intervention => $same('priceMin') && $same('priceMax') && $same('quoteOnly'),
+            $entity instanceof EmergencyRate => $same('amount'),
+            default => false,
+        };
+    }
+
+    private function fillSlug(object $entity): void
+    {
+        if ($entity instanceof Trade || $entity instanceof City || $entity instanceof Project) {
+            $this->slugs->fill($entity);
         }
     }
 
@@ -161,6 +201,7 @@ abstract class AbstractContentCrudController extends AbstractCrudController
             ])
             ->setFormTypeOption('sanitize_html', true)
             ->setFormTypeOption('sanitizer', 'site')
+            ->setFormTypeOption('constraints', [new Length(max: 30000, maxMessage: 'Ce texte est trop long. Utilisez {{ limit }} caractères au maximum.')])
             ->setColumns(12)
             ->hideOnIndex();
     }

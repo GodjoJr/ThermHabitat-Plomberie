@@ -21,7 +21,7 @@ class QuoteRequest implements \Stringable
 
     /** Identifiant du formulaire : un double envoi ne crée qu'une demande. */
     #[ORM\Column(length: 36, unique: true)]
-    public string $submissionKey = '';
+    public ?string $submissionKey = '';
 
     #[ORM\ManyToOne, ORM\JoinColumn(onDelete: 'SET NULL')]
     public ?Intervention $intervention = null;
@@ -42,7 +42,7 @@ class QuoteRequest implements \Stringable
     public ?string $phone = null;
 
     #[ORM\Column(length: 180, nullable: true)]
-    #[Assert\Email(message: 'Vérifiez votre adresse e-mail, par exemple nom@exemple.fr.'), Assert\Length(max: 180)]
+    #[Assert\Email(mode: Assert\Email::VALIDATION_MODE_STRICT, message: 'Vérifiez votre adresse e-mail, par exemple nom@exemple.fr.'), Assert\Length(max: 180)]
     public ?string $email = null;
 
     #[ORM\Column(length: 100)]

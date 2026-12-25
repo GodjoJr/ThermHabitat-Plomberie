@@ -16,3 +16,5 @@ framework:
                 allowed_link_schemes: ['https', 'http', 'mailto', 'tel']
                 # Titres et gras produits par l'éditeur
                 block_elements: ['div', 'span', 'em', 'h1', 'h3', 'b']
+                # Au-delà, le texte serait coupé sans prévenir ; l'écran refuse avant.
+                max_input_length: 100000

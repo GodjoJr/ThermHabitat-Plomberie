@@ -55,10 +55,11 @@ final readonly class RevisionRecorder
         return $this->em->find($class, $revision->contentId);
     }
 
-    public function restore(ContentRevision $revision, User $by): void
+    /** @param list<string> $locked champs que cette personne n'a pas le droit de changer */
+    public function restore(ContentRevision $revision, User $by, array $locked = []): void
     {
         $content = $this->content($revision) ?? throw new \RuntimeException('Ce contenu a été supprimé.');
-        $this->apply($content, $revision);
+        $this->import($content, array_diff_key($revision->data, array_flip($locked)));
         $this->em->flush();
         $this->record($content, $by);
     }

@@ -9,6 +9,7 @@ use App\Preview\PreviewRenderer;
 use App\Revision\Revisable;
 use App\Revision\RevisionRecorder;
 use App\Security\PageVoter;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,6 +18,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 final class RevisionController extends AbstractController
 {
+    /** Réglages réservés à l'administrateur, gardés tels quels quand l'artisan revient en arrière. */
+    private const ADMIN_FIELDS = ['slug', 'seoTitle', 'seoDescription', 'shareImage', 'room', 'position', 'emergency'];
+
     /** Contenus que l'artisan peut modifier, donc restaurer. */
     private const ARTISAN = ['HomeContent', 'BusinessInfo', 'Page', 'Trade', 'City', 'Project', 'Review', 'Intervention', 'EmergencyRate'];
 
@@ -42,8 +46,12 @@ final class RevisionController extends AbstractController
         }
         /** @var User $user */
         $user = $this->getUser();
-        $recorder->restore($revision, $user);
-        $this->addFlash('success', 'Cette version est de nouveau en place.');
+        try {
+            $recorder->restore($revision, $user, $this->isGranted(User::ROLE_ADMIN) ? [] : self::ADMIN_FIELDS);
+            $this->addFlash('success', 'Cette version est de nouveau en place.');
+        } catch (UniqueConstraintViolationException) {
+            $this->addFlash('danger', 'Cette version ne peut pas revenir : un autre contenu utilise maintenant son adresse ou sa pièce.');
+        }
 
         return $this->redirectToRoute('admin_revisions', ['type' => $revision->contentClass, 'id' => $revision->contentId]);
     }

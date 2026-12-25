@@ -58,7 +58,7 @@ final class QuoteType extends AbstractType
             ])
             ->add(self::HONEYPOT, TextType::class, ['label' => 'Ne pas remplir', 'required' => false, 'mapped' => false, 'attr' => ['tabindex' => -1, 'autocomplete' => 'off']])
             ->add('stamp', HiddenType::class, ['mapped' => false, 'data' => $this->timing->stamp()])
-            ->add('submissionKey', HiddenType::class, ['data' => Uuid::v4()->toRfc4122(), 'constraints' => [new Assert\Uuid()]]);
+            ->add('submissionKey', HiddenType::class, ['data' => Uuid::v4()->toRfc4122(), 'constraints' => [new Assert\NotBlank(), new Assert\Uuid()]]);
 
         $builder->get('phone')->addModelTransformer(new CallbackTransformer(
             static fn (?string $phone) => $phone,

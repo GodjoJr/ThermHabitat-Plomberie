@@ -7,17 +7,14 @@ export function startMotion(gsap: typeof Gsap, ScrollTrigger: typeof Trigger): v
     const below = gsap.utils.toArray<HTMLElement>('.branch > *, .intro > *, .cards > li, .steps > li')
         .filter((element) => element.getBoundingClientRect().top > innerHeight);
     if (below.length > 0) {
-        gsap.set(below, { y: 26, autoAlpha: 0 });
+        // L'opacité seule : le contenu reste lisible par les lecteurs d'écran et la recherche dans la page.
+        gsap.set(below, { y: 26, opacity: 0 });
         ScrollTrigger.batch(below, {
             start: 'top 94%',
             once: true,
-            onEnter: (batch) => gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.07, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }),
+            onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 0.55, stagger: 0.07, ease: 'power2.out', clearProps: 'transform,opacity' }),
         });
-        // Au clavier, un élément masqué ne pourrait pas recevoir le focus : tout s'affiche dès la première tabulation.
-        addEventListener('keydown', (event) => {
-            if (event.key === 'Tab') gsap.set(below, { clearProps: 'transform,opacity,visibility' });
-        }, { once: true });
-        addEventListener('beforeprint', () => gsap.set(below, { clearProps: 'transform,opacity,visibility' }), { once: true });
+        addEventListener('beforeprint', () => gsap.set(below, { clearProps: 'transform,opacity' }), { once: true });
     }
 
     const foot = gsap.utils.toArray<HTMLElement>('.foot-in, .foot-legal');

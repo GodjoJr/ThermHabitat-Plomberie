@@ -25,6 +25,7 @@ final class PublicationChecker
         };
         foreach ([$content, ...$children] as $part) {
             foreach (get_object_vars($part) as $value) {
+                $value = \is_array($value) ? json_encode($value, \JSON_UNESCAPED_UNICODE) : $value;
                 if (\is_string($value) && str_contains($value, self::MARKER)) {
                     $problems[] = 'Un passage est encore marqué « '.self::MARKER.' ».';
                     break 2;

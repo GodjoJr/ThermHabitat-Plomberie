@@ -53,7 +53,8 @@ final class InitializeContentCommand extends Command
             $key = PageKey::from($row['key']);
             $this->once(Page::class, ['key' => $key], ['key' => $key] + $row);
         }
-        foreach ($data['cities'] as $i => $row) {
+        // Listes que l'administrateur peut modifier : jamais complétées une fois remplies.
+        foreach (0 === $this->em->getRepository(City::class)->count() ? $data['cities'] : [] as $i => $row) {
             $this->once(City::class, ['slug' => $row['slug']], $row + ['position' => $i, 'published' => true]);
         }
         if (0 === $this->em->getRepository(EmergencyRate::class)->count()) {
@@ -61,7 +62,7 @@ final class InitializeContentCommand extends Command
                 $this->create(EmergencyRate::class, $row + ['position' => $i]);
             }
         }
-        foreach ($data['trades'] as $i => $row) {
+        foreach (0 === $this->em->getRepository(Trade::class)->count() ? $data['trades'] : [] as $i => $row) {
             [$sections, $faqs, $interventions] = [$row['sections'], $row['faqs'], $row['interventions']];
             unset($row['sections'], $row['faqs'], $row['interventions']);
             $trade = $this->once(Trade::class, ['slug' => $row['slug']], ['room' => Room::from($row['room'])] + $row + ['position' => $i, 'published' => true]);

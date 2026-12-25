@@ -131,6 +131,27 @@ final class SubmitTest extends AdminTestCase
         self::assertFalse(self::getMailerMessage()->getHeaders()->has('Bcc'));
     }
 
+    public function testUnusableEmailIsExplained(): void
+    {
+        foreach (['jean.@example.test', 'jean..dupont@example.test'] as $email) {
+            $answer = $this->send($this->form(['email' => $email]));
+            self::assertResponseStatusCodeSame(422);
+            self::assertArrayHasKey('email', $answer['errors']);
+        }
+    }
+
+    public function testCorrectedRequestIsNotLost(): void
+    {
+        $data = $this->form(['email' => 'faute@example.test']);
+        $this->send($data);
+        $data['devis']['email'] = 'juste@example.test';
+        $this->send($data);
+        self::assertSame(['faute@example.test', 'juste@example.test'], array_map(static fn (QuoteRequest $r) => $r->email, $this->requests()));
+        $data['devis']['submissionKey'] = '';
+        $this->send($data);
+        self::assertResponseStatusCodeSame(422);
+    }
+
     public function testErrorsAreExplainedByField(): void
     {
         $answer = $this->send($this->form(['name' => '', 'phone' => '12345', 'email' => 'pas-une-adresse']));

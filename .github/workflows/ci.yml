@@ -28,6 +28,7 @@ jobs:
       - run: composer validate --strict
       - run: composer install --no-interaction --prefer-dist
       - run: composer audit
+      - run: php bin/console importmap:install
       - run: php bin/console typescript:build
       - run: php bin/console cache:warmup --env=dev
       - run: composer stan

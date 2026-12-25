@@ -27,7 +27,7 @@ final readonly class QuoteSubmitter
     {
         $existing = $this->em->getRepository(QuoteRequest::class)->findOneBy(['submissionKey' => $request->submissionKey]);
         if (null !== $existing) {
-            if ([$existing->phone, $existing->message] === [$request->phone, $request->message]) {
+            if ([$existing->phone, $existing->message, $existing->email, $existing->town, $existing->name] === [$request->phone, $request->message, $request->email, $request->town, $request->name]) {
                 return; // Double clic ou page renvoyée
             }
             $request->submissionKey = Uuid::v4()->toRfc4122(); // Nouvelle demande depuis la même page

@@ -22,9 +22,9 @@ final class PriceController extends AbstractController
     #[AdminRoute('/prix', name: 'prices')]
     public function __invoke(Request $request, EntityManagerInterface $em, RevisionRecorder $revisions): Response
     {
-        $interventions = $em->getRepository(Intervention::class)->createQueryBuilder('i')->join('i.trade', 't')->addSelect('t')
+        $interventions = $em->getRepository(Intervention::class)->createQueryBuilder('i', 'i.id')->join('i.trade', 't')->addSelect('t')
             ->where('i.active = true')->orderBy('t.position')->addOrderBy('i.position')->addOrderBy('i.id')->getQuery()->getResult();
-        $rates = $em->getRepository(EmergencyRate::class)->findBy([], ['position' => 'ASC', 'id' => 'ASC']);
+        $rates = $em->getRepository(EmergencyRate::class)->createQueryBuilder('r', 'r.id')->orderBy('r.position')->addOrderBy('r.id')->getQuery()->getResult();
         $before = array_map($this->prices(...), [...$interventions, ...$rates]);
 
         $form = $this->createFormBuilder(['interventions' => $interventions, 'rates' => $rates])
@@ -32,7 +32,19 @@ final class PriceController extends AbstractController
             ->add('rates', CollectionType::class, ['entry_type' => EmergencyRateType::class, 'label' => false])
             ->add('save', SubmitType::class, ['label' => 'Enregistrer mes prix', 'attr' => ['class' => 'btn-primary']])
             ->add('confirm', SubmitType::class, ['label' => 'Tout enregistrer et confirmer les prix d’exemple', 'attr' => ['class' => 'btn-secondary']])
-            ->getForm()->handleRequest($request);
+            ->getForm();
+        // La liste a changé depuis l'ouverture de l'écran : mieux vaut recommencer que se tromper de ligne.
+        if ($request->isMethod('POST')) {
+            $sent = $request->request->all('form');
+            foreach (['interventions' => $interventions, 'rates' => $rates] as $name => $rows) {
+                if ([] !== array_merge(array_diff_key($rows, (array) ($sent[$name] ?? [])), array_diff_key((array) ($sent[$name] ?? []), $rows))) {
+                    $this->addFlash('danger', 'La liste des interventions a changé entre-temps. Rien n’a été enregistré : vérifiez les prix et recommencez.');
+
+                    return $this->redirectToRoute('admin_prices');
+                }
+            }
+        }
+        $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $confirm = $form->get('confirm');

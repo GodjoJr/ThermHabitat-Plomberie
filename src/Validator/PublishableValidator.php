@@ -4,6 +4,8 @@ namespace App\Validator;
 
 use App\Content\PublicationChecker;
 use App\Entity\City;
+use App\Entity\HomeContent;
+use App\Entity\Page;
 use App\Entity\Project;
 use App\Entity\Trade;
 use Symfony\Component\Validator\Constraint;
@@ -18,11 +20,12 @@ final class PublishableValidator extends ConstraintValidator
 
     public function validate(mixed $value, Constraint $constraint): void
     {
-        if (!($value instanceof Trade || $value instanceof City || $value instanceof Project) || !$value->published) {
+        $draftable = $value instanceof Trade || $value instanceof City || $value instanceof Project;
+        if ($draftable ? !$value->published : !($value instanceof Page || $value instanceof HomeContent)) {
             return;
         }
         foreach ($this->checker->problems($value) as $problem) {
-            $this->context->buildViolation($problem)->atPath('published')->addViolation();
+            $this->context->buildViolation($problem)->atPath($draftable ? 'published' : '')->addViolation();
         }
     }
 }
