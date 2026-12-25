@@ -4,10 +4,10 @@ CLAUDE.md
 .superpowers/
 .tokenade/
 
-# Secrets et configuration locale
-.env
-.env.*
-!.env.example
+# Secrets et configuration locale (.env ne contient que des valeurs sans secret)
+.env.local
+.env.local.php
+.env.*.local
 wp-config.php
 *.sql
 
