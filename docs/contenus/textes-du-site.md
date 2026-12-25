@@ -359,7 +359,7 @@ Avant d’ajouter une douche ou de déplacer une cuisine, il faut savoir ce qui 
 
 ### Regrouper les travaux
 
-Issoire se trouve au sud du département. Si plusieurs points sont à revoir chez vous, regroupez-les dans une seule demande : un robinet qui goutte, un radiateur froid et un WC à remplacer peuvent être examinés pendant la même visite.
+Issoire se trouve au sud du département. Si plusieurs points sont à revoir chez vous, regroupez-les dans une seule demande : un robinet qui goutte, un radiateur froid et un WC à remplacer peuvent être examinés pendant la même visite. Nous vous dirons ensuite par quoi commencer.
 
 ### Bien préparer la visite
 

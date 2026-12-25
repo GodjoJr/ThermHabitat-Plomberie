@@ -1,0 +1,18 @@
+framework:
+    html_sanitizer:
+        sanitizers:
+            # Textes mis en forme par l'artisan : gras, listes, liens et intertitres, rien d'autre
+            site:
+                allow_elements:
+                    p: []
+                    br: []
+                    strong: []
+                    ul: []
+                    ol: []
+                    li: []
+                    h2: []
+                    a: ['href']
+                allow_relative_links: true
+                allowed_link_schemes: ['https', 'http', 'mailto', 'tel']
+                # Titres et gras produits par l'éditeur
+                block_elements: ['div', 'span', 'em', 'h1', 'h3', 'b']

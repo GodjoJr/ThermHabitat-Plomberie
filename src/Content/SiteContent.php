@@ -1,0 +1,114 @@
+<?php
+
+namespace App\Content;
+
+use App\Entity\BusinessInfo;
+use App\Entity\City;
+use App\Entity\EmergencyRate;
+use App\Entity\HomeContent;
+use App\Entity\Page;
+use App\Entity\Project;
+use App\Entity\Review;
+use App\Entity\SiteSettings;
+use App\Entity\Trade;
+use App\Enum\PageKey;
+use Doctrine\ORM\EntityManagerInterface;
+
+/** Contenus publiés, dans l'ordre choisi au back-office. */
+final readonly class SiteContent
+{
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
+
+    public function business(): BusinessInfo
+    {
+        return $this->single(BusinessInfo::class);
+    }
+
+    public function settings(): SiteSettings
+    {
+        return $this->single(SiteSettings::class);
+    }
+
+    public function home(): HomeContent
+    {
+        return $this->single(HomeContent::class);
+    }
+
+    public function page(PageKey $key): Page
+    {
+        $page = $this->em->getRepository(Page::class)->findOneBy(['key' => $key]);
+        if (null === $page) {
+            $page = new Page();
+            $page->key = $key;
+            $page->title = $key->label();
+        }
+
+        return $page;
+    }
+
+    /** @return list<Trade> */
+    public function trades(): array
+    {
+        return $this->em->getRepository(Trade::class)->findBy(['published' => true], ['position' => 'ASC', 'id' => 'ASC']);
+    }
+
+    public function trade(string $slug): ?Trade
+    {
+        return $this->em->getRepository(Trade::class)->findOneBy(['slug' => $slug, 'published' => true]);
+    }
+
+    /** @return list<City> */
+    public function cities(): array
+    {
+        return $this->em->getRepository(City::class)->findBy(['published' => true], ['position' => 'ASC', 'id' => 'ASC']);
+    }
+
+    public function city(string $slug): ?City
+    {
+        return $this->em->getRepository(City::class)->findOneBy(['slug' => $slug, 'published' => true]);
+    }
+
+    /**
+     * @param array{trade?: Trade, city?: City} $criteria
+     *
+     * @return list<Project>
+     */
+    public function projects(array $criteria = [], ?int $limit = null): array
+    {
+        return $this->em->getRepository(Project::class)->findBy($criteria + ['published' => true], ['completedOn' => 'DESC', 'id' => 'DESC'], $limit);
+    }
+
+    public function project(string $slug): ?Project
+    {
+        return $this->em->getRepository(Project::class)->findOneBy(['slug' => $slug, 'published' => true]);
+    }
+
+    /** @return list<Review> */
+    public function reviews(int $limit = 6): array
+    {
+        return $this->em->getRepository(Review::class)->findBy(['published' => true], ['givenOn' => 'DESC'], $limit);
+    }
+
+    /** @return list<EmergencyRate> */
+    public function emergencyRates(): array
+    {
+        return array_values(array_filter(
+            $this->em->getRepository(EmergencyRate::class)->findBy([], ['position' => 'ASC', 'id' => 'ASC']),
+            static fn (EmergencyRate $rate) => null !== $rate->amount,
+        ));
+    }
+
+    /**
+     * @template T of object
+     *
+     * @param class-string<T> $class
+     *
+     * @return T
+     */
+    private function single(string $class): object
+    {
+        return $this->em->getRepository($class)->findOneBy([]) ?? new $class();
+    }
+}
