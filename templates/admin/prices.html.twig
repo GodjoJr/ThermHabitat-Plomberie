@@ -1,4 +1,5 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
 {% block content_title 'Mes prix' %}
 {% block main %}
     <p>Indiquez une fourchette large, en euros TTC. Si le prix dépend trop du chantier, cochez « Sur devis ».</p>
@@ -31,6 +32,6 @@
             </fieldset>
         {% endfor %}
     {% endif %}
-    <div class="price-save">{{ form_widget(form.save) }}{% if has_demo %}{{ form_widget(form.confirm) }}{% else %}{% do form.confirm.setRendered %}{% endif %}</div>
+    <div class="price-save">{{ form_widget(form.save, {attr: {class: 'btn btn-primary'}}) }}{% if has_demo %}{{ form_widget(form.confirm, {attr: {class: 'btn btn-secondary'}}) }}{% else %}{% do form.confirm.setRendered %}{% endif %}</div>
     {{ form_end(form) }}
 {% endblock %}

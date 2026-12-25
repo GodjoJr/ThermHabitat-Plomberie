@@ -1,5 +1,5 @@
 .big-actions{list-style:none;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 28px}
-.big-actions a{display:flex;flex-direction:column;gap:6px;min-height:130px;justify-content:center;padding:24px;border-radius:12px;background:#14284b;color:#fff;text-decoration:none}
+.big-actions li{margin:0}.big-actions a{height:100%;display:flex;flex-direction:column;gap:6px;min-height:130px;justify-content:center;padding:24px;border-radius:12px;background:#14284b;color:#fff;text-decoration:none}
 .big-actions a:hover{background:#1f3a6b}.big-actions strong{font-size:22px;line-height:1.2}.big-actions span{font-size:16px}
 .big-actions .badge-new{align-self:flex-start;background:#e2553f;color:#fff;border-radius:20px;padding:2px 12px;font-weight:600}
 .demo-note,.demo-tag{background:#fdeabf;color:#4a3300}.demo-note{padding:12px 16px;border-radius:8px}.demo-tag{font-size:14px;padding:2px 8px;border-radius:4px;font-weight:400}
@@ -22,9 +22,13 @@
 .theme-grid{list-style:none;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .theme-card{border:1px solid #d3dce8;border-radius:12px;padding:16px}.theme-card h2{font-size:20px;margin:14px 0}.theme-swatch{display:flex;height:72px;border-radius:8px;overflow:hidden}.theme-swatch i{flex:1}
 .theme-card .btn{margin-bottom:8px}
-.theme-eau{--a:#14284b;--b:#2372d9;--c:#e2553f;--d:#d5e6fc}.theme-cuivre{--a:#14284b;--b:#c96f3b;--c:#9a4a22;--d:#fbe1d1}.theme-laiton{--a:#14284b;--b:#b07a0c;--c:#c4502c;--d:#fdeabf}.theme-sapin{--a:#113a35;--b:#138a6b;--c:#dd5a3c;--d:#c9ecdf}
+.theme-eau{--a:#14284b;--b:#2372d9;--c:#e2553f;--d:#d5e6fc}.theme-cuivre{--a:#14284b;--b:#c96f3b;--c:#9a4a22;--d:#fbe1d1}.theme-laiton{--a:#14284b;--b:#b8800f;--c:#c4502c;--d:#fdeabf}.theme-sapin{--a:#113a35;--b:#138a6b;--c:#dd5a3c;--d:#c9ecdf}
 .theme-swatch i:nth-child(1){background:var(--a)}.theme-swatch i:nth-child(2){background:var(--b)}.theme-swatch i:nth-child(3){background:var(--c)}.theme-swatch i:nth-child(4){background:var(--d)}
 .revision-list{list-style:none;padding:0}.revision-list li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #d3dce8}
 .quote{max-width:760px;font-size:17px}.quote-call{display:flex;flex-wrap:wrap;gap:10px}.quote dt{margin-top:16px}.quote dd{margin:0}.quote-message{white-space:pre-line}
 .quote-photos{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:20px 0}.quote-photos img{width:100%;height:auto;border-radius:8px}
 .quote form{margin-top:28px;display:grid;gap:10px;max-width:340px}
+/* Bascules de largeur d’EasyAdmin : inutiles ici */
+.ea-layout-toggle{display:none!important}
+.price-quote .form-check{margin:0;min-height:0}.price-fields .mb-3{margin:0!important}
+@media(max-width:767px){.field-collection .form-group{display:block!important}.field-collection .form-group>label,.field-collection .form-group>.form-widget{width:100%!important;max-width:none!important;text-align:left}}

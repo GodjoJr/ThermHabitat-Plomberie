@@ -21,11 +21,11 @@ ul,ol{padding-left:22px}
 .lines{white-space:pre-line}
 
 /* En-tête */
-.head{display:flex;align-items:flex-start;gap:20px;padding-top:28px;position:relative;z-index:2}
+.head{display:flex;align-items:flex-start;gap:14px;padding-top:28px;position:relative;z-index:2}
 .brand{display:flex;gap:18px;text-decoration:none;flex:none}
 .logo{width:var(--logo);height:auto;display:block;overflow:visible;flex:none;color:var(--pipe)}
 .name{line-height:1.15;padding-top:8px}.name strong{display:block}
-.menu-wide{margin:0 auto;padding-top:12px}.menu-wide ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
+.menu-wide{margin:0 auto;padding-top:12px}.menu-wide ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px}
 .menu-wide a{text-decoration:none;display:block;padding:4px 0}.menu-wide a:hover,.menu-wide [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .head .phone{white-space:nowrap}.menu-button{display:none}
 .menu-small{border:0;margin:0;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);padding:24px 20px}
@@ -98,17 +98,19 @@ ul,ol{padding-left:22px}
 /* Pied de page */
 .foot{background:var(--ink);color:#fff;padding:56px 0 36px}.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px 48px}.foot ul{list-style:none;padding:0}.foot li a,.foot-legal a{display:inline-block;padding:5px 0}.foot-name{font-weight:600;margin-bottom:8px}.foot p+p{margin-top:8px}.foot-legal{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:36px!important}.foot :focus-visible{outline-color:#fff}
 
-@media(max-width:1180px){.menu-wide{display:none}.menu-button{display:block}.brand{margin-right:auto}}
+@media(min-width:1261px){.head .call{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(min-width:1261px) and (max-width:1400px){.head{gap:10px}.brand{gap:14px}.menu-wide ul{gap:6px 12px;font-size:15.5px}}
+@media(max-width:1260px){.menu-wide{display:none}.menu-button{display:block}.brand{margin-right:auto}}
 @media(max-width:980px){
  :root{--w:6px;--pad:46px;--logo:84px;--stem:12px;--h:min(560px,calc((100vw - 86px)*.922))}
- .wrap{padding:0 20px}.num{display:none}.head{gap:10px;padding-top:22px}.brand{gap:14px}.name{padding-top:2px}.head .btn,.menu-button{padding:8px 13px;min-height:46px}
+ .wrap{padding:0 20px}.head .num{display:none}.head{gap:10px;padding-top:22px}.brand{gap:14px}.name{padding-top:2px}.head .btn,.menu-button{padding:8px 13px;min-height:46px}
  .hero{grid-template-columns:minmax(0,1fr);gap:0}.hero-text{padding:36px 0 28px}.picker{margin-left:-8px}.picker a,.picker button{padding:10px 8px}.hero-text .btn{width:100%}.track,.water{stroke-width:15}
  .feed{height:34px;border-bottom-left-radius:18px}
  .split,.intro,.page-top{grid-template-columns:minmax(0,1fr)}.page-top>picture{padding-left:var(--pad)}.page-top{gap:0;margin-bottom:28px}
  .branch::before{width:26px;height:44px;border-bottom-left-radius:16px}.foot-in{grid-template-columns:1fr}
 }
 @media(max-width:520px){.two{grid-template-columns:1fr}.opt,.quote-form .btn,.result .btn{width:100%}.opt{text-align:left}.name{font-size:16px}}
-@media(max-width:400px){.head .btn,.menu-button{font-size:16px;padding:8px 10px}}
+@media(max-width:400px){h1{font-size:30px}.head{gap:8px}.brand{gap:10px}.name{font-size:15px}.head .btn,.menu-button{font-size:16px;padding:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 @media print{.riser,.branch::before,.feed,.house,.menu-button,.phone{display:none}}
 .nb{white-space:nowrap}
