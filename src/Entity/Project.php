@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Revision\Revisable;
+use App\Validator\Publishable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -13,6 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity]
 #[ORM\HasLifecycleCallbacks]
 #[UniqueEntity('slug', message: 'Un autre chantier utilise déjà cette adresse.')]
+#[Publishable]
 class Project implements Revisable
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]

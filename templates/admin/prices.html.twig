@@ -1,0 +1,36 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block content_title 'Mes prix' %}
+{% block main %}
+    <p>Indiquez une fourchette large, en euros TTC. Si le prix dépend trop du chantier, cochez « Sur devis ».</p>
+    {% if has_demo %}<p class="demo-note" role="status">Certains prix sont des exemples. Remplacez-les par les vôtres : la mention « Prix d’exemple » disparaît alors du site.</p>{% endif %}
+    {{ form_start(form, {attr: {class: 'price-form', novalidate: 'novalidate'}}) }}
+    {{ form_errors(form) }}
+    {% set current = null %}
+    {% for row in form.interventions %}
+        {% set item = row.vars.data %}
+        {% if item.trade.name != current %}{% set current = item.trade.name %}<h2>{{ current }}</h2>{% endif %}
+        <fieldset class="price-row">
+            <legend>{{ item.name }}{% if item.isDemo %} <span class="demo-tag">Exemple</span>{% endif %}</legend>
+            <div class="price-fields">
+                <label for="{{ row.priceMin.vars.id }}">De</label>{{ form_widget(row.priceMin) }}<span aria-hidden="true">€</span>
+                <label for="{{ row.priceMax.vars.id }}">à</label>{{ form_widget(row.priceMax) }}<span aria-hidden="true">€</span>
+                <span class="price-quote">{{ form_widget(row.quoteOnly) }}</span>
+            </div>
+            {{ form_errors(row) }}{{ form_errors(row.priceMin) }}{{ form_errors(row.priceMax) }}
+        </fieldset>
+    {% endfor %}
+    {% if form.rates|length %}
+        <h2>Tarifs de dépannage</h2>
+        <p>La loi demande de les afficher. Une ligne vide n’apparaît pas sur le site.</p>
+        {% for row in form.rates %}
+            {% set rate = row.vars.data %}
+            <fieldset class="price-row">
+                <legend>{{ rate.label }}{% if rate.details %}, {{ rate.details }}{% endif %}{% if rate.isDemo %} <span class="demo-tag">Exemple</span>{% endif %}</legend>
+                <div class="price-fields"><label for="{{ row.amount.vars.id }}">Montant</label>{{ form_widget(row.amount) }}<span aria-hidden="true">€</span></div>
+                {{ form_errors(row.amount) }}
+            </fieldset>
+        {% endfor %}
+    {% endif %}
+    <div class="price-save">{{ form_widget(form.save) }}{% if has_demo %}{{ form_widget(form.confirm) }}{% else %}{% do form.confirm.setRendered %}{% endif %}</div>
+    {{ form_end(form) }}
+{% endblock %}

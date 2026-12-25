@@ -1,0 +1,4 @@
+{% extends '@!EasyAdmin/crud/index.html.twig' %}
+{% block global_actions %}
+    <span data-media-picker data-url="{{ path('admin_media_picker') }}" data-reload><button type="button" class="btn btn-primary" data-media-open>Ajouter une image</button></span>
+{% endblock %}

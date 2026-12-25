@@ -98,6 +98,8 @@ final class InitializeContentCommand extends Command
      * @param array<string, mixed> $values
      *
      * @return T|null null si le contenu existait déjà
+     *
+     * @phpstan-impure
      */
     private function once(string $class, array $criteria, array $values): ?object
     {
@@ -111,6 +113,8 @@ final class InitializeContentCommand extends Command
      * @param array<string, mixed> $values
      *
      * @return T
+     *
+     * @phpstan-impure
      */
     private function create(string $class, array $values): object
     {

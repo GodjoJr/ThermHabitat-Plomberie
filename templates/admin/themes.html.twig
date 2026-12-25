@@ -1,0 +1,23 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block content_title 'Couleurs du site' %}
+{% block main %}
+    <p>Les couleurs s’appliquent à tout le site, logo compris, pour tous les visiteurs.</p>
+    <ul class="theme-grid">
+        {% for theme in themes %}
+            <li class="theme-card theme-{{ theme.value }}">
+                <div class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <h2>{{ theme.label }}</h2>
+                {% block theme_preview %}{% endblock %}
+                {% if theme == current %}
+                    <p><strong>Utilisé actuellement</strong></p>
+                {% else %}
+                    <form method="post">
+                        <input type="hidden" name="theme" value="{{ theme.value }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('theme') }}">
+                        <button class="btn btn-primary">Utiliser ces couleurs</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

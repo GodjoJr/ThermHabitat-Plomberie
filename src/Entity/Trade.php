@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Enum\Room;
 use App\Revision\Revisable;
+use App\Validator\Publishable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -15,6 +16,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\HasLifecycleCallbacks]
 #[UniqueEntity('slug', message: 'Une autre page utilise déjà cette adresse.')]
 #[UniqueEntity('room', message: 'Un autre métier utilise déjà cette pièce.', ignoreNull: true)]
+#[Publishable]
 class Trade implements Revisable
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]

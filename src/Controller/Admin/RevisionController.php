@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Controller\Admin;
+
+use App\Entity\ContentRevision;
+use App\Entity\Page;
+use App\Entity\User;
+use App\Revision\Revisable;
+use App\Revision\RevisionRecorder;
+use App\Security\PageVoter;
+use Doctrine\ORM\EntityManagerInterface;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class RevisionController extends AbstractController
+{
+    /** Contenus que l'artisan peut modifier, donc restaurer. */
+    private const ARTISAN = ['HomeContent', 'BusinessInfo', 'Page', 'Trade', 'City', 'Project', 'Review', 'Intervention', 'EmergencyRate'];
+
+    #[AdminRoute('/versions/{type}/{id}', name: 'revisions', options: ['requirements' => ['id' => '\d+'], 'methods' => ['GET']])]
+    public function list(string $type, int $id, RevisionRecorder $recorder, EntityManagerInterface $em): Response
+    {
+        $class = 'App\\Entity\\'.$type;
+        if (!\in_array($type, self::ARTISAN, true) || !is_subclass_of($class, Revisable::class) || null === $content = $em->find($class, $id)) {
+            throw $this->createNotFoundException();
+        }
+        $this->checkAccess($content);
+
+        return $this->render('admin/revisions.html.twig', ['content' => $content, 'revisions' => $recorder->history($content)]);
+    }
+
+    #[AdminRoute('/versions/{id}/restaurer', name: 'revision_restore', options: ['requirements' => ['id' => '\d+'], 'methods' => ['POST']])]
+    public function restore(ContentRevision $revision, Request $request, RevisionRecorder $recorder): Response
+    {
+        $content = $recorder->content($revision) ?? throw $this->createNotFoundException();
+        $this->checkAccess($content);
+        if (!$this->isCsrfTokenValid('revision', $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+        /** @var User $user */
+        $user = $this->getUser();
+        $recorder->restore($revision, $user);
+        $this->addFlash('success', 'Cette version est de nouveau en place.');
+
+        return $this->redirectToRoute('admin_revisions', ['type' => $revision->contentClass, 'id' => $revision->contentId]);
+    }
+
+    private function checkAccess(Revisable $content): void
+    {
+        if ($content instanceof Page) {
+            $this->denyAccessUnlessGranted(PageVoter::EDIT, $content);
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{% block media_picker_widget %}
+    <div class="media-picker" data-media-picker data-url="{{ path('admin_media_picker') }}">
+        <input type="hidden" {{ block('widget_attributes') }} value="{{ value }}">
+        <img data-media-preview src="{{ media ? media.thumbnail : '' }}" alt="{{ media ? media.alt : '' }}" {{ media ? '' : 'hidden' }}>
+        <p data-media-empty {{ media ? 'hidden' : '' }}>Aucune image choisie.</p>
+        <div class="media-picker-actions">
+            <button type="button" class="btn btn-secondary" data-media-open>Choisir une image</button>
+            <button type="button" class="btn btn-secondary" data-media-clear {{ media ? '' : 'hidden' }}>Retirer l’image</button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block focal_point_widget %}
+    {% set media = form.parent.vars.data %}
+    {% if media and media.widths %}
+        <div class="focal-point" data-focal-point>
+            <img src="{{ media.path(media.widths[media.widths|length > 1 ? 1 : 0]) }}" alt="">
+            <span class="focal-mark" aria-hidden="true"></span>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Revision\Revisable;
+use App\Validator\Publishable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -11,6 +12,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity]
 #[ORM\HasLifecycleCallbacks]
 #[UniqueEntity('slug', message: 'Une autre page utilise déjà cette adresse.')]
+#[Publishable]
 class City implements Revisable
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]

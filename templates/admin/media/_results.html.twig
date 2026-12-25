@@ -1,0 +1,9 @@
+{% if medias %}
+    <ul class="media-grid">
+        {% for media in medias %}
+            <li><button type="button" data-media-choose="{{ media.id }}" data-thumbnail="{{ media.thumbnail }}" data-alt="{{ media.alt }}"><img src="{{ media.thumbnail }}" alt="" loading="lazy"><span>{{ media.alt }}</span></button></li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Aucune image trouvée.</p>
+{% endif %}

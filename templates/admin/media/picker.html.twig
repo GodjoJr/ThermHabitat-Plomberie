@@ -1,0 +1,14 @@
+<form class="media-upload" data-media-upload action="{{ path('admin_media_upload') }}" method="post" enctype="multipart/form-data">
+    <h3>Ajouter une image</h3>
+    <p class="media-error" role="alert" hidden></p>
+    <label for="media-file">Photo (JPEG, PNG ou WebP, 15 Mo au maximum)</label>
+    <input type="file" id="media-file" name="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" required>
+    <label for="media-alt">Que voit-on sur la photo ?</label>
+    <input type="text" class="form-control" id="media-alt" name="alt" maxlength="200" required placeholder="Douche à l’italienne avec paroi en verre">
+    <input type="hidden" name="_token" value="{{ csrf_token('media_upload') }}">
+    <button class="btn btn-primary">Ajouter cette image</button>
+</form>
+<h3>Ou choisir dans la bibliothèque</h3>
+<label for="media-search">Rechercher</label>
+<input type="search" class="form-control" id="media-search" data-media-search value="{{ query }}">
+<div data-media-results>{{ include('admin/media/_results.html.twig') }}</div>
