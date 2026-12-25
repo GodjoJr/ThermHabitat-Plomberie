@@ -9,10 +9,14 @@
 @keyframes wave{50%{translate:-30px -1.5px}to{translate:-60px 0}}
 /* Le coude */
 [data-buttons=coude] .btn{position:relative;background:none;box-shadow:none;color:var(--ink);justify-content:flex-start;border:solid var(--soft);border-width:0 6px 6px 0;border-radius:0 0 18px 0;padding:8px 26px 8px 2px;margin-right:10px;margin-top:10px;text-align:left}
-[data-buttons=coude] .btn::before{content:"";position:absolute;inset:0 -6px -6px 0;border:solid var(--pipe);border-width:0 6px 6px 0;border-radius:0 0 18px 0;clip-path:inset(0 66% 0 0);transition:clip-path .5s ease-out}
+[data-buttons=coude] .btn::before{content:"";position:absolute;inset:0 -6px -6px 0;border:solid var(--pipe);border-width:0 6px 6px 0;border-radius:0 0 18px 0;clip-path:polygon(0 100%,0 calc(100% - 24px),34% calc(100% - 24px),34% calc(100% - 24px),34% calc(100% - 24px),34% 100%);transition:clip-path .4s ease-out}
 [data-buttons=coude] .btn::after{content:"";position:absolute;right:-15px;top:-12px;border:12px solid transparent;border-top:0;border-bottom:14px solid var(--soft);transition:border-color .15s}
 [data-buttons=coude] .btn:is(:hover,:focus-visible,:active){text-decoration:none}
-[data-buttons=coude] .btn:is(:hover,:focus-visible,:active)::before{clip-path:inset(0)}
-[data-buttons=coude] .btn:is(:hover,:focus-visible,:active)::after{border-bottom-color:var(--pipe);transition-delay:.35s}
+[data-buttons=coude] .btn:is(:hover,:focus-visible,:active)::before{clip-path:polygon(0 100%,0 calc(100% - 24px),calc(100% - 24px) calc(100% - 24px),calc(100% - 24px) 0%,100% 0%,100% 100%);animation:none}
+[data-buttons=coude] .btn:is(:hover,:focus-visible,:active)::after{border-bottom-color:var(--pipe);transition-delay:.25s;animation:none}
+/* L'eau suit le tuyau, tourne au coude, remonte et allume la flèche */
+@media(prefers-reduced-motion:no-preference){[data-buttons=coude] .btn::before{animation:elbow 5s ease-in-out infinite}[data-buttons=coude] .btn::after{animation:arrow 5s linear infinite}}
+@keyframes elbow{0%{clip-path:polygon(0 100%,0 calc(100% - 24px),0% calc(100% - 24px),0% calc(100% - 24px),0% calc(100% - 24px),0% 100%)}40%{clip-path:polygon(0 100%,0 calc(100% - 24px),calc(100% - 24px) calc(100% - 24px),calc(100% - 24px) calc(100% - 24px),100% calc(100% - 24px),100% 100%)}56%,100%{clip-path:polygon(0 100%,0 calc(100% - 24px),calc(100% - 24px) calc(100% - 24px),calc(100% - 24px) 0%,100% 0%,100% 100%)}84%{opacity:1}100%{opacity:0}}
+@keyframes arrow{0%,54%,100%{border-bottom-color:var(--soft)}58%,86%{border-bottom-color:var(--pipe)}}
 [data-buttons=coude] .head .btn{margin-top:0;margin-right:12px;min-height:46px;padding-left:2px}
 @media(max-width:980px){[data-buttons=coude] .hero-text .btn{width:auto;max-width:calc(100% - 74px)}}

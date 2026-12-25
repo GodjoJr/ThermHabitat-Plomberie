@@ -8,5 +8,5 @@
         <nav aria-label="Pied de page"><ul>{{ include('site/partials/_nav.html.twig') }}</ul></nav>
         {% if site.cities %}<nav aria-label="Villes"><p class="foot-name">Près de chez vous</p><ul>{% for city in site.cities %}<li><a href="{{ content_url(city) }}">Plombier à {{ city.name }}</a></li>{% endfor %}</ul></nav>{% endif %}
     </div>
-    <div class="wrap foot-legal"><a href="{{ path('legal') }}">Mentions légales</a><a href="{{ path('privacy') }}">Confidentialité</a><a class="to-top" href="#top"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M13 30V5M3 14 13 4l10 10"/></svg>Revenir en haut</a></div>
+    <div class="wrap foot-legal"><a href="{{ path('legal') }}">Mentions légales</a><a href="{{ path('privacy') }}">Confidentialité</a></div>
 </footer>
